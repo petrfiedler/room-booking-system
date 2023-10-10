@@ -1,0 +1,19 @@
+.loading {
+  display: inline-block;
+  border-radius: 9999px;
+  border-color: currentColor;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: currentColor;
+  animation: spin 1s linear infinite;
+  border-color: 3px;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

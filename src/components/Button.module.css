@@ -1,0 +1,25 @@
+.button {
+  display: inline-flex;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.75rem;
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 300ms;
+  cursor: pointer;
+  color: #f96599;
+  background: #fde7ef;
+}
+
+.button:hover {
+  background: #ffd3e3;
+}
+
+.button.disabled {
+  cursor: default;
+  opacity: 0.5;
+}
