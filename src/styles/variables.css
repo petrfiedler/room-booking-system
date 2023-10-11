@@ -1,0 +1,21 @@
+:root {
+    --color-primary: #45496a;
+    --color-primary-light: #7d8bae;
+    --color-secondary: #e5857b;
+    --color-secondary-medium: #f1b2b2;
+    --color-secondary-light: #e8ccc7;
+
+    --color-grey-light: #eff0f7;
+    --color-grey-dark: #a0a3bd;
+
+    --color-black: #262338;
+    --color-white: #fcfcfc;
+
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+        "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
+        "Noto Color Emoji";
+
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+        "Liberation Mono", "Courier New", monospace;
+}
