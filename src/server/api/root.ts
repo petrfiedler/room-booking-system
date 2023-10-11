@@ -1,8 +1,12 @@
 import { createTRPCRouter } from '@/server/api/trpc';
-import { testRoute } from './routes/test';
+import { userRouter } from './routers/user';
+import { roomRouter } from './routers/room';
+import { groupRouter } from './routers/group';
 
 export const appRouter = createTRPCRouter({
-  test: testRoute,
+  user: userRouter,
+  room: roomRouter,
+  group: groupRouter,
 });
 
 export type AppRouter = typeof appRouter;

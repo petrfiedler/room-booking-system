@@ -4,8 +4,6 @@ import styles from './index.module.css';
 import { Button } from '@/components/Button';
 
 const Index = () => {
-  const greetings = api.test.useQuery({ name: 'John' }, { enabled: false });
-
   return (
     <>
       <Head>
@@ -14,10 +12,7 @@ const Index = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className={styles.main}>
-        <section>
-          <Button onClick={() => greetings.refetch()}>Get greetings</Button>
-          <p>{greetings.data}</p>
-        </section>
+        <section></section>
       </main>
     </>
   );
