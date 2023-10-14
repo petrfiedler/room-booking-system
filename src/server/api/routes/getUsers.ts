@@ -1,18 +1,23 @@
 import { z } from 'zod';
-import { procedure } from '../trpc';
-import { getUsersSchema } from '@/validation';
+import { getUsersSchemaLoose } from '@/validation';
 import { UserSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
+import { parseLooseSchema } from '../parseLooseSchema';
 
 export const getUsers = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'POST', path: '/users', protect: true } })
-  .input(getUsersSchema)
+  .meta({ openapi: { enabled: true, method: 'GET', path: '/users', protect: true } })
+  .input(getUsersSchemaLoose)
   .output(z.array(UserSchema))
   .query(async ({ input, ctx }) => {
+    const parsedIdsParseResult = parseLooseSchema({
+      input: input.ids,
+      schema: z.array(z.string()),
+    });
+
     const users = await ctx.db.user.findMany({
       where: {
         id: {
-          in: input.ids,
+          in: parsedIdsParseResult,
         },
       },
     });

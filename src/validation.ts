@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+export const getUsersSchemaLoose = z.object({
+  ids: z.string().optional(),
+});
+
 export const getUsersSchema = z.object({
   ids: z.array(z.string()).optional(),
 });
