@@ -3,6 +3,7 @@ import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 import { type Session } from 'next-auth';
 import superjson from 'superjson';
 import { ZodError } from 'zod';
+import { OpenApiMeta } from 'trpc-openapi';
 
 import { getServerAuthSession } from '@/server/auth';
 import { db } from '@/server/db';
@@ -20,6 +21,7 @@ const createInnerTRPCContext = (opts: CreateContextOptions) => {
     res: opts.res,
     session: opts.session,
     db,
+    test: true,
   };
 };
 
@@ -35,18 +37,21 @@ export const createTRPCContext = async (opts: CreateNextContextOptions) => {
   });
 };
 
-const t = initTRPC.context<typeof createTRPCContext>().create({
-  transformer: superjson,
-  errorFormatter({ shape, error }) {
-    return {
-      ...shape,
-      data: {
-        ...shape.data,
-        zodError: error.cause instanceof ZodError ? error.cause.flatten() : null,
-      },
-    };
-  },
-});
+const t = initTRPC
+  .context<typeof createTRPCContext>()
+  .meta<OpenApiMeta>()
+  .create({
+    transformer: superjson,
+    errorFormatter({ shape, error }) {
+      return {
+        ...shape,
+        data: {
+          ...shape.data,
+          zodError: error.cause instanceof ZodError ? error.cause.flatten() : null,
+        },
+      };
+    },
+  });
 
 export const createTRPCRouter = t.router;
 export const middleware = t.middleware;

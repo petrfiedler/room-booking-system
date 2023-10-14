@@ -1,4 +1,4 @@
 import { isAuthed } from '../middlewares/isAuthed';
 import { publicProcedure } from './publicProcedure';
 
-export const protectedProcedure = publicProcedure.use(isAuthed);
+export const authedProcedure = publicProcedure.use(isAuthed);

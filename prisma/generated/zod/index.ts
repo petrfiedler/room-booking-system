@@ -1,0 +1,152 @@
+import { z } from 'zod';
+import type { Prisma } from '@prisma/client';
+
+/////////////////////////////////////////
+// HELPER FUNCTIONS
+/////////////////////////////////////////
+
+
+/////////////////////////////////////////
+// ENUMS
+/////////////////////////////////////////
+
+export const TransactionIsolationLevelSchema = z.enum(['ReadUncommitted','ReadCommitted','RepeatableRead','Serializable']);
+
+export const AccountScalarFieldEnumSchema = z.enum(['id','userId','type','provider','providerAccountId','refresh_token','access_token','expires_at','token_type','scope','id_token','session_state']);
+
+export const SessionScalarFieldEnumSchema = z.enum(['id','sessionToken','userId','expires']);
+
+export const UserScalarFieldEnumSchema = z.enum(['id','name','email','emailVerified','image']);
+
+export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
+
+export const RoomScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
+
+export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','isAdministrator','createdAt','updatedAt','userId','roomId']);
+
+export const GroupScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
+
+export const GroupOnUserScalarFieldEnumSchema = z.enum(['id','userId','groupId','isAdministrator','createdAt','updatedAt']);
+
+export const SortOrderSchema = z.enum(['asc','desc']);
+
+export const QueryModeSchema = z.enum(['default','insensitive']);
+
+export const NullsOrderSchema = z.enum(['first','last']);
+/////////////////////////////////////////
+// MODELS
+/////////////////////////////////////////
+
+/////////////////////////////////////////
+// ACCOUNT SCHEMA
+/////////////////////////////////////////
+
+export const AccountSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  type: z.string(),
+  provider: z.string(),
+  providerAccountId: z.string(),
+  refresh_token: z.string().nullable(),
+  access_token: z.string().nullable(),
+  expires_at: z.number().nullable(),
+  token_type: z.string().nullable(),
+  scope: z.string().nullable(),
+  id_token: z.string().nullable(),
+  session_state: z.string().nullable(),
+})
+
+export type Account = z.infer<typeof AccountSchema>
+
+/////////////////////////////////////////
+// SESSION SCHEMA
+/////////////////////////////////////////
+
+export const SessionSchema = z.object({
+  id: z.string(),
+  sessionToken: z.string(),
+  userId: z.string(),
+  expires: z.date(),
+})
+
+export type Session = z.infer<typeof SessionSchema>
+
+/////////////////////////////////////////
+// USER SCHEMA
+/////////////////////////////////////////
+
+export const UserSchema = z.object({
+  id: z.string(),
+  name: z.string().nullable(),
+  email: z.string().nullable(),
+  emailVerified: z.date().nullable(),
+  image: z.string().nullable(),
+})
+
+export type User = z.infer<typeof UserSchema>
+
+/////////////////////////////////////////
+// VERIFICATION TOKEN SCHEMA
+/////////////////////////////////////////
+
+export const VerificationTokenSchema = z.object({
+  identifier: z.string(),
+  token: z.string(),
+  expires: z.date(),
+})
+
+export type VerificationToken = z.infer<typeof VerificationTokenSchema>
+
+/////////////////////////////////////////
+// ROOM SCHEMA
+/////////////////////////////////////////
+
+export const RoomSchema = z.object({
+  id: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type Room = z.infer<typeof RoomSchema>
+
+/////////////////////////////////////////
+// ROOM ON USER SCHEMA
+/////////////////////////////////////////
+
+export const RoomOnUserSchema = z.object({
+  id: z.string(),
+  isAdministrator: z.boolean(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+  userId: z.string(),
+  roomId: z.string(),
+})
+
+export type RoomOnUser = z.infer<typeof RoomOnUserSchema>
+
+/////////////////////////////////////////
+// GROUP SCHEMA
+/////////////////////////////////////////
+
+export const GroupSchema = z.object({
+  id: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type Group = z.infer<typeof GroupSchema>
+
+/////////////////////////////////////////
+// GROUP ON USER SCHEMA
+/////////////////////////////////////////
+
+export const GroupOnUserSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  groupId: z.string(),
+  isAdministrator: z.boolean(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type GroupOnUser = z.infer<typeof GroupOnUserSchema>
