@@ -1,2 +1,1 @@
-import { ButtonExample } from "./ButtonExample";
-export { ButtonExample };
+export { ButtonExample } from "./ButtonExample";

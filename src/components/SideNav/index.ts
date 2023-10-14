@@ -1,2 +1,1 @@
-import { SideNav } from "./SideNav";
-export { SideNav };
+export { SideNav } from "./SideNav";
