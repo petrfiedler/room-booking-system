@@ -3,23 +3,15 @@ import { AppLogo } from "@/components/AppLogo";
 import { NavLinks } from "@/components/NavLinks";
 import classNames from "classnames";
 import { BiX } from "react-icons/bi";
+import { useSideNav } from "@/contexts/SideNavContext";
 
-type SideNavProps = {
-    isSideNavOpen: boolean;
-    setSideNavOpen: (value: boolean) => void;
-};
-
-export const SideNav = ({ isSideNavOpen, setSideNavOpen }: SideNavProps) => {
+export const SideNav = () => {
+    const { isSideNavOpen, closeSideNav } = useSideNav();
     const classes = classNames(styles.nav, isSideNavOpen && styles.open);
     return (
         <nav className={classes}>
             <AppLogo className={styles.logo} />
-            <BiX
-                className={styles.close}
-                onClick={() => {
-                    setSideNavOpen(false);
-                }}
-            />
+            <BiX className={styles.close} onClick={closeSideNav} />
             <NavLinks />
         </nav>
     );

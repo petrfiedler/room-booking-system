@@ -1,20 +1,13 @@
 import Styles from "./TopBar.module.css";
 import { BiMenu } from "react-icons/bi";
 import { AppLogo } from "@/components/AppLogo";
+import { useSideNav } from "@/contexts/SideNavContext";
 
-type TopBarProps = {
-    setSideNavOpen: (value: boolean) => void;
-};
-
-export const TopBar = ({ setSideNavOpen }: TopBarProps) => {
+export const TopBar = () => {
+    const { openSideNav } = useSideNav();
     return (
         <section className={Styles.topBar}>
-            <BiMenu
-                className={Styles.hamburger}
-                onClick={() => {
-                    setSideNavOpen(true);
-                }}
-            />
+            <BiMenu className={Styles.hamburger} onClick={openSideNav} />
             <AppLogo />
         </section>
     );

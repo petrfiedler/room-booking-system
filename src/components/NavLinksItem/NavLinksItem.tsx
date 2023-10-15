@@ -2,6 +2,7 @@ import Styles from "./NavLinksItem.module.css";
 import classNames from "classnames";
 import { ChildrenProps } from "@/types";
 import { useRouter } from "next/router";
+import { useSideNav } from "@/contexts/SideNavContext";
 
 type NavLinksItemProps = {
     href: string;
@@ -14,6 +15,7 @@ export const NavLinksItem = ({
     children,
 }: NavLinksItemProps) => {
     const router = useRouter();
+    const { closeSideNav } = useSideNav();
 
     const isActive = () => {
         if (exact) {
@@ -26,7 +28,12 @@ export const NavLinksItem = ({
     const classes = classNames(Styles.navItem, isActive() && Styles.active);
 
     return (
-        <li className={classes} onClick={() => router.push(href)}>
+        <li
+            className={classes}
+            onClick={() => {
+                router.push(href);
+                closeSideNav();
+            }}>
             {children}
         </li>
     );
