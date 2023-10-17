@@ -15,7 +15,7 @@ export const getGroup = authedProcedure
       schema: z.string(),
     });
 
-    const group = await ctx.db.group.findUnique({
+    const group = await ctx.prisma.group.findUnique({
       where: {
         id: parsedIdParseResult,
       },

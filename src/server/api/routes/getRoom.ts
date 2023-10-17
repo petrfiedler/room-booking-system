@@ -5,7 +5,7 @@ import { RoomSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
 import { parseLooseSchema } from '../parseLooseSchema';
 
-export const getGroup = authedProcedure
+export const getRoom = authedProcedure
   .meta({ openapi: { enabled: true, method: 'GET', path: '/room', protect: true } })
   .input(getRoomSchemaLoose)
   .output(RoomSchema)
@@ -15,7 +15,7 @@ export const getGroup = authedProcedure
       schema: z.string(),
     });
 
-    const group = await ctx.db.room.findUnique({
+    const group = await ctx.prisma.room.findUnique({
       where: {
         id: parsedIdParseResult,
       },

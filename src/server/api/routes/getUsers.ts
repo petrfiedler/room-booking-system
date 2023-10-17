@@ -14,7 +14,7 @@ export const getUsers = authedProcedure
       schema: z.array(z.string()),
     });
 
-    const users = await ctx.db.user.findMany({
+    const users = await ctx.prisma.user.findMany({
       where: {
         id: {
           in: parsedIdsParseResult,

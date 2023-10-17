@@ -1,10 +1,9 @@
 import { PrismaAdapter } from '@next-auth/prisma-adapter';
 import { type GetServerSidePropsContext } from 'next';
 import { getServerSession, type DefaultSession, type NextAuthOptions } from 'next-auth';
-import DiscordProvider from 'next-auth/providers/discord';
-
-import { env } from '@/env.mjs';
-import { db } from '@/server/db';
+import CredentialsProvider from 'next-auth/providers/credentials';
+import { prisma } from '@/server/prisma';
+import { credentialsSignUpSchema } from '@/validation';
 
 declare module 'next-auth' {
   interface Session extends DefaultSession {
@@ -21,21 +20,68 @@ declare module 'next-auth' {
   // }
 }
 export const authOptions: NextAuthOptions = {
-  adapter: PrismaAdapter(db),
+  adapter: PrismaAdapter(prisma),
   providers: [
-    DiscordProvider({
-      clientId: env.DISCORD_CLIENT_ID,
-      clientSecret: env.DISCORD_CLIENT_SECRET,
+    CredentialsProvider({
+      name: 'Credentials',
+      id: 'credentials-signin',
+      credentials: {
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Password', type: 'password' },
+      },
+      async authorize(credentials) {
+        if (!credentials) return null;
+
+        const user = await prisma.user.findFirst({
+          where: {
+            email: credentials.email,
+            password: credentials.password,
+          },
+        });
+
+        return user;
+      },
+    }),
+    CredentialsProvider({
+      name: 'Credentials',
+      id: 'credentials-signup',
+      credentials: {
+        email: { label: 'Email', type: 'email' },
+        password: { label: 'Password', type: 'password' },
+        confirmPassword: { label: 'Confirm password', type: 'password' },
+      },
+      async authorize(credentials) {
+        const parsedCredentials = credentialsSignUpSchema.safeParse({
+          email: credentials?.email,
+          password: credentials?.password,
+          confirmPassword: credentials?.confirmPassword,
+        });
+
+        if (!parsedCredentials.success) return null;
+
+        const user = await prisma.user.create({
+          data: {
+            email: parsedCredentials.data.email,
+            password: parsedCredentials.data.password,
+          },
+        });
+
+        return user;
+      },
     }),
   ],
   callbacks: {
-    session: ({ session, user }) => ({
+    session: ({ session }) => ({
       ...session,
       user: {
         ...session.user,
-        id: user.id,
       },
     }),
+  },
+  secret: process.env.NEXTAUTH_SECRET,
+  session: {
+    strategy: 'jwt',
+    maxAge: 30 * 24 * 60 * 60, // 30 Days
   },
 };
 

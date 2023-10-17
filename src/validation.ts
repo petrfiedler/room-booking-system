@@ -31,6 +31,30 @@ export const getRoomSchemaLoose = z.object({
 });
 
 /**
+ * AUTH
+ */
+
+export const credentialsSignUpSchema = z
+  .object({
+    email: z.string().email(),
+    password: z.string(),
+    confirmPassword: z.string(),
+  })
+  .superRefine(({ confirmPassword, password }, ctx) => {
+    if (confirmPassword !== password) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'The passwords did not match',
+      });
+    }
+  });
+
+export const credentialsSignInSchema = z.object({
+  email: z.string().email(),
+  password: z.string(),
+});
+
+/**
  * Garbage
  */
 export const getUsersSchema = z.object({

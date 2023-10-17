@@ -6,7 +6,7 @@ import { ZodError } from 'zod';
 import { OpenApiMeta } from 'trpc-openapi';
 
 import { getServerAuthSession } from '@/server/auth';
-import { db } from '@/server/db';
+import { prisma } from '@/server/prisma';
 import type { NextApiRequest, NextApiResponse } from 'next';
 
 type CreateContextOptions = {
@@ -20,7 +20,7 @@ const createInnerTRPCContext = (opts: CreateContextOptions) => {
     req: opts.req,
     res: opts.res,
     session: opts.session,
-    db,
+    prisma,
     test: true,
   };
 };

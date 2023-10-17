@@ -5,7 +5,7 @@ import { UserSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
 import { parseLooseSchema } from '../parseLooseSchema';
 
-export const getGroup = authedProcedure
+export const getUser = authedProcedure
   .meta({ openapi: { enabled: true, method: 'GET', path: '/user', protect: true } })
   .input(getUserSchemaLoose)
   .output(UserSchema)
@@ -15,7 +15,7 @@ export const getGroup = authedProcedure
       schema: z.string(),
     });
 
-    const group = await ctx.db.user.findUnique({
+    const group = await ctx.prisma.user.findUnique({
       where: {
         id: parsedIdParseResult,
       },

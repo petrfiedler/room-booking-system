@@ -1,9 +1,16 @@
 import Head from 'next/head';
-import { api } from '@/utils/api';
 import styles from './index.module.css';
 import { Button } from '@/components/Button';
+import { signOut, useSession } from 'next-auth/react';
+import { requireAuth } from '@/acl/requireAuth';
+
+export const getServerSideProps = requireAuth({
+  redirect: '/signin',
+});
 
 const Index = () => {
+  const { data: session } = useSession();
+
   return (
     <>
       <Head>
@@ -12,7 +19,8 @@ const Index = () => {
         <link rel="icon" href="/favicon.ico" />
       </Head>
       <main className={styles.main}>
-        <section></section>
+        <p>user: {JSON.stringify(session)}</p>
+        <Button onClick={() => signOut()}>Sign out</Button>
       </main>
     </>
   );
