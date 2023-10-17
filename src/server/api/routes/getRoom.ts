@@ -1,15 +1,27 @@
 import { TRPCError } from '@trpc/server';
-import { procedure } from '../trpc';
-import { getRoomSchema } from '@/validation';
+import { z } from 'zod';
+import { getRoomSchemaLoose } from '@/validation';
+import { RoomSchema } from 'prisma/generated/zod';
+import { authedProcedure } from '../procedures/authedProcedure';
+import { parseLooseSchema } from '../parseLooseSchema';
 
-export const getRoom = procedure.input(getRoomSchema).query(async ({ input, ctx }) => {
-  const room = await ctx.db.user.findUnique({
-    where: {
-      id: input.id,
-    },
+export const getGroup = authedProcedure
+  .meta({ openapi: { enabled: true, method: 'GET', path: '/room', protect: true } })
+  .input(getRoomSchemaLoose)
+  .output(RoomSchema)
+  .query(async ({ input, ctx }) => {
+    const parsedIdParseResult = parseLooseSchema({
+      input: input.id,
+      schema: z.string(),
+    });
+
+    const group = await ctx.db.room.findUnique({
+      where: {
+        id: parsedIdParseResult,
+      },
+    });
+
+    if (!group) throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found.' });
+
+    return group;
   });
-
-  if (!room) throw new TRPCError({ code: 'NOT_FOUND', message: 'Room not found.' });
-
-  return room;
-});
