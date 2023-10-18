@@ -16,7 +16,7 @@ export const AccountScalarFieldEnumSchema = z.enum(['id','userId','type','provid
 
 export const SessionScalarFieldEnumSchema = z.enum(['id','sessionToken','userId','expires']);
 
-export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password','emailVerified','image']);
+export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password','emailVerified','image','isAdministrator']);
 
 export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
 
@@ -25,6 +25,8 @@ export const RoomScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
 export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','isAccepted','createdAt','updatedAt']);
+
+export const RoomOnGroupScalarFieldEnumSchema = z.enum(['id','roomId','groupId','createdAt','updatedAt']);
 
 export const GroupScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 
@@ -84,6 +86,7 @@ export const UserSchema = z.object({
   password: z.string().nullable(),
   emailVerified: z.date().nullable(),
   image: z.string().nullable(),
+  isAdministrator: z.boolean(),
 })
 
 export type User = z.infer<typeof UserSchema>
@@ -143,6 +146,20 @@ export const RoomBookingSchema = z.object({
 })
 
 export type RoomBooking = z.infer<typeof RoomBookingSchema>
+
+/////////////////////////////////////////
+// ROOM ON GROUP SCHEMA
+/////////////////////////////////////////
+
+export const RoomOnGroupSchema = z.object({
+  id: z.string(),
+  roomId: z.string(),
+  groupId: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type RoomOnGroup = z.infer<typeof RoomOnGroupSchema>
 
 /////////////////////////////////////////
 // GROUP SCHEMA

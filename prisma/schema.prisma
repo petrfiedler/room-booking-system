@@ -50,17 +50,18 @@ model Session {
 }
 
 model User {
-    id            String        @id @default(cuid())
-    name          String?
-    email         String?       @unique
-    password      String?
-    emailVerified DateTime?
-    image         String?
-    accounts      Account[]
-    sessions      Session[]
-    rooms         RoomOnUser[]
-    groups        GroupOnUser[]
-    roomBookings  RoomBooking[]
+    id              String        @id @default(cuid())
+    name            String?
+    email           String?       @unique
+    password        String?
+    emailVerified   DateTime?
+    image           String?
+    isAdministrator Boolean       @default(false)
+    accounts        Account[]
+    sessions        Session[]
+    rooms           RoomOnUser[]
+    groups          GroupOnUser[]
+    roomBookings    RoomBooking[]
 }
 
 model VerificationToken {
@@ -74,7 +75,8 @@ model VerificationToken {
 model Room {
     id        String        @id @default(cuid())
     users     RoomOnUser[]
-    booking   RoomBooking[]
+    bookings  RoomBooking[]
+    groups    RoomOnGroup[]
     createdAt DateTime      @default(now())
     updatedAt DateTime      @updatedAt
 }
@@ -103,9 +105,20 @@ model RoomBooking {
     updatedAt  DateTime @updatedAt
 }
 
+model RoomOnGroup {
+    id        String   @id @default(cuid())
+    room      Room     @relation(fields: [roomId], references: [id])
+    roomId    String
+    group     Group    @relation(fields: [groupId], references: [id])
+    groupId   String
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
+}
+
 model Group {
     id        String        @id @default(cuid())
     users     GroupOnUser[]
+    rooms     RoomOnGroup[]
     createdAt DateTime      @default(now())
     updatedAt DateTime      @updatedAt
 }

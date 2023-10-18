@@ -7,7 +7,7 @@ export const isAuthed = middleware(({ ctx, next }) => {
 
   return next({
     ctx: {
-      session: { ...ctx.session, session: ctx.session, test: ctx.test },
+      session: { ...ctx.session },
     },
   });
 });

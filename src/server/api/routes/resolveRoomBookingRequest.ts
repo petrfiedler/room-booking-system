@@ -2,7 +2,7 @@ import { resolveBookRoomRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { roomAdminProcedure } from '../procedures/roomAdminProcedure';
 
-export const createBookRoomRequest = roomAdminProcedure
+export const resolveRoomBookingRequest = roomAdminProcedure
   .meta({ openapi: { enabled: true, method: 'POST', path: '/room/book/resolve', protect: true } })
   .input(resolveBookRoomRequestSchema)
   .output(RoomBookingSchema)
