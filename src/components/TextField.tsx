@@ -6,7 +6,7 @@ export type TextFieldProps = {
 };
 
 export const TextField = ({ name, type = 'text' }: TextFieldProps) => {
-  const [field, _meta, helpers] = useField(name);
+  const [field, _meta, helpers] = useField<string>(name);
 
   return (
     <div style={{ marginBottom: 10, padding: '1rem' }}>

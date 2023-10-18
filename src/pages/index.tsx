@@ -9,7 +9,9 @@ export const getServerSideProps = requireAuth({
 });
 
 const Index = () => {
-  const { data: session } = useSession();
+  const { data: session, status } = useSession();
+
+  console.log(status);
 
   return (
     <>
