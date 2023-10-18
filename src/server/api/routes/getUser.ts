@@ -1,23 +1,16 @@
 import { TRPCError } from '@trpc/server';
-import { z } from 'zod';
-import { getUserSchemaLoose } from '@/validation';
+import { getUserSchema } from '@/validation';
 import { UserSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
-import { parseLooseSchema } from '../parseLooseSchema';
 
 export const getUser = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'GET', path: '/user', protect: true } })
-  .input(getUserSchemaLoose)
+  .meta({ openapi: { enabled: true, method: 'POST', path: '/user/get', protect: true } })
+  .input(getUserSchema)
   .output(UserSchema)
   .query(async ({ input, ctx }) => {
-    const parsedIdParseResult = parseLooseSchema({
-      input: input.id,
-      schema: z.string(),
-    });
-
     const group = await ctx.prisma.user.findUnique({
       where: {
-        id: parsedIdParseResult,
+        id: input.id,
       },
     });
 
