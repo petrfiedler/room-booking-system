@@ -47,8 +47,13 @@ export const getGroupSchema = z.object({
   id: z.string().optional(),
 });
 
-export const bookRoomSchema = z.object({
+export const createBookRoomRequestSchema = z.object({
   id: z.string(),
   dateFrom: z.string().datetime(),
   dateTo: z.string().datetime(),
+});
+
+export const resolveBookRoomRequestSchema = z.object({
+  id: z.string(),
+  accept: z.boolean(),
 });

@@ -24,7 +24,7 @@ export const RoomScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
-export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','createdAt','updatedAt']);
+export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','isAccepted','createdAt','updatedAt']);
 
 export const GroupScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 
@@ -137,6 +137,7 @@ export const RoomBookingSchema = z.object({
   roomId: z.string(),
   bookFrom: z.date(),
   bookTo: z.date(),
+  isAccepted: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
 })
