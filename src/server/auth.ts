@@ -71,10 +71,15 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    session: ({ session }) => ({
+    jwt: ({ token, user }) => ({
+      ...token,
+      id: user.id,
+    }),
+    session: ({ session, token }) => ({
       ...session,
       user: {
         ...session.user,
+        id: token.id,
       },
     }),
   },

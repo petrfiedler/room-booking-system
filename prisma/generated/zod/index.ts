@@ -22,7 +22,9 @@ export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','toke
 
 export const RoomScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 
-export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','isAdministrator','createdAt','updatedAt','userId','roomId']);
+export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
+
+export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','createdAt','updatedAt']);
 
 export const GroupScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
 
@@ -116,14 +118,30 @@ export type Room = z.infer<typeof RoomSchema>
 
 export const RoomOnUserSchema = z.object({
   id: z.string(),
+  userId: z.string(),
+  roomId: z.string(),
   isAdministrator: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
-  userId: z.string(),
-  roomId: z.string(),
 })
 
 export type RoomOnUser = z.infer<typeof RoomOnUserSchema>
+
+/////////////////////////////////////////
+// ROOM BOOKING SCHEMA
+/////////////////////////////////////////
+
+export const RoomBookingSchema = z.object({
+  id: z.string(),
+  userId: z.string(),
+  roomId: z.string(),
+  bookFrom: z.date(),
+  bookTo: z.date(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type RoomBooking = z.infer<typeof RoomBookingSchema>
 
 /////////////////////////////////////////
 // GROUP SCHEMA
