@@ -1,7 +1,7 @@
 import Head from "next/head";
 import { api } from "@/utils/api";
 import styles from "./index.module.css";
-import { ButtonExample } from "@/components/ButtonExample";
+import { Button } from "@/components/Button";
 
 const Index = () => {
     const greetings = api.test.useQuery({ name: "John" }, { enabled: false });
@@ -15,9 +15,9 @@ const Index = () => {
             </Head>
             <main className={styles.main}>
                 <section>
-                    <ButtonExample onClick={() => greetings.refetch()}>
+                    <Button onClick={() => greetings.refetch()}>
                         Get greetings
-                    </ButtonExample>
+                    </Button>
                     <p>{greetings.data}</p>
                 </section>
             </main>

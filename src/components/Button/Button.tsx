@@ -2,7 +2,7 @@ import { ChildrenProps, ClassNameProps } from "@/types";
 import { MouseEventHandler } from "react";
 import { Loading } from "@/components/Loading";
 import { useRouter } from "next/router";
-import ButtonStyles from "./ButtonExample.module.css";
+import styles from "./Button.module.css";
 import classNames from "classnames";
 
 type ButtonProps = {
@@ -11,10 +11,11 @@ type ButtonProps = {
     loading?: boolean;
     type?: "button" | "submit" | "reset";
     disabled?: boolean;
+    appearance?: "default" | "signin";
 } & ChildrenProps &
     ClassNameProps;
 
-export const ButtonExample = ({
+export const Button = ({
     onClick,
     loading,
     type = "button",
@@ -22,6 +23,7 @@ export const ButtonExample = ({
     disabled,
     className,
     children,
+    appearance = "default",
 }: ButtonProps) => {
     const router = useRouter();
 
@@ -29,9 +31,12 @@ export const ButtonExample = ({
         <button
             type={type}
             className={classNames(
-                ButtonStyles.button,
-                { [ButtonStyles.disabled!]: disabled },
-                className
+                styles.button,
+                { [styles.disabled!]: disabled },
+                className,
+                {
+                    [styles.signin!]: appearance === "signin",
+                }
             )}
             onClick={href ? () => router.push(href) : onClick}>
             {loading ? <Loading /> : children}
