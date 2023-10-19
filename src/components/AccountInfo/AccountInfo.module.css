@@ -1,0 +1,33 @@
+.accountInfo {
+    display: grid;
+    grid-template-columns: 3rem auto;
+    grid-template-rows: 1.5rem 1.5rem;
+    align-items: center;
+    gap: 0 0.5rem;
+    white-space: nowrap;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.userImage {
+    grid-row: 1 / span 2;
+    font-size: 3rem;
+}
+
+.userImage img {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+    overflow: hidden;
+}
+
+.userEmail {
+    color: var(--color-grey-dark);
+}
+
+.accountInfo:hover > ul {
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}

@@ -4,6 +4,8 @@
     top: 0px;
     flex-shrink: 0;
     flex-basis: 16rem;
+    max-width: min(16rem, 100vw);
+    overflow: hidden;
     background-color: var(--color-primary-darker);
     color: var(--color-white);
     padding: 1.5rem;

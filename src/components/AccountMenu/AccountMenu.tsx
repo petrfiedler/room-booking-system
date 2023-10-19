@@ -1,11 +1,14 @@
 import styles from "./AccountMenu.module.css";
 import { Button } from "@/components/Button";
+import { AccountInfo } from "@/components/AccountInfo";
+import { useSession } from "next-auth/react";
 export const AccountMenu = () => {
-    const isUserSignedIn = false;
+    const { data: session, status } = useSession();
+    const isUserSignedIn = status === "authenticated";
     return (
         <section className={styles.accountMenu}>
             {isUserSignedIn ? (
-                <p>uživatel přihlášen</p>
+                <AccountInfo />
             ) : (
                 <Button href="signin" appearance="signin">
                     Přihlásit se
