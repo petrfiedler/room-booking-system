@@ -3,15 +3,18 @@ import { useSession } from "next-auth/react";
 import { BiUserCircle } from "react-icons/bi";
 import { AccountDropdown } from "@/components/AccountDropdown";
 import { useRouter } from "next/router";
+import { useSideNav } from "@/contexts/SideNavContext";
 
 export const AccountInfo = () => {
     const { data: session, status } = useSession();
     const router = useRouter();
+    const { closeSideNav } = useSideNav();
     return (
         <ul
             className={styles.accountInfo}
             onClick={() => {
                 router.push("profile");
+                closeSideNav();
             }}>
             <li className={styles.userImage}>
                 {session?.user.image ? (

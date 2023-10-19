@@ -38,7 +38,14 @@ export const Button = ({
                     [styles.signin!]: appearance === "signin",
                 }
             )}
-            onClick={href ? () => router.push(href) : onClick}>
+            onClick={(e) => {
+                if (href) {
+                    router.push(href);
+                }
+                if (onClick) {
+                    onClick(e);
+                }
+            }}>
             {loading ? <Loading /> : children}
         </button>
     );

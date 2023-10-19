@@ -5,7 +5,7 @@ import classNames from "classnames";
 
 type AccountDropdownItemProps = {
     href?: string;
-    onClick?: () => void;
+    onClick?: (e: React.MouseEvent<HTMLLIElement>) => void;
     appearance?: "default" | "signout";
 } & ChildrenProps;
 
@@ -26,8 +26,9 @@ export const AccountDropdownItem = ({
                 e.stopPropagation();
                 if (href) {
                     router.push(href);
-                } else if (onClick) {
-                    onClick();
+                }
+                if (onClick) {
+                    onClick(e);
                 }
             }}>
             {children}
