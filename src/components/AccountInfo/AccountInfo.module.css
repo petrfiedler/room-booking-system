@@ -25,9 +25,3 @@
 .userEmail {
     color: var(--color-grey-dark);
 }
-
-.accountInfo:hover > ul {
-    display: block;
-    visibility: visible;
-    opacity: 1;
-}

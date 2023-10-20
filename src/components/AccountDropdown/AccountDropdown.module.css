@@ -9,11 +9,16 @@
     z-index: 1;
     box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.2);
     color: var(--color-black);
-    visibility: hidden;
-    transition-property: all;
+    transition-property: opacity, visibility;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 100ms;
+    visibility: hidden;
     opacity: 0;
+}
+
+.accountDropdown.visible {
+    visibility: visible;
+    opacity: 1;
 }
 
 @media screen and (max-width: 768px) {
