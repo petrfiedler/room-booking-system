@@ -25,11 +25,11 @@ const SignIn = () => {
             password: string;
         }>
     ) => {
-        if (errors?.email == "Required") {
+        if (errors?.email === "Required") {
             setErrorMessage("Zadejte email");
-        } else if (errors?.email == "Invalid email") {
+        } else if (errors?.email === "Invalid email") {
             setErrorMessage("Zadejte platný email");
-        } else if (errors?.password == "Required") {
+        } else if (errors?.password === "Required") {
             setErrorMessage("Zadejte heslo");
         }
     };
