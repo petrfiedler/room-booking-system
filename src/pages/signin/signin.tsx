@@ -1,25 +1,38 @@
 import Head from "next/head";
 import styles from "./signin.module.css";
+import { signIn } from "next-auth/react";
+import { Formik, FormikErrors } from "formik";
 import { Button } from "@/components/Button";
-import { signIn, useSession } from "next-auth/react";
-import { Formik } from "formik";
 import { TextField } from "@/components/TextField";
 import { ContentSection } from "@/components/ContentSection";
+import { ErrorMessage } from "@/components/ErrorMessage";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import { credentialsSignInSchema } from "@/validation";
 import { requireNotAuth } from "@/acl/requireNotAuth";
 import Link from "next/link";
+import { useState } from "react";
 
 export const getServerSideProps = requireNotAuth({
     redirect: "/",
 });
 
 const SignIn = () => {
-    const { data: session } = useSession();
+    const [errorMessage, setErrorMessage] = useState("");
 
-    console.log(session);
-
-    // TODO: input validation
+    const handleInputErrors = (
+        errors: FormikErrors<{
+            email: string;
+            password: string;
+        }>
+    ) => {
+        if (errors?.email == "Required") {
+            setErrorMessage("Zadejte email");
+        } else if (errors?.email == "Invalid email") {
+            setErrorMessage("Zadejte platný email");
+        } else if (errors?.password == "Required") {
+            setErrorMessage("Zadejte heslo");
+        }
+    };
 
     return (
         <main className={styles.main}>
@@ -43,7 +56,7 @@ const SignIn = () => {
                     onSubmit={async (values) =>
                         signIn("credentials-signin", values)
                     }>
-                    {({ handleSubmit, isSubmitting, isValid, values }) => (
+                    {({ handleSubmit, isSubmitting, isValid, errors }) => (
                         <form onSubmit={handleSubmit}>
                             <TextField
                                 type="email"
@@ -56,9 +69,12 @@ const SignIn = () => {
                                 label="Heslo"
                             />
 
+                            <ErrorMessage message={errorMessage} />
+
                             <Button
                                 type="submit"
-                                disabled={isSubmitting || !isValid}>
+                                disabled={isSubmitting || !isValid}
+                                onClick={() => handleInputErrors(errors)}>
                                 Přihlásit se
                             </Button>
                         </form>
