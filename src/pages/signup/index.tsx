@@ -73,7 +73,7 @@ const SignUp = () => {
             });
 
             if (!res?.ok) {
-              setErrorMessage('Email již existuje');
+              setErrorMessage('Účet s tímto emailem již existuje');
               return;
             }
 

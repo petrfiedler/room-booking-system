@@ -68,7 +68,7 @@ const SignIn = () => {
             });
 
             if (!res?.ok) {
-              setErrorMessage('Uživatel neexistuje');
+              setErrorMessage('Špatné přihlašovací údaje');
               return;
             }
 
