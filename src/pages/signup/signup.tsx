@@ -11,6 +11,7 @@ import { ContentSection } from '@/components/ContentSection';
 import Link from 'next/link';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
@@ -18,6 +19,7 @@ export const getServerSideProps = requireNotAuth({
 
 const SignUp = () => {
   const [errorMessage, setErrorMessage] = useState('');
+  const router = useRouter();
 
   const handleInputErrors = (
     errors: FormikErrors<{
@@ -56,7 +58,19 @@ const SignUp = () => {
             confirmPassword: '',
           }}
           validationSchema={toFormikValidationSchema(credentialsSignUpSchema)}
-          onSubmit={async (values) => signIn('credentials-signup', values)}
+          onSubmit={async (values) => {
+            const res = await signIn('credentials-signup', {
+              ...values,
+              redirect: false,
+            });
+
+            if (!res?.ok) {
+              setErrorMessage('Email již existuje');
+              return;
+            }
+
+            router.push('/');
+          }}
         >
           {({ handleSubmit, isSubmitting, isValid, errors }) => (
             <form onSubmit={handleSubmit}>

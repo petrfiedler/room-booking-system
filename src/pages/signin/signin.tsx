@@ -11,6 +11,7 @@ import { credentialsSignInSchema } from '@/validation';
 import { requireNotAuth } from '@/acl/requireNotAuth';
 import Link from 'next/link';
 import { useState } from 'react';
+import { useRouter } from 'next/router';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
@@ -18,6 +19,7 @@ export const getServerSideProps = requireNotAuth({
 
 const SignIn = () => {
   const [errorMessage, setErrorMessage] = useState('');
+  const router = useRouter();
 
   const handleInputErrors = (
     errors: FormikErrors<{
@@ -50,7 +52,19 @@ const SignIn = () => {
             password: '',
           }}
           validationSchema={toFormikValidationSchema(credentialsSignInSchema)}
-          onSubmit={async (values) => signIn('credentials-signin', values)}
+          onSubmit={async (values) => {
+            const res = await signIn('credentials-signin', {
+              ...values,
+              redirect: false,
+            });
+
+            if (!res?.ok) {
+              setErrorMessage('Uživatel neexistuje');
+              return;
+            }
+
+            router.push('/');
+          }}
         >
           {({ handleSubmit, isSubmitting, isValid, errors }) => (
             <form onSubmit={handleSubmit}>
