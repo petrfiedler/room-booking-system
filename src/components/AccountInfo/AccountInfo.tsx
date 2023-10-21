@@ -5,6 +5,7 @@ import { AccountDropdown } from '@/components/AccountDropdown';
 import { useRouter } from 'next/router';
 import { useSideNav } from '@/contexts/SideNavContext';
 import { useState } from 'react';
+import classNames from 'classnames';
 
 export const AccountInfo = () => {
   const { data: session, status } = useSession();
@@ -28,8 +29,17 @@ export const AccountInfo = () => {
           <BiUserCircle />
         )}
       </li>
-      <li className={styles.userName}>{session?.user.name || 'uživatel'}</li>
-      <li className={styles.userEmail}>{session?.user.email}</li>
+      <li
+        className={classNames(
+          styles.userName,
+          !session?.user.name && styles.emailName
+        )}
+      >
+        {session?.user.name || session?.user.email || 'uživatelský účet'}
+      </li>
+      {session?.user.name && (
+        <li className={styles.userEmail}>{session?.user.email}</li>
+      )}
       <AccountDropdown isVisible={isDropdownVisible} />
     </ul>
   );
