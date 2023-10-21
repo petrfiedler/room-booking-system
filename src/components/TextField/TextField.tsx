@@ -1,3 +1,4 @@
+import { useEffect, useId } from 'react';
 import styles from './TextField.module.css';
 import { useField } from 'formik';
 
@@ -8,17 +9,29 @@ export type TextFieldProps = {
 };
 
 export const TextField = ({ name, type = 'text', label }: TextFieldProps) => {
-  const [field, _meta, helpers] = useField<string>(name);
+  const [field, meta, helpers] = useField<string>(name);
+  const id = useId();
+
+  useEffect(() => {
+    const input = document.getElementById(id) as HTMLInputElement;
+
+    if (input.value && !meta.touched && !meta.value) {
+      helpers.setValue(input.value);
+      helpers.setTouched(true);
+    }
+  }, []);
 
   return (
     <>
-      {label && <label htmlFor={name}>{label}</label>}
+      {label && <label htmlFor={id}>{label}</label>}
       <input
+        id={id}
         type={type}
+        name={name}
         value={field.value}
-        onChange={(event) => helpers.setValue(event.target.value)}
+        onBlur={field.onBlur}
+        onChange={field.onChange}
         className={styles.textField}
-        id={name}
       />
     </>
   );
