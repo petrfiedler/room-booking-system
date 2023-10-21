@@ -5,34 +5,89 @@ import type { Prisma } from '@prisma/client';
 // HELPER FUNCTIONS
 /////////////////////////////////////////
 
-
 /////////////////////////////////////////
 // ENUMS
 /////////////////////////////////////////
 
-export const TransactionIsolationLevelSchema = z.enum(['ReadUncommitted','ReadCommitted','RepeatableRead','Serializable']);
+export const TransactionIsolationLevelSchema = z.enum([
+  'ReadUncommitted',
+  'ReadCommitted',
+  'RepeatableRead',
+  'Serializable',
+]);
 
-export const AccountScalarFieldEnumSchema = z.enum(['id','userId','type','provider','providerAccountId','refresh_token','access_token','expires_at','token_type','scope','id_token','session_state']);
+export const AccountScalarFieldEnumSchema = z.enum([
+  'id',
+  'userId',
+  'type',
+  'provider',
+  'providerAccountId',
+  'refresh_token',
+  'access_token',
+  'expires_at',
+  'token_type',
+  'scope',
+  'id_token',
+  'session_state',
+]);
 
-export const SessionScalarFieldEnumSchema = z.enum(['id','sessionToken','userId','expires']);
+export const SessionScalarFieldEnumSchema = z.enum([
+  'id',
+  'sessionToken',
+  'userId',
+  'expires',
+]);
 
-export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password','emailVerified','image']);
+export const UserScalarFieldEnumSchema = z.enum([
+  'id',
+  'name',
+  'email',
+  'password',
+  'emailVerified',
+  'image',
+]);
 
-export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
+export const VerificationTokenScalarFieldEnumSchema = z.enum([
+  'identifier',
+  'token',
+  'expires',
+]);
 
-export const RoomScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
+export const RoomScalarFieldEnumSchema = z.enum([
+  'id',
+  'createdAt',
+  'updatedAt',
+]);
 
-export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','isAdministrator','createdAt','updatedAt','userId','roomId']);
+export const RoomOnUserScalarFieldEnumSchema = z.enum([
+  'id',
+  'isAdministrator',
+  'createdAt',
+  'updatedAt',
+  'userId',
+  'roomId',
+]);
 
-export const GroupScalarFieldEnumSchema = z.enum(['id','createdAt','updatedAt']);
+export const GroupScalarFieldEnumSchema = z.enum([
+  'id',
+  'createdAt',
+  'updatedAt',
+]);
 
-export const GroupOnUserScalarFieldEnumSchema = z.enum(['id','userId','groupId','isAdministrator','createdAt','updatedAt']);
+export const GroupOnUserScalarFieldEnumSchema = z.enum([
+  'id',
+  'userId',
+  'groupId',
+  'isAdministrator',
+  'createdAt',
+  'updatedAt',
+]);
 
-export const SortOrderSchema = z.enum(['asc','desc']);
+export const SortOrderSchema = z.enum(['asc', 'desc']);
 
-export const QueryModeSchema = z.enum(['default','insensitive']);
+export const QueryModeSchema = z.enum(['default', 'insensitive']);
 
-export const NullsOrderSchema = z.enum(['first','last']);
+export const NullsOrderSchema = z.enum(['first', 'last']);
 /////////////////////////////////////////
 // MODELS
 /////////////////////////////////////////
@@ -54,9 +109,9 @@ export const AccountSchema = z.object({
   scope: z.string().nullable(),
   id_token: z.string().nullable(),
   session_state: z.string().nullable(),
-})
+});
 
-export type Account = z.infer<typeof AccountSchema>
+export type Account = z.infer<typeof AccountSchema>;
 
 /////////////////////////////////////////
 // SESSION SCHEMA
@@ -67,9 +122,9 @@ export const SessionSchema = z.object({
   sessionToken: z.string(),
   userId: z.string(),
   expires: z.date(),
-})
+});
 
-export type Session = z.infer<typeof SessionSchema>
+export type Session = z.infer<typeof SessionSchema>;
 
 /////////////////////////////////////////
 // USER SCHEMA
@@ -82,9 +137,9 @@ export const UserSchema = z.object({
   password: z.string().nullable(),
   emailVerified: z.date().nullable(),
   image: z.string().nullable(),
-})
+});
 
-export type User = z.infer<typeof UserSchema>
+export type User = z.infer<typeof UserSchema>;
 
 /////////////////////////////////////////
 // VERIFICATION TOKEN SCHEMA
@@ -94,9 +149,9 @@ export const VerificationTokenSchema = z.object({
   identifier: z.string(),
   token: z.string(),
   expires: z.date(),
-})
+});
 
-export type VerificationToken = z.infer<typeof VerificationTokenSchema>
+export type VerificationToken = z.infer<typeof VerificationTokenSchema>;
 
 /////////////////////////////////////////
 // ROOM SCHEMA
@@ -106,9 +161,9 @@ export const RoomSchema = z.object({
   id: z.string(),
   createdAt: z.date(),
   updatedAt: z.date(),
-})
+});
 
-export type Room = z.infer<typeof RoomSchema>
+export type Room = z.infer<typeof RoomSchema>;
 
 /////////////////////////////////////////
 // ROOM ON USER SCHEMA
@@ -121,9 +176,9 @@ export const RoomOnUserSchema = z.object({
   updatedAt: z.date(),
   userId: z.string(),
   roomId: z.string(),
-})
+});
 
-export type RoomOnUser = z.infer<typeof RoomOnUserSchema>
+export type RoomOnUser = z.infer<typeof RoomOnUserSchema>;
 
 /////////////////////////////////////////
 // GROUP SCHEMA
@@ -133,9 +188,9 @@ export const GroupSchema = z.object({
   id: z.string(),
   createdAt: z.date(),
   updatedAt: z.date(),
-})
+});
 
-export type Group = z.infer<typeof GroupSchema>
+export type Group = z.infer<typeof GroupSchema>;
 
 /////////////////////////////////////////
 // GROUP ON USER SCHEMA
@@ -148,6 +203,6 @@ export const GroupOnUserSchema = z.object({
   isAdministrator: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
-})
+});
 
-export type GroupOnUser = z.infer<typeof GroupOnUserSchema>
+export type GroupOnUser = z.infer<typeof GroupOnUserSchema>;

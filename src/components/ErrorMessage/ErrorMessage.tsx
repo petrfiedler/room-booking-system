@@ -1,15 +1,13 @@
-import styles from "./ErrorMessage.module.css";
+import styles from './ErrorMessage.module.css';
 
 type ErrorMessageProps = {
-    message?: string;
+  message?: string;
 };
 
 export const ErrorMessage = ({ message }: ErrorMessageProps) => {
-    return (
-        <>
-            {message && (
-                <section className={styles.errorMessage}>{message}</section>
-            )}
-        </>
-    );
+  return (
+    <>
+      {message && <section className={styles.errorMessage}>{message}</section>}
+    </>
+  );
 };

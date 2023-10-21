@@ -1,21 +1,22 @@
-import styles from "./ContentSection.module.css";
-import { ChildrenProps } from "@/types";
-import classNames from "classnames";
+import styles from './ContentSection.module.css';
+import { ChildrenProps } from '@/types';
+import classNames from 'classnames';
 
 export type ContentSectionProps = {
-    appearance?: "default" | "form";
+  appearance?: 'default' | 'form';
 } & ChildrenProps;
 
 export const ContentSection = ({
-    appearance = "default",
-    children,
+  appearance = 'default',
+  children,
 }: ContentSectionProps) => {
-    return (
-        <section
-            className={classNames(styles.contentSection, {
-                [styles.form!]: appearance === "form",
-            })}>
-            {children}
-        </section>
-    );
+  return (
+    <section
+      className={classNames(styles.contentSection, {
+        [styles.form!]: appearance === 'form',
+      })}
+    >
+      {children}
+    </section>
+  );
 };

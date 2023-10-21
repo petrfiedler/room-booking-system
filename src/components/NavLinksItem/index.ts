@@ -1,1 +1,1 @@
-export { NavLinksItem } from "./NavLinksItem";
+export { NavLinksItem } from './NavLinksItem';

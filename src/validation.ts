@@ -1,49 +1,49 @@
-import { z } from "zod";
+import { z } from 'zod';
 /**
  * AUTH
  */
 
 export const credentialsSignUpSchema = z
-    .object({
-        email: z.string().email(),
-        password: z.string(),
-        confirmPassword: z.string(),
-    })
-    .superRefine(({ confirmPassword, password }, ctx) => {
-        if (confirmPassword !== password) {
-            ctx.addIssue({
-                code: "custom",
-                message: "Passwords do not match",
-                path: ["confirmPassword"],
-            });
-        }
-    });
-
-export const credentialsSignInSchema = z.object({
+  .object({
     email: z.string().email(),
     password: z.string(),
+    confirmPassword: z.string(),
+  })
+  .superRefine(({ confirmPassword, password }, ctx) => {
+    if (confirmPassword !== password) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'Passwords do not match',
+        path: ['confirmPassword'],
+      });
+    }
+  });
+
+export const credentialsSignInSchema = z.object({
+  email: z.string().email(),
+  password: z.string(),
 });
 
 export const getUsersSchema = z.object({
-    ids: z.array(z.string()).optional(),
+  ids: z.array(z.string()).optional(),
 });
 
 export const getUserSchema = z.object({
-    id: z.string().optional(),
+  id: z.string().optional(),
 });
 
 export const getRoomsSchema = z.object({
-    ids: z.array(z.string()).optional(),
+  ids: z.array(z.string()).optional(),
 });
 
 export const getRoomSchema = z.object({
-    id: z.string().optional(),
+  id: z.string().optional(),
 });
 
 export const getGroupsSchema = z.object({
-    ids: z.array(z.string()).optional(),
+  ids: z.array(z.string()).optional(),
 });
 
 export const getGroupSchema = z.object({
-    id: z.string().optional(),
+  id: z.string().optional(),
 });

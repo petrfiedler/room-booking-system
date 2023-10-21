@@ -1,1 +1,1 @@
-export { AccountDropdownItem } from "./AccountDropdownItem";
+export { AccountDropdownItem } from './AccountDropdownItem';

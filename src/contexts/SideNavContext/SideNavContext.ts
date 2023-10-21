@@ -1,11 +1,11 @@
-import { createContext } from "react";
+import { createContext } from 'react';
 
 type SideNavContextType = {
-    isSideNavOpen: boolean;
-    openSideNav: () => void;
-    closeSideNav: () => void;
+  isSideNavOpen: boolean;
+  openSideNav: () => void;
+  closeSideNav: () => void;
 };
 
 export const SideNavContext = createContext<SideNavContextType | undefined>(
-    undefined
+  undefined
 );

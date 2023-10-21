@@ -1,20 +1,20 @@
 .textField {
-    border-width: 0.1rem;
-    border-color: var(--color-grey-medium);
-    border-radius: 0.5rem;
-    padding: 0.75rem;
-    width: 100%;
-    margin-bottom: 1rem;
+  border-width: 0.1rem;
+  border-color: var(--color-grey-medium);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  width: 100%;
+  margin-bottom: 1rem;
 }
 
 .textField:focus,
 .textField:active {
-    outline: 0.1rem solid var(--color-primary);
-    border-color: var(--color-primary);
+  outline: 0.1rem solid var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .textField:-webkit-autofill,
 .textField:-webkit-autofill:hover,
 .textField:-webkit-autofill:focus {
-    -webkit-box-shadow: 0 0 0px 1000px var(--color-white) inset;
+  -webkit-box-shadow: 0 0 0px 1000px var(--color-white) inset;
 }

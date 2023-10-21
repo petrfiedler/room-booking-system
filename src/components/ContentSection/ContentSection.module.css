@@ -1,45 +1,45 @@
 .contentSection {
-    background-color: var(--color-white);
-    padding: 2rem;
-    border-radius: 0.75rem;
-    box-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.1);
-    margin: 1rem;
+  background-color: var(--color-white);
+  padding: 2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.1);
+  margin: 1rem;
 }
 
 @media screen and (max-width: 768px) {
-    .contentSection {
-        padding: 1rem;
-    }
+  .contentSection {
+    padding: 1rem;
+  }
 }
 
 .contentSection.form {
-    width: 24rem;
-    max-width: 100%;
+  width: 24rem;
+  max-width: 100%;
 }
 
 .contentSection.form h1 {
-    margin-bottom: 1rem;
-    font-size: 1.5rem;
-    font-weight: bold;
-    text-align: center;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-align: center;
 }
 
 .contentSection.form button {
-    margin-top: 1rem;
-    width: 100%;
+  margin-top: 1rem;
+  width: 100%;
 }
 
 .contentSection.form p {
-    text-align: center;
-    margin-bottom: 1rem;
-    color: var(--color-grey-darker);
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--color-grey-darker);
 }
 
 .contentSection.form a {
-    color: var(--color-secondary);
-    text-decoration: none;
+  color: var(--color-secondary);
+  text-decoration: none;
 }
 
 .contentSection.form a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }

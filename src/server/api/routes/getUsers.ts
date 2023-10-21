@@ -4,7 +4,14 @@ import { authedProcedure } from '../procedures/authedProcedure';
 import { getUsersSchema } from '../../../validation';
 
 export const getUsers = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'POST', path: '/users/list', protect: true } })
+  .meta({
+    openapi: {
+      enabled: true,
+      method: 'POST',
+      path: '/users/list',
+      protect: true,
+    },
+  })
   .input(getUsersSchema)
   .output(z.array(UserSchema))
   .query(async ({ input, ctx }) => {
