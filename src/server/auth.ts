@@ -8,6 +8,8 @@ import {
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/server/prisma';
 import { credentialsSignUpSchema } from '@/validation';
+import GitHubProvider from 'next-auth/providers/github';
+import { env } from '@/env.mjs';
 
 declare module 'next-auth' {
   interface Session extends DefaultSession {
@@ -26,6 +28,10 @@ declare module 'next-auth' {
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
   providers: [
+    GitHubProvider({
+      clientId: env.GITHUB_CLIENT_ID,
+      clientSecret: env.GITHUB_CLIENT_SECRET,
+    }),
     CredentialsProvider({
       name: 'Credentials',
       id: 'credentials-signin',

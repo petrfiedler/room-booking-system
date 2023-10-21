@@ -46,6 +46,9 @@ const SignIn = () => {
         <p>
           Nemáte ještě účet? <Link href="/signup">Zaregistrujte se</Link>
         </p>
+
+        <Button onClick={() => signIn('github')}>Github</Button>
+
         <Formik
           initialValues={{
             email: '',
