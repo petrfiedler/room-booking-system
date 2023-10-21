@@ -12,6 +12,8 @@ import { requireNotAuth } from '@/acl/requireNotAuth';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { BiLogoGithub } from 'react-icons/bi';
+import { DivisionBar } from '@/components/DivisionBar';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
@@ -47,7 +49,11 @@ const SignIn = () => {
           Nemáte ještě účet? <Link href="/signup">Zaregistrujte se</Link>
         </p>
 
-        <Button onClick={() => signIn('github')}>Github</Button>
+        <Button onClick={() => signIn('github')} appearance="github">
+          <BiLogoGithub /> Přihlásit se přes GitHub
+        </Button>
+
+        <DivisionBar>nebo</DivisionBar>
 
         <Formik
           initialValues={{

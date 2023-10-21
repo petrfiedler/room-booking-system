@@ -12,6 +12,8 @@ import Link from 'next/link';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { BiLogoGithub } from 'react-icons/bi';
+import { DivisionBar } from '@/components/DivisionBar';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
@@ -52,7 +54,10 @@ const SignUp = () => {
           Již máte účet? <Link href="/signin">Přihlaste se</Link>
         </p>
 
-        <Button onClick={() => signIn('github')}>Github</Button>
+        <Button onClick={() => signIn('github')} appearance="github">
+          <BiLogoGithub /> Registrace přes GitHub
+        </Button>
+        <DivisionBar>nebo</DivisionBar>
 
         <Formik
           initialValues={{

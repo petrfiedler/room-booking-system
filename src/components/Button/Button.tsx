@@ -11,7 +11,7 @@ type ButtonProps = {
   loading?: boolean;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
-  appearance?: 'default' | 'signin';
+  appearance?: 'default' | 'signin' | 'github';
 } & ChildrenProps &
   ClassNameProps;
 
@@ -36,6 +36,7 @@ export const Button = ({
         className,
         {
           [styles.signin!]: appearance === 'signin',
+          [styles.github!]: appearance === 'github',
         }
       )}
       onClick={(e) => {
