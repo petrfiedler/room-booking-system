@@ -49,7 +49,7 @@ const SignUp = () => {
       <ContentSection appearance="form">
         <h1>Registrace</h1>
         <p>
-          Již máte účet? <Link href="/signin">Přihlašte se</Link>
+          Již máte účet? <Link href="/signin">Přihlaste se</Link>
         </p>
 
         <Button onClick={() => signIn('github')}>Github</Button>
