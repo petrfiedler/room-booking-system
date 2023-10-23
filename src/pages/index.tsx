@@ -3,15 +3,20 @@ import styles from './index.module.css';
 import { Button } from '@/components/Button';
 import { signOut, useSession } from 'next-auth/react';
 import { requireAuth } from '@/acl/requireAuth';
+import { api } from '@/utils/api';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
 });
 
 const Index = () => {
-  const { data: session, status } = useSession();
+  const { data: session } = useSession();
 
-  console.log(status);
+  const roomListQuery = api.room.list.useQuery({});
+
+  const createRoomMutation = api.room.create.useMutation();
+
+  const deleteRoomMutation = api.room.delete.useMutation();
 
   return (
     <>
@@ -23,6 +28,31 @@ const Index = () => {
       <main className={styles.main}>
         <p>user: {JSON.stringify(session)}</p>
         <Button onClick={() => signOut()}>Sign out</Button>
+
+        <Button
+          onClick={() => createRoomMutation.mutate({ name: 'Test room' })}
+        >
+          Create room
+        </Button>
+
+        <p>Room list:</p>
+
+        {roomListQuery.isLoading ? (
+          'Loading Room list...'
+        ) : (
+          <ul>
+            {roomListQuery.data?.map((room) => (
+              <li>
+                {room.name}
+                <Button
+                  onClick={() => deleteRoomMutation.mutate({ id: room.id })}
+                >
+                  Delete room
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
       </main>
     </>
   );

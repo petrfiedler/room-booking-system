@@ -1,0 +1,30 @@
+import { GroupSchema } from 'prisma/generated/zod';
+import { authedProcedure } from '../../procedures/authedProcedure';
+import { createGroupSchema } from '@/validation';
+
+export const createGroup = authedProcedure
+  .meta({
+    openapi: {
+      enabled: true,
+      method: 'POST',
+      path: '/group/create',
+      protect: true,
+    },
+  })
+  .input(createGroupSchema)
+  .output(GroupSchema)
+  .query(async ({ input, ctx }) => {
+    const group = await ctx.prisma.group.create({
+      data: {
+        name: input.name,
+        users: {
+          create: {
+            userId: ctx.session.user.id,
+            isAdministrator: true,
+          },
+        },
+      },
+    });
+
+    return group;
+  });

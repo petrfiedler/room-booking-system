@@ -1,8 +1,8 @@
 import { z } from 'zod';
+
 /**
  * AUTH
  */
-
 export const credentialsSignUpSchema = z
   .object({
     email: z.string().email(),
@@ -24,6 +24,9 @@ export const credentialsSignInSchema = z.object({
   password: z.string(),
 });
 
+/**
+ * USER
+ */
 export const getUsersSchema = z.object({
   ids: z.array(z.string()).optional(),
 });
@@ -32,6 +35,9 @@ export const getUserSchema = z.object({
   id: z.string().optional(),
 });
 
+/**
+ * ROOM
+ */
 export const getRoomsSchema = z.object({
   ids: z.array(z.string()).optional(),
 });
@@ -40,6 +46,17 @@ export const getRoomSchema = z.object({
   id: z.string().optional(),
 });
 
+export const createRoomSchema = z.object({
+  name: z.string().min(4),
+});
+
+export const deleteRoomSchema = z.object({
+  id: z.string(),
+});
+
+/**
+ * GROUP
+ */
 export const getGroupsSchema = z.object({
   ids: z.array(z.string()).optional(),
 });
@@ -48,6 +65,17 @@ export const getGroupSchema = z.object({
   id: z.string().optional(),
 });
 
+export const createGroupSchema = z.object({
+  name: z.string().min(4),
+});
+
+export const deleteGroupSchema = z.object({
+  id: z.string(),
+});
+
+/**
+ * ROOM-BOOKING
+ */
 export const createBookRoomRequestSchema = z.object({
   id: z.string(),
   userId: z.string().optional(),

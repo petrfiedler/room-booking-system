@@ -74,6 +74,7 @@ model VerificationToken {
 
 model Room {
     id        String        @id @default(cuid())
+    name      String
     users     RoomOnUser[]
     bookings  RoomBooking[]
     groups    RoomOnGroup[]
@@ -85,7 +86,7 @@ model RoomOnUser {
     id              String   @id @default(cuid())
     user            User     @relation(fields: [userId], references: [id])
     userId          String
-    room            Room     @relation(fields: [roomId], references: [id])
+    room            Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
     roomId          String
     isAdministrator Boolean  @default(false)
     createdAt       DateTime @default(now())
@@ -96,7 +97,7 @@ model RoomBooking {
     id         String   @id @default(cuid())
     user       User     @relation(fields: [userId], references: [id])
     userId     String
-    room       Room     @relation(fields: [roomId], references: [id])
+    room       Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
     roomId     String
     bookFrom   DateTime
     bookTo     DateTime
@@ -117,6 +118,7 @@ model RoomOnGroup {
 
 model Group {
     id        String        @id @default(cuid())
+    name      String
     users     GroupOnUser[]
     rooms     RoomOnGroup[]
     createdAt DateTime      @default(now())

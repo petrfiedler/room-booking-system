@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { getGroupsSchema } from '@/validation';
 import { GroupSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const getGroups = authedProcedure
   .meta({

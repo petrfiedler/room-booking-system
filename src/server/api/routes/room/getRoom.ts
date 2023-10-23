@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
 import { RoomSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const getRoom = authedProcedure
   .meta({

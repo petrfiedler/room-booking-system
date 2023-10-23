@@ -7,7 +7,7 @@ import {
 } from 'next-auth';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/server/prisma';
-import { credentialsSignUpSchema } from '@/validation';
+import { credentialsSignUpSchema, credentialsSignInSchema } from '@/validation';
 import GitHubProvider from 'next-auth/providers/github';
 import { env } from '@/env.mjs';
 
@@ -20,10 +20,14 @@ declare module 'next-auth' {
     };
   }
 
-  // interface User {
-  //   // ...other properties
-  //   // role: UserRole;
-  // }
+  interface User {
+    id: string;
+    name: string | null;
+    email: string | null;
+    password: string | null;
+    emailVerified: Date | null;
+    isAdministrator: boolean;
+  }
 }
 export const authOptions: NextAuthOptions = {
   adapter: PrismaAdapter(prisma),
@@ -40,12 +44,17 @@ export const authOptions: NextAuthOptions = {
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        if (!credentials) return null;
+        const parsedCredentials = credentialsSignInSchema.safeParse({
+          email: credentials?.email,
+          password: credentials?.password,
+        });
+
+        if (!parsedCredentials.success) return null;
 
         const user = await prisma.user.findFirst({
           where: {
-            email: credentials.email,
-            password: credentials.password,
+            email: parsedCredentials.data.email,
+            password: parsedCredentials.data.password,
           },
         });
 
@@ -81,19 +90,27 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt: ({ token, user }) => ({
-      ...token,
-      id: user.id,
-    }),
-    session: ({ session, token }) => ({
-      ...session,
-      user: {
-        ...session.user,
-        id: token.id,
-      },
-    }),
+    jwt: ({ token, user }) => {
+      const isSignIn = user ? true : false;
+
+      if (!isSignIn) return token;
+
+      return {
+        ...token,
+        id: user.id,
+      };
+    },
+    session: ({ session, token }) => {
+      return {
+        ...session,
+        user: {
+          ...session.user,
+          id: token.id,
+        },
+      };
+    },
   },
-  secret: process.env.NEXTAUTH_SECRET,
+  secret: env.NEXTAUTH_SECRET,
   session: {
     strategy: 'jwt',
     maxAge: 30 * 24 * 60 * 60, // 30 Days

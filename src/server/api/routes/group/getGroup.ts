@@ -1,7 +1,7 @@
 import { TRPCError } from '@trpc/server';
 import { getGroupSchema } from '@/validation';
 import { GroupSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const getGroup = authedProcedure
   .meta({

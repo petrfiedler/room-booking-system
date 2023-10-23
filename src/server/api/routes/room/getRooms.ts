@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { getRoomsSchema } from '@/validation';
 import { RoomSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const getRooms = authedProcedure
   .meta({

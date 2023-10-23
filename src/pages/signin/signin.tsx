@@ -19,7 +19,6 @@ export const getServerSideProps = requireNotAuth({
 
 const SignIn = () => {
   const [errorMessage, setErrorMessage] = useState('');
-  const router = useRouter();
 
   const handleInputErrors = (
     errors: FormikErrors<{
@@ -54,19 +53,10 @@ const SignIn = () => {
             email: '',
             password: '',
           }}
-          validationSchema={toFormikValidationSchema(credentialsSignInSchema)}
           onSubmit={async (values) => {
-            const res = await signIn('credentials-signin', {
+            await signIn('credentials-signin', {
               ...values,
-              redirect: false,
             });
-
-            if (!res?.ok) {
-              setErrorMessage('Uživatel neexistuje');
-              return;
-            }
-
-            router.push('/');
           }}
         >
           {({ handleSubmit, isSubmitting, isValid, errors }) => (
