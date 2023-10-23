@@ -42,7 +42,7 @@ const Index = () => {
         ) : (
           <ul>
             {roomListQuery.data?.map((room) => (
-              <li>
+              <li key={room.id}>
                 {room.name}
                 <Button
                   onClick={() => deleteRoomMutation.mutate({ id: room.id })}
