@@ -13,7 +13,8 @@ export const credentialsSignUpSchema = z
     if (confirmPassword !== password) {
       ctx.addIssue({
         code: 'custom',
-        message: 'The passwords did not match',
+        message: 'Passwords do not match',
+        path: ['confirmPassword'],
       });
     }
   });

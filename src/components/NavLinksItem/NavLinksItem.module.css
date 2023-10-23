@@ -1,0 +1,17 @@
+.navItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-transform: capitalize;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.navItem.active {
+  background-color: var(--color-primary);
+}
+
+.navItem:hover {
+  background-color: var(--color-primary-dark);
+}

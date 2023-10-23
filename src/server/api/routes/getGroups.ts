@@ -4,7 +4,14 @@ import { GroupSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
 
 export const getGroups = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'POST', path: '/groups/list', protect: true } })
+  .meta({
+    openapi: {
+      enabled: true,
+      method: 'POST',
+      path: '/groups/list',
+      protect: true,
+    },
+  })
   .input(getGroupsSchema)
   .output(z.array(GroupSchema))
   .query(async ({ input, ctx }) => {

@@ -4,7 +4,14 @@ import { RoomSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
 
 export const getRooms = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'POST', path: '/rooms/list', protect: true } })
+  .meta({
+    openapi: {
+      enabled: true,
+      method: 'POST',
+      path: '/rooms/list',
+      protect: true,
+    },
+  })
   .input(getRoomsSchema)
   .output(z.array(RoomSchema))
   .query(async ({ input, ctx }) => {

@@ -1,0 +1,4 @@
+.accountMenu {
+  margin-top: auto;
+  grid-column: 1 / span 2;
+}

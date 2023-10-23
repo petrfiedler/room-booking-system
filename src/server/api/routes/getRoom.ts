@@ -4,7 +4,14 @@ import { RoomSchema } from 'prisma/generated/zod';
 import { authedProcedure } from '../procedures/authedProcedure';
 
 export const getRoom = authedProcedure
-  .meta({ openapi: { enabled: true, method: 'POST', path: '/room/get', protect: true } })
+  .meta({
+    openapi: {
+      enabled: true,
+      method: 'POST',
+      path: '/room/get',
+      protect: true,
+    },
+  })
   .input(getRoomSchema)
   .output(RoomSchema)
   .query(async ({ input, ctx }) => {
@@ -14,7 +21,8 @@ export const getRoom = authedProcedure
       },
     });
 
-    if (!group) throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found.' });
+    if (!group)
+      throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found.' });
 
     return group;
   });
