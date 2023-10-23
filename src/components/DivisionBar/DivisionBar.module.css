@@ -1,0 +1,21 @@
+.divisionBar {
+  text-transform: uppercase;
+  display: flex;
+  justify-content: center;
+  margin: 1rem 0;
+  color: var(--color-grey-dark);
+  font-size: 0.8rem;
+  gap: 1rem;
+}
+
+.divisionBar.empty {
+  gap: 0;
+}
+
+.divisionBar::before,
+.divisionBar::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--color-grey-medium);
+  margin: auto;
+}

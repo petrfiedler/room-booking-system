@@ -23,5 +23,10 @@
 }
 
 .userEmail {
+  font-size: 0.8rem;
   color: var(--color-grey-dark);
+}
+
+.userName.emailName {
+  grid-row: 1 / span 2;
 }

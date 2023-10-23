@@ -39,3 +39,17 @@
   border-color: var(--color-white);
   background: transparent;
 }
+
+.button.github {
+  background: var(--color-github);
+  color: var(--color-white);
+}
+
+.button.github svg {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
+}
+
+.button.github:hover {
+  background: var(--color-github-dark);
+}
