@@ -11,7 +11,7 @@ export const Layout = ({ children }: ChildrenProps) => {
         <TopBar />
         <SideNav />
       </SideNavProvider>
-      <main>{children}</main>
+      {children}
     </div>
   );
 };

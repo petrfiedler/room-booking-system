@@ -1,11 +1,11 @@
 import Head from 'next/head';
-import styles from './signin.module.css';
 import { signIn } from 'next-auth/react';
 import { Formik, FormikErrors } from 'formik';
 import { Button } from '@/components/Button';
 import { TextField } from '@/components/TextField';
 import { ContentSection } from '@/components/ContentSection';
 import { ErrorMessage } from '@/components/ErrorMessage';
+import { Main } from '@/components/Main';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { credentialsSignInSchema } from '@/validation';
 import { requireNotAuth } from '@/acl/requireNotAuth';
@@ -39,7 +39,7 @@ const SignIn = () => {
   };
 
   return (
-    <main className={styles.main}>
+    <Main appearance="highlight">
       <Head>
         <title>Přihlášení</title>
       </Head>
@@ -93,7 +93,7 @@ const SignIn = () => {
           )}
         </Formik>
       </ContentSection>
-    </main>
+    </Main>
   );
 };
 

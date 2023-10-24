@@ -1,23 +1,25 @@
-import Head from 'next/head';
-import styles from './signin.module.css';
-import { signIn } from 'next-auth/react';
-import { Formik, FormikErrors } from 'formik';
 import { Button } from '@/components/Button';
+import { useSession, signIn } from 'next-auth/react';
+import { Formik, FormikErrors } from 'formik';
 import { TextField } from '@/components/TextField';
-import { ContentSection } from '@/components/ContentSection';
-import { ErrorMessage } from '@/components/ErrorMessage';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
-import { credentialsSignInSchema } from '@/validation';
+import { credentialsSignUpSchema } from '@/validation';
 import { requireNotAuth } from '@/acl/requireNotAuth';
+import Head from 'next/head';
+import { ContentSection } from '@/components/ContentSection';
+import { Main } from '@/components/Main';
 import Link from 'next/link';
+import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
+import { BiLogoGithub } from 'react-icons/bi';
+import { DivisionBar } from '@/components/DivisionBar';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
 });
 
-const SignIn = () => {
+const SignUp = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
 
@@ -25,6 +27,7 @@ const SignIn = () => {
     errors: FormikErrors<{
       email: string;
       password: string;
+      confirmPassword: string;
     }>
   ) => {
     if (errors?.email === 'Required') {
@@ -33,36 +36,44 @@ const SignIn = () => {
       setErrorMessage('Zadejte platný email');
     } else if (errors?.password === 'Required') {
       setErrorMessage('Zadejte heslo');
+    } else if (errors?.confirmPassword === 'Required') {
+      setErrorMessage('Zadejte heslo znovu');
+    } else if (errors?.confirmPassword === 'Passwords do not match') {
+      setErrorMessage('Hesla se neshodují');
     }
   };
 
   return (
-    <main className={styles.main}>
+    <Main appearance="highlight">
       <Head>
-        <title>Přihlášení</title>
+        <title>Registrace</title>
       </Head>
       <ContentSection appearance="form">
-        <h1>Přihlášení</h1>
+        <h1>Registrace</h1>
         <p>
-          Nemáte ještě účet? <Link href="/signup">Zaregistrujte se</Link>
+          Již máte účet? <Link href="/signin">Přihlaste se</Link>
         </p>
 
-        <Button onClick={() => signIn('github')}>Github</Button>
+        <Button onClick={() => signIn('github')} appearance="github">
+          <BiLogoGithub /> Registrace přes GitHub
+        </Button>
+        <DivisionBar>nebo</DivisionBar>
 
         <Formik
           initialValues={{
             email: '',
             password: '',
+            confirmPassword: '',
           }}
-          validationSchema={toFormikValidationSchema(credentialsSignInSchema)}
+          validationSchema={toFormikValidationSchema(credentialsSignUpSchema)}
           onSubmit={async (values) => {
-            const res = await signIn('credentials-signin', {
+            const res = await signIn('credentials-signup', {
               ...values,
               redirect: false,
             });
 
             if (!res?.ok) {
-              setErrorMessage('Uživatel neexistuje');
+              setErrorMessage('Účet s tímto emailem již existuje');
               return;
             }
 
@@ -73,6 +84,11 @@ const SignIn = () => {
             <form onSubmit={handleSubmit}>
               <TextField type="email" name="email" label="Email" />
               <TextField type="password" name="password" label="Heslo" />
+              <TextField
+                type="password"
+                name="confirmPassword"
+                label="Heslo znovu"
+              />
 
               <ErrorMessage message={errorMessage} />
 
@@ -81,14 +97,14 @@ const SignIn = () => {
                 disabled={isSubmitting || !isValid}
                 onClick={() => handleInputErrors(errors)}
               >
-                Přihlásit se
+                Zaregistrovat se
               </Button>
             </form>
           )}
         </Formik>
       </ContentSection>
-    </main>
+    </Main>
   );
 };
 
-export default SignIn;
+export default SignUp;
