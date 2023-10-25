@@ -15,9 +15,10 @@ export const getRoomBookingRequest = authedProcedure
   .input(getBookRoomRequestSchema)
   .output(RoomBookingSchema)
   .query(async ({ input, ctx }) => {
-    const roomBooking = await ctx.prisma.roomBooking.findUnique({
+    const roomBooking = await ctx.prisma.roomBooking.findFirst({
       where: {
         id: input.id,
+        userId: ctx.session.user.id,
       },
     });
 

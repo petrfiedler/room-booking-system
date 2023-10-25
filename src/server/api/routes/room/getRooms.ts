@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { getRoomsSchema } from '@/validation';
 import { RoomSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
+import { publicProcedure } from '../../procedures/publicProcedure';
 
-export const getRooms = authedProcedure
+export const getRooms = publicProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -15,13 +15,28 @@ export const getRooms = authedProcedure
   .input(getRoomsSchema)
   .output(z.array(RoomSchema))
   .query(async ({ input, ctx }) => {
-    const users = await ctx.prisma.room.findMany({
+    const rooms = await ctx.prisma.room.findMany({
       where: {
         id: {
           in: input.ids,
         },
+        isPublic: true,
       },
     });
 
-    return users;
+    const userRooms = ctx.session
+      ? await ctx.prisma.roomOnUser.findMany({
+          where: {
+            roomId: {
+              in: input.ids,
+            },
+            userId: ctx.session.user.id,
+          },
+          include: {
+            room: true,
+          },
+        })
+      : [];
+
+    return [...rooms, ...userRooms.map((roomOnUser) => roomOnUser.room)];
   });

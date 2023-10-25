@@ -1,3 +1,4 @@
+import { addUserToRoom } from '../routes/room/addUserToRoom';
 import { createRoom } from '../routes/room/createRoom';
 import { deleteRoom } from '../routes/room/deleteRoom';
 import { getRoom } from '../routes/room/getRoom';
@@ -11,4 +12,5 @@ export const roomRouter = createTRPCRouter({
   booking: roomBookingRouter,
   create: createRoom,
   delete: deleteRoom,
+  addUser: addUserToRoom,
 });

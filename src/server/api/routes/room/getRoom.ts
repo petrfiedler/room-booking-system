@@ -1,9 +1,9 @@
 import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
 import { RoomSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
+import { publicProcedure } from '../../procedures/publicProcedure';
 
-export const getRoom = authedProcedure
+export const getRoom = publicProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -15,14 +15,25 @@ export const getRoom = authedProcedure
   .input(getRoomSchema)
   .output(RoomSchema)
   .query(async ({ input, ctx }) => {
-    const group = await ctx.prisma.room.findUnique({
+    const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.id,
+        isPublic: true,
       },
     });
 
-    if (!group)
-      throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found.' });
+    const userRoom = await ctx.prisma.roomOnUser.findFirst({
+      where: {
+        roomId: input.id,
+        userId: ctx.session?.user.id,
+      },
+      include: {
+        room: true,
+      },
+    });
 
-    return group;
+    if (!room && !userRoom)
+      throw new TRPCError({ code: 'NOT_FOUND', message: 'Room not found.' });
+
+    return (room ?? userRoom?.room)!;
   });

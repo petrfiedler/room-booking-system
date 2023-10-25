@@ -15,9 +15,7 @@ export const getRoomBookingRequests = authedProcedure
   .query(async ({ ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.findMany({
       where: {
-        user: {
-          id: ctx.session.user.id,
-        },
+        userId: ctx.session.user.id,
       },
     });
 

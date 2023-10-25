@@ -20,11 +20,11 @@ export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password',
 
 export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
 
-export const RoomScalarFieldEnumSchema = z.enum(['id','name','createdAt','updatedAt']);
+export const RoomScalarFieldEnumSchema = z.enum(['id','name','isPublic','createdAt','updatedAt']);
 
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
-export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','isAccepted','createdAt','updatedAt']);
+export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','state','createdAt','updatedAt']);
 
 export const RoomOnGroupScalarFieldEnumSchema = z.enum(['id','roomId','groupId','createdAt','updatedAt']);
 
@@ -37,6 +37,11 @@ export const SortOrderSchema = z.enum(['asc','desc']);
 export const QueryModeSchema = z.enum(['default','insensitive']);
 
 export const NullsOrderSchema = z.enum(['first','last']);
+
+export const RoomBookingAcceptStateSchema = z.enum(['WAITING','ACCEPTED','DECLINED']);
+
+export type RoomBookingAcceptStateType = `${z.infer<typeof RoomBookingAcceptStateSchema>}`
+
 /////////////////////////////////////////
 // MODELS
 /////////////////////////////////////////
@@ -110,6 +115,7 @@ export type VerificationToken = z.infer<typeof VerificationTokenSchema>
 export const RoomSchema = z.object({
   id: z.string(),
   name: z.string(),
+  isPublic: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
 })
@@ -136,12 +142,12 @@ export type RoomOnUser = z.infer<typeof RoomOnUserSchema>
 /////////////////////////////////////////
 
 export const RoomBookingSchema = z.object({
+  state: RoomBookingAcceptStateSchema,
   id: z.string(),
   userId: z.string(),
   roomId: z.string(),
   bookFrom: z.date(),
   bookTo: z.date(),
-  isAccepted: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
 })

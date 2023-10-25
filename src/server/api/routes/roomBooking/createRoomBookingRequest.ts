@@ -1,9 +1,11 @@
 import { createBookRoomRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { TRPCError } from '@trpc/server';
-import { roomUserProcedure } from '../../procedures/roomUserProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
+import { isUserInRoom } from '../../authentication/isUserInRoom';
+import { isUserAdminOfRoom } from '../../authentication/isUserAdminOfRoom';
 
-export const createRoomBookingRequest = roomUserProcedure
+export const createRoomBookingRequest = authedProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -15,15 +17,23 @@ export const createRoomBookingRequest = roomUserProcedure
   .input(createBookRoomRequestSchema)
   .output(RoomBookingSchema)
   .query(async ({ input, ctx }) => {
-    const roomOnUser = await ctx.prisma.roomOnUser.findFirst({
-      where: {
-        user: {
-          id: ctx.session.user.id,
-        },
-      },
+    const hasPermissions = await isUserInRoom({
+      room: { id: input.id },
+      user: { id: input.userId ?? ctx.session.user.id },
     });
 
-    if (input.userId && !roomOnUser?.isAdministrator)
+    if (!hasPermissions)
+      throw new TRPCError({
+        code: 'UNAUTHORIZED',
+        message: 'User have to be in room',
+      });
+
+    const isAdmin = await isUserAdminOfRoom({
+      room: { id: input.id },
+      user: { id: input.userId ?? ctx.session.user.id },
+    });
+
+    if (input.userId && !isAdmin)
       throw new TRPCError({
         code: 'UNAUTHORIZED',
         message:
@@ -32,14 +42,10 @@ export const createRoomBookingRequest = roomUserProcedure
 
     const roomBooking = await ctx.prisma.roomBooking.create({
       data: {
-        userId:
-          roomOnUser?.isAdministrator && input.userId
-            ? input.userId
-            : ctx.session.user.id,
+        userId: input.userId ?? ctx.session.user.id,
         roomId: input.id,
         bookFrom: input.dateFrom,
         bookTo: input.dateTo,
-        isAccepted: roomOnUser?.isAdministrator ? true : false,
       },
     });
 
