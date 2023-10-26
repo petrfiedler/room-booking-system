@@ -12,6 +12,7 @@
   cursor: pointer;
   background: var(--color-primary);
   color: var(--color-white);
+  width: fit-content;
 }
 
 .button:not(.disabled):hover {
@@ -22,6 +23,11 @@
 .button.disabled {
   cursor: default;
   opacity: 0.5;
+}
+
+.button svg {
+  font-size: 1.5rem;
+  margin-right: 0.5rem;
 }
 
 .button.signin {
@@ -43,11 +49,6 @@
 .button.github {
   background: var(--color-github);
   color: var(--color-white);
-}
-
-.button.github svg {
-  font-size: 1.5rem;
-  margin-right: 0.5rem;
 }
 
 .button.github:hover {

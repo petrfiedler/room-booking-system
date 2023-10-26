@@ -1,6 +1,15 @@
 import styles from './Cards.module.css';
 import { ChildrenProps } from '@/types';
 
-export const Cards = ({ children }: ChildrenProps) => {
-  return <section className={styles.cards}>{children}</section>;
+type CardsProps = {
+  emptyMessage?: string;
+} & ChildrenProps;
+
+export const Cards = ({ emptyMessage, children }: CardsProps) => {
+  return (
+    <section className={styles.cards}>
+      {emptyMessage && <p className={styles.emptyMessage}>{emptyMessage}</p>}
+      {children}
+    </section>
+  );
 };

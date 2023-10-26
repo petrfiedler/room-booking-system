@@ -2,7 +2,13 @@
   flex-grow: 1;
   display: flex;
   flex-direction: column;
-  margin: 1.5rem;
+  margin: 3rem;
+}
+
+@media screen and (max-width: 768px) {
+  .main {
+    margin: 1rem;
+  }
 }
 
 .main.highlight {

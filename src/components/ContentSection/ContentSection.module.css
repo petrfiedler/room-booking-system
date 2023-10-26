@@ -43,3 +43,9 @@
 .contentSection.form a:hover {
   text-decoration: underline;
 }
+
+.contentSection.bare {
+  padding: 0;
+  background-color: unset;
+  box-shadow: none;
+}

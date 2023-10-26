@@ -18,6 +18,8 @@ const Index = () => {
 
   const deleteRoomMutation = api.room.delete.useMutation();
 
+  console.log(roomListQuery?.data);
+
   return (
     <>
       <Head>
@@ -43,7 +45,7 @@ const Index = () => {
           <ul>
             {roomListQuery.data?.map((room) => (
               <li key={room.id}>
-                {room.name}
+                {JSON.stringify(room)}
                 <Button
                   onClick={() => deleteRoomMutation.mutate({ id: room.id })}
                 >

@@ -3,7 +3,7 @@ import { ChildrenProps } from '@/types';
 import classNames from 'classnames';
 
 export type ContentSectionProps = {
-  appearance?: 'default' | 'form';
+  appearance?: 'default' | 'form' | 'bare';
 } & ChildrenProps;
 
 export const ContentSection = ({
@@ -14,6 +14,7 @@ export const ContentSection = ({
     <section
       className={classNames(styles.contentSection, {
         [styles.form!]: appearance === 'form',
+        [styles.bare!]: appearance === 'bare',
       })}
     >
       {children}
