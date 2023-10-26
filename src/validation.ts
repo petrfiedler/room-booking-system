@@ -54,6 +54,18 @@ export const deleteRoomSchema = z.object({
   id: z.string(),
 });
 
+export const addUserToRoomSchema = z.object({
+  roomId: z.string(),
+  userId: z.string(),
+});
+
+export const changeRoomAdministratorSchema = z.object({
+  roomOnUserId: z.string(),
+  groupId: z.string(),
+  roomId: z.string(),
+  userId: z.string(),
+});
+
 /**
  * GROUP
  */
@@ -71,6 +83,16 @@ export const createGroupSchema = z.object({
 
 export const deleteGroupSchema = z.object({
   id: z.string(),
+});
+
+export const addUserToGroupSchema = z.object({
+  groupId: z.string(),
+  userId: z.string(),
+});
+
+export const addRoomToGroupSchema = z.object({
+  roomId: z.string(),
+  groupId: z.string(),
 });
 
 /**
