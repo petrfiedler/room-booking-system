@@ -38,6 +38,26 @@ export const QueryModeSchema = z.enum(['default','insensitive']);
 
 export const NullsOrderSchema = z.enum(['first','last']);
 
+export const AccountOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','type','provider','providerAccountId','refresh_token','access_token','token_type','scope','id_token','session_state']);
+
+export const SessionOrderByRelevanceFieldEnumSchema = z.enum(['id','sessionToken','userId']);
+
+export const UserOrderByRelevanceFieldEnumSchema = z.enum(['id','name','email','password','image']);
+
+export const VerificationTokenOrderByRelevanceFieldEnumSchema = z.enum(['identifier','token']);
+
+export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name']);
+
+export const RoomOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
+
+export const RoomBookingOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
+
+export const RoomOnGroupOrderByRelevanceFieldEnumSchema = z.enum(['id','roomId','groupId']);
+
+export const GroupOrderByRelevanceFieldEnumSchema = z.enum(['id','name']);
+
+export const GroupOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','groupId']);
+
 export const RoomBookingAcceptStateSchema = z.enum(['WAITING','ACCEPTED','DECLINED']);
 
 export type RoomBookingAcceptStateType = `${z.infer<typeof RoomBookingAcceptStateSchema>}`

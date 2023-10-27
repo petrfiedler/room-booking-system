@@ -98,6 +98,8 @@ export const authOptions: NextAuthOptions = {
       return {
         ...token,
         id: user.id,
+        isAdministrator: user.isAdministrator,
+        emailVerified: user.emailVerified,
       };
     },
     session: ({ session, token }) => {
