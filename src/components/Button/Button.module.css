@@ -13,6 +13,7 @@
   background: var(--color-primary);
   color: var(--color-white);
   width: fit-content;
+  gap: 0.5rem;
 }
 
 .button:not(.disabled):hover {
@@ -27,7 +28,6 @@
 
 .button svg {
   font-size: 1.5rem;
-  margin-right: 0.5rem;
 }
 
 .button.signin {
