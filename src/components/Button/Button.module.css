@@ -30,6 +30,15 @@
   font-size: 1.5rem;
 }
 
+.button.secondary {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.button.secondary:hover {
+  background: var(--color-secondary-dark);
+}
+
 .button.signin {
   border-width: 0.15rem;
   padding: 0.5rem 1rem;

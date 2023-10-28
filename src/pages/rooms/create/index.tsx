@@ -11,7 +11,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { Checkbox } from '@/components/Checkbox';
 import { api } from '@/utils/api';
-import Link from 'next/link';
+import styles from './Create.module.css';
 
 // TODO: requireAdmin?
 
@@ -56,14 +56,19 @@ const CreateRoom = () => {
 
               <ErrorMessage message={errorMessage} />
 
-              <Button
-                type="submit"
-                loading={isSubmitting}
-                disabled={!isValid}
-                onClick={() => handleInputErrors(errors)}
-              >
-                Vytvořit
-              </Button>
+              <section className={styles.buttons}>
+                <Button
+                  type="submit"
+                  loading={isSubmitting}
+                  disabled={!isValid}
+                  onClick={() => handleInputErrors(errors)}
+                >
+                  Vytvořit
+                </Button>
+                <Button href="/rooms" appearance="secondary">
+                  Zrušit
+                </Button>
+              </section>
             </form>
           )}
         </Formik>
