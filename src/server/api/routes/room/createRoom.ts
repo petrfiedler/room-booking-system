@@ -17,6 +17,7 @@ export const createRoom = authedProcedure
     const room = await ctx.prisma.room.create({
       data: {
         name: input.name,
+        isPublic: input.isPublic,
         users: {
           create: {
             userId: ctx.session.user.id,

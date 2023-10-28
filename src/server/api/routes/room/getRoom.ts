@@ -18,22 +18,23 @@ export const getRoom = publicProcedure
     const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.id,
-        isPublic: true,
+        OR: [
+          {
+            isPublic: false,
+            users: {
+              some: {
+                id: ctx.session?.user.id,
+              },
+            },
+          },
+          {
+            isPublic: true,
+          },
+        ],
       },
     });
 
-    const userRoom = await ctx.prisma.roomOnUser.findFirst({
-      where: {
-        roomId: input.id,
-        userId: ctx.session?.user.id,
-      },
-      include: {
-        room: true,
-      },
-    });
+    if (!room) throw new TRPCError({ code: 'NOT_FOUND' });
 
-    if (!room && !userRoom)
-      throw new TRPCError({ code: 'NOT_FOUND', message: 'Room not found.' });
-
-    return (room ?? userRoom?.room)!;
+    return room;
   });

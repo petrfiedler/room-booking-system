@@ -20,23 +20,30 @@ export const getRooms = publicProcedure
         id: {
           in: input.ids,
         },
-        isPublic: true,
+        name: {
+          search: input.name,
+        },
+        ...(input.isPublic === undefined
+          ? {
+              OR: [
+                {
+                  isPublic: false,
+                  users: {
+                    some: {
+                      userId: ctx.session?.user.id,
+                    },
+                  },
+                },
+                {
+                  isPublic: true,
+                },
+              ],
+            }
+          : {
+              isPublic: input.isPublic,
+            }),
       },
     });
 
-    const userRooms = ctx.session
-      ? await ctx.prisma.roomOnUser.findMany({
-          where: {
-            roomId: {
-              in: input.ids,
-            },
-            userId: ctx.session.user.id,
-          },
-          include: {
-            room: true,
-          },
-        })
-      : [];
-
-    return [...rooms, ...userRooms.map((roomOnUser) => roomOnUser.room)];
+    return rooms;
   });

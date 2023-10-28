@@ -32,9 +32,22 @@ const Index = () => {
         <Button onClick={() => signOut()}>Sign out</Button>
 
         <Button
-          onClick={() => createRoomMutation.mutate({ name: 'Test room' })}
+          onClick={() =>
+            createRoomMutation.mutate({ name: 'Private test room' })
+          }
         >
-          Create room
+          Create private room
+        </Button>
+
+        <Button
+          onClick={() =>
+            createRoomMutation.mutate({
+              name: 'Public test room',
+              isPublic: true,
+            })
+          }
+        >
+          Create public room
         </Button>
 
         <p>Room list:</p>

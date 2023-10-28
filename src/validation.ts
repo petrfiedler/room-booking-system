@@ -40,14 +40,17 @@ export const getUserSchema = z.object({
  */
 export const getRoomsSchema = z.object({
   ids: z.array(z.string()).optional(),
+  isPublic: z.boolean().optional(),
+  name: z.string().optional(),
 });
 
 export const getRoomSchema = z.object({
-  id: z.string().optional(),
+  id: z.string(),
 });
 
 export const createRoomSchema = z.object({
   name: z.string().min(4),
+  isPublic: z.boolean().optional(),
 });
 
 export const deleteRoomSchema = z.object({
