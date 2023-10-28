@@ -1,0 +1,15 @@
+.checkbox {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  display: flex;
+  gap: 0.5rem;
+  width: fit-content;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.checkbox > input {
+  cursor: pointer;
+}
