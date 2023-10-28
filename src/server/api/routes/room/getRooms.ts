@@ -26,22 +26,35 @@ export const getRooms = publicProcedure
         ...(input.isPublic === undefined
           ? {
               OR: [
-                {
-                  isPublic: false,
-                  users: {
-                    some: {
-                      userId: ctx.session?.user.id,
-                    },
-                  },
-                },
+                ctx.session?.user.id
+                  ? {
+                      isPublic: false,
+                      users: {
+                        some: {
+                          userId: ctx.session.user.id,
+                        },
+                      },
+                    }
+                  : {},
                 {
                   isPublic: true,
                 },
               ],
             }
-          : {
-              isPublic: input.isPublic,
-            }),
+          : input.isPublic === true
+          ? {
+              isPublic: true,
+            }
+          : ctx.session?.user.id
+          ? {
+              isPublic: false,
+              users: {
+                some: {
+                  userId: ctx.session?.user.id,
+                },
+              },
+            }
+          : {}),
       },
     });
 
