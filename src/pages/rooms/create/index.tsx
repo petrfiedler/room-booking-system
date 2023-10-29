@@ -11,7 +11,6 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { Checkbox } from '@/components/Checkbox';
 import { api } from '@/utils/api';
-import styles from './Create.module.css';
 
 // TODO: requireAdmin?
 
@@ -43,11 +42,19 @@ const CreateRoom = () => {
         <Formik
           initialValues={{ name: '', isPublic: false }}
           validationSchema={toFormikValidationSchema(createRoomSchema)}
-          isInitialValid={false}
-          onSubmit={(values) => {
-            createRoomMutation.mutate({ ...values });
-            router.push('/rooms');
-          }}
+          validateOnMount={true}
+          onSubmit={(values, { setSubmitting }) =>
+            createRoomMutation.mutate(
+              { ...values },
+              {
+                onSuccess: (data) => router.push(`/rooms/${data.id}`),
+                onError: () => {
+                  setErrorMessage('Něco se pokazilo');
+                  setSubmitting(false);
+                },
+              }
+            )
+          }
         >
           {({ handleSubmit, isSubmitting, isValid, errors, values }) => (
             <form onSubmit={handleSubmit}>
@@ -56,19 +63,14 @@ const CreateRoom = () => {
 
               <ErrorMessage message={errorMessage} />
 
-              <section className={styles.buttons}>
-                <Button
-                  type="submit"
-                  loading={isSubmitting}
-                  disabled={!isValid}
-                  onClick={() => handleInputErrors(errors)}
-                >
-                  Vytvořit
-                </Button>
-                <Button href="/rooms" appearance="secondary">
-                  Zrušit
-                </Button>
-              </section>
+              <Button
+                type="submit"
+                loading={isSubmitting}
+                disabled={!isValid}
+                onClick={() => handleInputErrors(errors)}
+              >
+                Vytvořit
+              </Button>
             </form>
           )}
         </Formik>

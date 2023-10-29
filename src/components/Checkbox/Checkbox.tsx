@@ -8,7 +8,6 @@ type CheckboxProps = {
 
 export const Checkbox = ({ name, label }: CheckboxProps) => {
   const [field, meta, helpers] = useField<boolean>(name);
-  console.log(field);
   return (
     <label className={styles.checkbox}>
       <input
