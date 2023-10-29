@@ -24,7 +24,7 @@ export const getRoom = publicProcedure
                 isPublic: false,
                 users: {
                   some: {
-                    id: ctx.session?.user.id,
+                    userId: ctx.session.user.id,
                   },
                 },
               }
