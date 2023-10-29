@@ -32,7 +32,7 @@ export const getRoom = publicProcedure
         (roomOnUser) => roomOnUser.userId !== ctx.session?.user.id
       )
     )
-      if (!room) throw new TRPCError({ code: 'UNAUTHORIZED' });
+      throw new TRPCError({ code: 'UNAUTHORIZED' });
 
     return room;
   });
