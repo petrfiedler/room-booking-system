@@ -28,7 +28,7 @@ export const getRoom = publicProcedure
 
     if (
       room.isPublic === false &&
-      room.users.some(
+      room.users.every(
         (roomOnUser) => roomOnUser.userId !== ctx.session?.user.id
       )
     )
