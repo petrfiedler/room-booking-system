@@ -12,4 +12,26 @@
 
 .checkbox > input {
   cursor: pointer;
+  display: none;
+}
+
+.checkmark {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.25rem;
+  border: 0.05rem solid var(--color-grey-medium);
+  font-size: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--color-white);
+  color: var(--color-white);
+  transition-property: background-color, border-color;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 50ms;
+}
+
+.checkmark.checked {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
 }

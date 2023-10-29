@@ -1,5 +1,7 @@
 import styles from './Checkbox.module.css';
 import { useField } from 'formik';
+import { BiCheck } from 'react-icons/bi';
+import classNames from 'classnames';
 
 type CheckboxProps = {
   name: string;
@@ -17,6 +19,11 @@ export const Checkbox = ({ name, label }: CheckboxProps) => {
         onChange={field.onChange}
         onBlur={field.onBlur}
       />
+      <span
+        className={classNames(styles.checkmark, field.value && styles.checked)}
+      >
+        <BiCheck />
+      </span>
       {label && <span className={styles.label}>{label}</span>}
     </label>
   );
