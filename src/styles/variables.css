@@ -21,6 +21,9 @@
   --color-github: #24292e;
   --color-github-dark: #1c1f23;
 
+  --transition-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-time: 100ms;
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,
     'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';

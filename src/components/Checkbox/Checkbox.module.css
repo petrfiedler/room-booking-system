@@ -26,9 +26,20 @@
   align-items: center;
   background-color: var(--color-white);
   color: var(--color-white);
-  transition-property: background-color, border-color;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 50ms;
+  transition-property: font-size, background-color, border-color;
+  transition-timing-function: var(--transition-function);
+  transition-duration: var(--transition-time);
+}
+
+.checkmark > svg {
+  transform: scale(0);
+  transition-property: transform;
+  transition-timing-function: inherit;
+  transition-duration: inherit;
+}
+
+.checkmark.checked > svg {
+  transform: scale(1);
 }
 
 .checkmark.checked {

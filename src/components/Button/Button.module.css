@@ -7,8 +7,8 @@
   border-color: var(--color-primary);
   transition-property: color, background-color, border-color,
     text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 100ms;
+  transition-timing-function: var(--transition-function);
+  transition-duration: var(--transition-time);
   cursor: pointer;
   background: var(--color-primary);
   color: var(--color-white);
