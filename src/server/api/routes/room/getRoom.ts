@@ -19,14 +19,16 @@ export const getRoom = publicProcedure
       where: {
         id: input.id,
         OR: [
-          {
-            isPublic: false,
-            users: {
-              some: {
-                id: ctx.session?.user.id,
-              },
-            },
-          },
+          ctx.session?.user.id
+            ? {
+                isPublic: false,
+                users: {
+                  some: {
+                    id: ctx.session?.user.id,
+                  },
+                },
+              }
+            : {},
           {
             isPublic: true,
           },
