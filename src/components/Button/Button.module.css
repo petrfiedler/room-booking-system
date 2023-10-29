@@ -7,12 +7,13 @@
   border-color: var(--color-primary);
   transition-property: color, background-color, border-color,
     text-decoration-color, fill, stroke;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 100ms;
+  transition-timing-function: var(--transition-function);
+  transition-duration: var(--transition-time);
   cursor: pointer;
   background: var(--color-primary);
   color: var(--color-white);
   width: fit-content;
+  gap: 0.5rem;
 }
 
 .button:not(.disabled):hover {
@@ -27,7 +28,15 @@
 
 .button svg {
   font-size: 1.5rem;
-  margin-right: 0.5rem;
+}
+
+.button.secondary {
+  background: var(--color-secondary);
+  color: var(--color-white);
+}
+
+.button.secondary:hover {
+  background: var(--color-secondary-dark);
 }
 
 .button.signin {

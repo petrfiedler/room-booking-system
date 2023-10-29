@@ -1,5 +1,8 @@
+import { AiOutlineLoading } from 'react-icons/ai';
+import styles from './Loading.module.css';
+
 export const Loading = () => (
-  <div className="loading" role="status" aria-label="loading">
-    <span className="sr-only">Loading...</span>
-  </div>
+  <section className={styles.loading} role="status" title="načítání">
+    <AiOutlineLoading className={styles.wheel} />
+  </section>
 );

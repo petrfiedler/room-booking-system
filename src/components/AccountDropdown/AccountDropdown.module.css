@@ -10,8 +10,8 @@
   box-shadow: 0 0 0.5rem rgba(0, 0, 0, 0.2);
   color: var(--color-black);
   transition-property: opacity, visibility;
-  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-  transition-duration: 100ms;
+  transition-timing-function: var(--transition-timing-function);
+  transition-duration: var(--transition-time);
   visibility: hidden;
   opacity: 0;
 }

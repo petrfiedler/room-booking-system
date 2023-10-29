@@ -3,6 +3,7 @@
   --color-primary-dark: #333650;
   --color-primary: #45496a;
   --color-primary-light: #7d8bae;
+  --color-secondary-dark: #d88279;
   --color-secondary: #e5857b;
   --color-secondary-medium: #f1b2b2;
   --color-secondary-light: #e8ccc7;
@@ -19,6 +20,9 @@
 
   --color-github: #24292e;
   --color-github-dark: #1c1f23;
+
+  --transition-function: cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-time: 100ms;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif,

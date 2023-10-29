@@ -1,12 +1,42 @@
 import { useRouter } from 'next/router';
+import { Main } from '@/components/Main';
+import Head from 'next/head';
+import { api } from '@/utils/api';
+import Error from 'next/error';
+import { Loading } from '@/components/Loading';
 
 const Room = () => {
   const router = useRouter();
-  const { id } = router.query;
+  const id = router.query.id as string;
+  const roomQuery = api.room.get.useQuery(
+    { id: id },
+    {
+      enabled: !!id,
+    }
+  );
+
+  if (!roomQuery.data) {
+    if (roomQuery.failureCount && roomQuery.failureReason?.data?.httpStatus)
+      return <Error statusCode={roomQuery.failureReason.data.httpStatus} />;
+    else if (roomQuery.status === 'loading')
+      return (
+        <Main>
+          <Loading />
+        </Main>
+      );
+    else return <Error statusCode={500} />;
+  }
+
   return (
-    <div>
-      <h1>Room id {id}</h1>
-    </div>
+    <>
+      <Head>
+        <title>{roomQuery.data.name}</title>
+      </Head>
+      <Main>
+        <h1>{roomQuery.data.name}</h1>
+        {JSON.stringify(roomQuery.data)}
+      </Main>
+    </>
   );
 };
 
