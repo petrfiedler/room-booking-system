@@ -18,8 +18,6 @@ const Index = () => {
 
   const deleteRoomMutation = api.room.delete.useMutation();
 
-  console.log(roomListQuery?.data);
-
   return (
     <>
       <Head>
