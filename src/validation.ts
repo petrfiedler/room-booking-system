@@ -62,11 +62,18 @@ export const addUserToRoomSchema = z.object({
   userId: z.string(),
 });
 
-export const changeRoomAdministratorSchema = z.object({
-  roomOnUserId: z.string(),
-  groupId: z.string(),
+export const removeUserFromRoomSchema = z.object({
   roomId: z.string(),
   userId: z.string(),
+});
+
+export const upsertRoomAdministratorSchema = z.object({
+  roomId: z.string(),
+  userId: z.string(),
+});
+
+export const removeRoomAdministratorSchema = z.object({
+  roomId: z.string(),
 });
 
 /**
@@ -74,10 +81,11 @@ export const changeRoomAdministratorSchema = z.object({
  */
 export const getGroupsSchema = z.object({
   ids: z.array(z.string()).optional(),
+  name: z.string().optional(),
 });
 
 export const getGroupSchema = z.object({
-  id: z.string().optional(),
+  id: z.string(),
 });
 
 export const createGroupSchema = z.object({
@@ -93,9 +101,38 @@ export const addUserToGroupSchema = z.object({
   userId: z.string(),
 });
 
+export const upsertGroupAdministratorSchema = z.object({
+  groupId: z.string(),
+  userId: z.string(),
+});
+
+export const removeGroupAdministratorSchema = z.object({
+  groupId: z.string(),
+});
+
+export const removeUserFromGroupSchema = z.object({
+  groupId: z.string(),
+  userId: z.string(),
+});
+
 export const addRoomToGroupSchema = z.object({
   roomId: z.string(),
   groupId: z.string(),
+});
+
+export const removeRoomFromGroupSchema = z.object({
+  roomId: z.string(),
+  groupId: z.string(),
+});
+
+export const addChildGroupToGroupSchema = z.object({
+  parentGroupId: z.string(),
+  childGroupId: z.string(),
+});
+
+export const removeChildGroupFromGroupSchema = z.object({
+  parentGroupId: z.string(),
+  childGroupId: z.string(),
 });
 
 /**

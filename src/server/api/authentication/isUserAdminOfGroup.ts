@@ -1,14 +1,15 @@
 import { prisma } from '@/server/prisma';
 import { Group, User } from '@prisma/client';
-import { isUserAdmin } from './isUserAdministrator';
 
 export const isUserAdminOfGroup = async ({
   group,
   user,
 }: {
   group: Pick<Group, 'id'>;
-  user: Pick<User, 'id'>;
+  user: Pick<User, 'id' | 'isAdministrator'>;
 }) => {
+  if (user.isAdministrator) return true;
+
   const groupOnUser = await prisma.groupOnUser.findFirst({
     where: {
       groupId: group.id,
@@ -16,7 +17,5 @@ export const isUserAdminOfGroup = async ({
     },
   });
 
-  const isSuperUser = await isUserAdmin({ user });
-
-  return !!groupOnUser?.isAdministrator || isSuperUser;
+  return !!groupOnUser?.isAdministrator;
 };

@@ -1,8 +1,8 @@
 import { RoomSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
 import { createRoomSchema } from '@/validation';
+import { administratorProcedure } from '../../procedures/administratorProcedure';
 
-export const createRoom = authedProcedure
+export const createRoom = administratorProcedure
   .meta({
     openapi: {
       enabled: true,

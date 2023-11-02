@@ -15,9 +15,23 @@ export const getGroup = authedProcedure
   .input(getGroupSchema)
   .output(GroupSchema)
   .query(async ({ input, ctx }) => {
-    const group = await ctx.prisma.group.findUnique({
+    const group = await ctx.prisma.group.findFirst({
       where: {
         id: input.id,
+        users: {
+          some: {
+            userId: ctx.session.user.isAdministrator
+              ? undefined
+              : ctx.session.user.id,
+          },
+        },
+      },
+      include: {
+        rooms: {
+          include: {
+            room: true,
+          },
+        },
       },
     });
 

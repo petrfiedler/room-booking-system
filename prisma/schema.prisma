@@ -63,6 +63,8 @@ model User {
     rooms           RoomOnUser[]
     groups          GroupOnUser[]
     roomBookings    RoomBooking[]
+    Room            Room[]
+    Group           Group[]
 }
 
 model VerificationToken {
@@ -82,6 +84,8 @@ model Room {
     isPublic  Boolean       @default(false)
     createdAt DateTime      @default(now())
     updatedAt DateTime      @updatedAt
+    User      User?         @relation(fields: [userId], references: [id])
+    userId    String?
 }
 
 model RoomOnUser {
@@ -93,6 +97,9 @@ model RoomOnUser {
     isAdministrator Boolean  @default(false)
     createdAt       DateTime @default(now())
     updatedAt       DateTime @updatedAt
+
+    @@unique([userId, roomId])
+    @@unique([isAdministrator, roomId])
 }
 
 model RoomBooking {
@@ -122,15 +129,22 @@ model RoomOnGroup {
     groupId   String
     createdAt DateTime @default(now())
     updatedAt DateTime @updatedAt
+
+    @@unique([roomId, groupId])
 }
 
 model Group {
-    id        String        @id @default(cuid())
-    name      String
-    users     GroupOnUser[]
-    rooms     RoomOnGroup[]
-    createdAt DateTime      @default(now())
-    updatedAt DateTime      @updatedAt
+    id            String        @id @default(cuid())
+    name          String
+    users         GroupOnUser[]
+    rooms         RoomOnGroup[]
+    parentGroup   Group?        @relation("recursive-groups", fields: [parentGroupId], references: [id])
+    parentGroupId String?
+    groupChildren Group[]       @relation("recursive-groups")
+    createdAt     DateTime      @default(now())
+    updatedAt     DateTime      @updatedAt
+    User          User?         @relation(fields: [userId], references: [id])
+    userId        String?
 }
 
 model GroupOnUser {
@@ -142,4 +156,7 @@ model GroupOnUser {
     isAdministrator Boolean  @default(false)
     createdAt       DateTime @default(now())
     updatedAt       DateTime @updatedAt
+
+    @@unique([userId, groupId])
+    @@unique([isAdministrator, groupId])
 }

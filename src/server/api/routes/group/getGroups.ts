@@ -8,20 +8,37 @@ export const getGroups = authedProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/groups/list',
+      path: '/group/list',
       protect: true,
     },
   })
   .input(getGroupsSchema)
   .output(z.array(GroupSchema))
   .query(async ({ input, ctx }) => {
-    const users = await ctx.prisma.group.findMany({
+    const groups = await ctx.prisma.group.findMany({
       where: {
         id: {
           in: input.ids,
         },
+        name: {
+          search: input.name,
+        },
+        users: {
+          some: {
+            userId: ctx.session.user.isAdministrator
+              ? undefined
+              : ctx.session.user.id,
+          },
+        },
+      },
+      include: {
+        rooms: {
+          include: {
+            room: true,
+          },
+        },
       },
     });
 
-    return users;
+    return groups;
   });

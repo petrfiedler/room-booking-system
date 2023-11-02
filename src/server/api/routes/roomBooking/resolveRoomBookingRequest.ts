@@ -19,7 +19,7 @@ export const resolveRoomBookingRequest = authedProcedure
   .query(async ({ input, ctx }) => {
     const hasPermissions = await isUserAdminOfRoom({
       room: { id: input.id },
-      user: { id: ctx.session.user.id },
+      user: ctx.session.user,
     });
 
     if (!hasPermissions)

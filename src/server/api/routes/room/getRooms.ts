@@ -8,7 +8,7 @@ export const getRooms = publicProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/rooms/list',
+      path: '/room/list',
       protect: true,
     },
   })

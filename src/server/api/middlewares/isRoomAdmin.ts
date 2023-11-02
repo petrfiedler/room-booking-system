@@ -10,7 +10,10 @@ export const isRoomAdmin = isAuthed.unstable_pipe(async ({ ctx, next }) => {
     },
   });
 
-  if (!roomOnUser?.isAdministrator) throw new TRPCError({ code: 'UNAUTHORIZED' });
+  ctx.prisma.roomOnGroup.findFirst({});
+
+  if (!roomOnUser?.isAdministrator)
+    throw new TRPCError({ code: 'UNAUTHORIZED' });
 
   return next({ ctx });
 });

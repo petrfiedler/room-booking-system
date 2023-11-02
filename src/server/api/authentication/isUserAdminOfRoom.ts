@@ -1,14 +1,16 @@
 import { prisma } from '@/server/prisma';
 import { Room, User } from '@prisma/client';
-import { isUserAdmin } from './isUserAdministrator';
+import { isUserAdminOfGroupsRecursion } from './isUserAdminOfGroupsRecursion';
 
 export const isUserAdminOfRoom = async ({
   room,
   user,
 }: {
   room: Pick<Room, 'id'>;
-  user: Pick<User, 'id'>;
+  user: Pick<User, 'id' | 'isAdministrator'>;
 }) => {
+  if (user.isAdministrator) return true;
+
   const roomOnUser = await prisma.roomOnUser.findFirst({
     where: {
       roomId: room.id,
@@ -16,21 +18,21 @@ export const isUserAdminOfRoom = async ({
     },
   });
 
-  const roomOnGroup = await prisma.roomOnGroup.findFirst({
+  if (roomOnUser?.isAdministrator) return true;
+
+  const groupsWithRoom = await prisma.roomOnGroup.findMany({
     where: {
       roomId: room.id,
-      group: {
-        users: {
-          some: {
-            id: user.id,
-            isAdministrator: true,
-          },
-        },
-      },
+    },
+    include: {
+      group: true,
     },
   });
 
-  const isSuperUser = await isUserAdmin({ user });
+  const isAdministratorPropagation = await isUserAdminOfGroupsRecursion({
+    groups: groupsWithRoom.map((groupWithRoom) => groupWithRoom.group),
+    user,
+  });
 
-  return !!roomOnUser?.isAdministrator || !!roomOnGroup || isSuperUser;
+  return isAdministratorPropagation;
 };

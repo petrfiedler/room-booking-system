@@ -1,8 +1,8 @@
 import { GroupSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
 import { createGroupSchema } from '@/validation';
+import { administratorProcedure } from '../../procedures/administratorProcedure';
 
-export const createGroup = authedProcedure
+export const createGroup = administratorProcedure
   .meta({
     openapi: {
       enabled: true,

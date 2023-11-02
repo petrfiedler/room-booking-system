@@ -3,14 +3,24 @@ import { createRoom } from '../routes/room/createRoom';
 import { deleteRoom } from '../routes/room/deleteRoom';
 import { getRoom } from '../routes/room/getRoom';
 import { getRooms } from '../routes/room/getRooms';
+import { removeRoomAdministrator } from '../routes/room/removeRoomAdministrator';
+import { removeUserFromRoom } from '../routes/room/removeUserFromRoom';
+import { upsertRoomAdministrator } from '../routes/room/upsertRoomAdministrator';
 import { createTRPCRouter } from '../trpc';
 import { roomBookingRouter } from './roomBooking';
 
 export const roomRouter = createTRPCRouter({
   get: getRoom,
   list: getRooms,
-  booking: roomBookingRouter,
   create: createRoom,
   delete: deleteRoom,
-  addUser: addUserToRoom,
+  booking: roomBookingRouter,
+  user: createTRPCRouter({
+    add: addUserToRoom,
+    remove: removeUserFromRoom,
+  }),
+  administrator: createTRPCRouter({
+    upsert: upsertRoomAdministrator,
+    remove: removeRoomAdministrator,
+  }),
 });
