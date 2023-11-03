@@ -12,7 +12,7 @@ export const AccountMenu = () => {
       {isUserSignedIn ? (
         <AccountInfo />
       ) : (
-        <Button href="signin" appearance="signin" onClick={closeSideNav}>
+        <Button href="/signin" appearance="signin" onClick={closeSideNav}>
           Přihlásit se
         </Button>
       )}
