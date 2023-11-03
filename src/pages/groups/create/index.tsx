@@ -9,10 +9,10 @@ import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
-import { Checkbox } from '@/components/Checkbox';
 import { api } from '@/utils/api';
+import { requireAdmin } from '@/acl/requireAdmin';
 
-// TODO: requireAdmin?
+export const getServerSideProps = requireAdmin({});
 
 const CreateGroup = () => {
   const [errorMessage, setErrorMessage] = useState('');

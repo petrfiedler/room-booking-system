@@ -14,12 +14,14 @@ const Rooms = () => {
   return (
     <Main>
       <h1>Místnosti</h1>
-      <ContentSection appearance="bare">
-        <Button href="/rooms/create">
-          <BiSolidPlusCircle />
-          Vytvořit místnost
-        </Button>
-      </ContentSection>
+      {session?.user?.isAdministrator && (
+        <ContentSection appearance="bare">
+          <Button href="/rooms/create">
+            <BiSolidPlusCircle />
+            Vytvořit místnost
+          </Button>
+        </ContentSection>
+      )}
       {roomListQuery.isLoading ? (
         <Loading />
       ) : (
