@@ -1,7 +1,6 @@
 import { ChildrenProps, ClassNameProps } from '@/types';
 import { MouseEventHandler } from 'react';
 import { Loading } from '@/components/Loading';
-import { useRouter } from 'next/router';
 import styles from './Button.module.css';
 import classNames from 'classnames';
 import Link from 'next/link';
@@ -25,9 +24,8 @@ export const Button = ({
   disabled,
   className,
   children,
-  appearance = 'default',
+  appearance,
 }: ButtonProps) => {
-  const router = useRouter();
   const Element = href ? Link : 'button';
 
   return (
