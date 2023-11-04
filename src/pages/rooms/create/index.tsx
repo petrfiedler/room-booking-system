@@ -11,6 +11,7 @@ import { useRouter } from 'next/router';
 import { Checkbox } from '@/components/Checkbox';
 import { api } from '@/utils/api';
 import { requireAdmin } from '@/acl/requireAdmin';
+import { Select } from '@/components/Select';
 
 export const getServerSideProps = requireAdmin({});
 
@@ -18,6 +19,12 @@ const CreateRoom = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const createRoomMutation = api.room.create.useMutation();
   const router = useRouter();
+
+  const groupListQuery = api.group.list.useQuery({});
+  const groupOptions = groupListQuery.data?.map((group) => ({
+    id: group.id,
+    name: group.name,
+  }));
 
   const handleInputErrors = (
     errors: FormikErrors<{
@@ -56,6 +63,7 @@ const CreateRoom = () => {
           {({ handleSubmit, isSubmitting, isValid, errors, values }) => (
             <form onSubmit={handleSubmit}>
               <TextField type="text" name="name" label="Název místnosti" />
+              <Select options={groupOptions} name="groupId" label="Skupina" />
               <Checkbox label="veřejná místnost" name="isPublic" />
 
               <ErrorMessage message={errorMessage} />

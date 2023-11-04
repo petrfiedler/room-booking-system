@@ -18,6 +18,7 @@ export const createRoom = administratorProcedure
       data: {
         name: input.name,
         isPublic: input.isPublic,
+        groupId: input.groupId,
         users: {
           create: {
             userId: ctx.session.user.id,

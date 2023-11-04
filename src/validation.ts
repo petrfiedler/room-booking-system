@@ -51,6 +51,7 @@ export const getRoomSchema = z.object({
 export const createRoomSchema = z.object({
   name: z.string().min(4),
   isPublic: z.boolean().optional(),
+  groupId: z.string().optional(),
 });
 
 export const deleteRoomSchema = z.object({
