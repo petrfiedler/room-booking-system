@@ -63,8 +63,6 @@ model User {
     rooms           RoomOnUser[]
     groups          GroupOnUser[]
     roomBookings    RoomBooking[]
-    Room            Room[]
-    Group           Group[]
 }
 
 model VerificationToken {
@@ -80,12 +78,11 @@ model Room {
     name      String
     users     RoomOnUser[]
     bookings  RoomBooking[]
-    groups    RoomOnGroup[]
+    group     Group?        @relation(fields: [groupId], references: [id])
+    groupId   String?
     isPublic  Boolean       @default(false)
     createdAt DateTime      @default(now())
     updatedAt DateTime      @updatedAt
-    User      User?         @relation(fields: [userId], references: [id])
-    userId    String?
 }
 
 model RoomOnUser {
@@ -121,30 +118,16 @@ enum RoomBookingAcceptState {
     DECLINED
 }
 
-model RoomOnGroup {
-    id        String   @id @default(cuid())
-    room      Room     @relation(fields: [roomId], references: [id])
-    roomId    String
-    group     Group    @relation(fields: [groupId], references: [id])
-    groupId   String
-    createdAt DateTime @default(now())
-    updatedAt DateTime @updatedAt
-
-    @@unique([roomId, groupId])
-}
-
 model Group {
     id            String        @id @default(cuid())
     name          String
     users         GroupOnUser[]
-    rooms         RoomOnGroup[]
+    rooms         Room[]
     parentGroup   Group?        @relation("recursive-groups", fields: [parentGroupId], references: [id])
     parentGroupId String?
     groupChildren Group[]       @relation("recursive-groups")
     createdAt     DateTime      @default(now())
     updatedAt     DateTime      @updatedAt
-    User          User?         @relation(fields: [userId], references: [id])
-    userId        String?
 }
 
 model GroupOnUser {

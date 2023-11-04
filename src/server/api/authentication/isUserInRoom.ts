@@ -17,18 +17,20 @@ export const isUserInRoom = async ({
     },
   });
 
-  const roomOnGroup = await prisma.roomOnGroup.findFirst({
+  const group = await prisma.group.findFirst({
     where: {
-      roomId: room.id,
-      group: {
-        users: {
-          some: {
-            id: user.id,
-          },
+      rooms: {
+        some: {
+          id: room.id,
+        },
+      },
+      users: {
+        some: {
+          id: user.id,
         },
       },
     },
   });
 
-  return !!roomOnUser || !!roomOnGroup;
+  return !!roomOnUser || !!group;
 };

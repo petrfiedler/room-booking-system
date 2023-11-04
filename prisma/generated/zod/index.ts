@@ -20,15 +20,13 @@ export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password',
 
 export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
 
-export const RoomScalarFieldEnumSchema = z.enum(['id','name','isPublic','createdAt','updatedAt','userId']);
+export const RoomScalarFieldEnumSchema = z.enum(['id','name','groupId','isPublic','createdAt','updatedAt']);
 
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
 export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','state','createdAt','updatedAt']);
 
-export const RoomOnGroupScalarFieldEnumSchema = z.enum(['id','roomId','groupId','createdAt','updatedAt']);
-
-export const GroupScalarFieldEnumSchema = z.enum(['id','name','parentGroupId','createdAt','updatedAt','userId']);
+export const GroupScalarFieldEnumSchema = z.enum(['id','name','parentGroupId','createdAt','updatedAt']);
 
 export const GroupOnUserScalarFieldEnumSchema = z.enum(['id','userId','groupId','isAdministrator','createdAt','updatedAt']);
 
@@ -46,15 +44,13 @@ export const UserOrderByRelevanceFieldEnumSchema = z.enum(['id','name','email','
 
 export const VerificationTokenOrderByRelevanceFieldEnumSchema = z.enum(['identifier','token']);
 
-export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name','userId']);
+export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name','groupId']);
 
 export const RoomOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
 
 export const RoomBookingOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
 
-export const RoomOnGroupOrderByRelevanceFieldEnumSchema = z.enum(['id','roomId','groupId']);
-
-export const GroupOrderByRelevanceFieldEnumSchema = z.enum(['id','name','parentGroupId','userId']);
+export const GroupOrderByRelevanceFieldEnumSchema = z.enum(['id','name','parentGroupId']);
 
 export const GroupOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','groupId']);
 
@@ -135,10 +131,10 @@ export type VerificationToken = z.infer<typeof VerificationTokenSchema>
 export const RoomSchema = z.object({
   id: z.string(),
   name: z.string(),
+  groupId: z.string().nullable(),
   isPublic: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
-  userId: z.string().nullable(),
 })
 
 export type Room = z.infer<typeof RoomSchema>
@@ -176,20 +172,6 @@ export const RoomBookingSchema = z.object({
 export type RoomBooking = z.infer<typeof RoomBookingSchema>
 
 /////////////////////////////////////////
-// ROOM ON GROUP SCHEMA
-/////////////////////////////////////////
-
-export const RoomOnGroupSchema = z.object({
-  id: z.string(),
-  roomId: z.string(),
-  groupId: z.string(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
-})
-
-export type RoomOnGroup = z.infer<typeof RoomOnGroupSchema>
-
-/////////////////////////////////////////
 // GROUP SCHEMA
 /////////////////////////////////////////
 
@@ -199,7 +181,6 @@ export const GroupSchema = z.object({
   parentGroupId: z.string().nullable(),
   createdAt: z.date(),
   updatedAt: z.date(),
-  userId: z.string().nullable(),
 })
 
 export type Group = z.infer<typeof GroupSchema>

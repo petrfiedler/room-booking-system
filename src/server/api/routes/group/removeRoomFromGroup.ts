@@ -1,6 +1,7 @@
-import { RoomOnGroupSchema } from 'prisma/generated/zod';
+import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
 import { removeRoomFromGroupSchema } from '@/validation';
 import { administratorProcedure } from '../../procedures/administratorProcedure';
+import { z } from 'zod';
 
 export const removeRoomFromGroup = administratorProcedure
   .meta({
@@ -12,16 +13,27 @@ export const removeRoomFromGroup = administratorProcedure
     },
   })
   .input(removeRoomFromGroupSchema)
-  .output(RoomOnGroupSchema)
+  .output(
+    GroupSchema.extend({
+      rooms: z.array(RoomSchema),
+    })
+  )
   .mutation(async ({ input, ctx }) => {
-    const roomOnGroup = await ctx.prisma.roomOnGroup.delete({
+    const group = await ctx.prisma.group.update({
       where: {
-        roomId_groupId: {
-          roomId: input.roomId,
-          groupId: input.groupId,
+        id: input.groupId,
+      },
+      data: {
+        rooms: {
+          disconnect: {
+            id: input.roomId,
+          },
         },
+      },
+      include: {
+        rooms: true,
       },
     });
 
-    return roomOnGroup;
+    return group;
   });

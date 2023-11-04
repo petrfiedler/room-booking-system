@@ -1,7 +1,8 @@
 import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
-import { RoomSchema } from 'prisma/generated/zod';
+import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
+import { z } from 'zod';
 
 export const getRoom = publicProcedure
   .meta({
@@ -13,7 +14,11 @@ export const getRoom = publicProcedure
     },
   })
   .input(getRoomSchema)
-  .output(RoomSchema)
+  .output(
+    RoomSchema.extend({
+      group: z.union([GroupSchema, z.null()]),
+    })
+  )
   .query(async ({ input, ctx }) => {
     const room = await ctx.prisma.room.findFirst({
       where: {
@@ -27,6 +32,9 @@ export const getRoom = publicProcedure
                 },
               },
             }),
+      },
+      include: {
+        group: true,
       },
     });
 

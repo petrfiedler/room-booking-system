@@ -20,17 +20,18 @@ export const isUserAdminOfRoom = async ({
 
   if (roomOnUser?.isAdministrator) return true;
 
-  const groupsWithRoom = await prisma.roomOnGroup.findMany({
+  const roomGroup = await prisma.group.findFirst({
     where: {
-      roomId: room.id,
-    },
-    include: {
-      group: true,
+      rooms: {
+        some: {
+          id: room.id,
+        },
+      },
     },
   });
 
   const isAdministratorPropagation = await isUserAdminOfGroupsRecursion({
-    groups: groupsWithRoom.map((groupWithRoom) => groupWithRoom.group),
+    groups: roomGroup ? [roomGroup] : [],
     user,
   });
 
