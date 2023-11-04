@@ -11,6 +11,11 @@
   text-align: center;
 }
 
+.loading.main .wheel {
+  font-size: 4rem;
+  color: var(--color-primary);
+}
+
 @keyframes spin {
   from {
     transform: rotate(0deg);

@@ -39,10 +39,7 @@ const SignIn = () => {
   };
 
   return (
-    <Main appearance="highlight">
-      <Head>
-        <title>Přihlášení</title>
-      </Head>
+    <Main appearance="highlight" title="Přihlášení">
       <ContentSection appearance="form">
         <h1>Přihlášení</h1>
         <p>

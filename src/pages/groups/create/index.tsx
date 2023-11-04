@@ -32,10 +32,7 @@ const CreateGroup = () => {
   };
 
   return (
-    <Main appearance="highlight">
-      <Head>
-        <title>Vytvořit skupinu</title>
-      </Head>
+    <Main appearance="highlight" title="Vytvořit skupinu">
       <ContentSection appearance="form">
         <h1>Vytvořit skupinu</h1>
 

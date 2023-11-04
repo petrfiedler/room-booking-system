@@ -44,10 +44,7 @@ const SignUp = () => {
   };
 
   return (
-    <Main appearance="highlight">
-      <Head>
-        <title>Registrace</title>
-      </Head>
+    <Main appearance="highlight" title="Registrace">
       <ContentSection appearance="form">
         <h1>Registrace</h1>
         <p>

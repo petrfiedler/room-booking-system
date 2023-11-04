@@ -3,7 +3,6 @@ import { Formik, FormikErrors } from 'formik';
 import { TextField } from '@/components/TextField';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { createRoomSchema } from '@/validation';
-import Head from 'next/head';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
@@ -33,10 +32,7 @@ const CreateRoom = () => {
   };
 
   return (
-    <Main appearance="highlight">
-      <Head>
-        <title>Vytvořit místnost</title>
-      </Head>
+    <Main appearance="highlight" title="Vytvořit místnost">
       <ContentSection appearance="form">
         <h1>Vytvořit místnost</h1>
 

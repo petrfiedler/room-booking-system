@@ -12,7 +12,7 @@ const Rooms = () => {
   const { data: session } = useSession();
   const roomListQuery = api.room.list.useQuery({});
   return (
-    <Main>
+    <Main title="Místnosti" isLoading={roomListQuery.isLoading}>
       <h1>Místnosti</h1>
       {session?.user?.isAdministrator && (
         <ContentSection appearance="bare">
@@ -22,22 +22,18 @@ const Rooms = () => {
           </Button>
         </ContentSection>
       )}
-      {roomListQuery.isLoading ? (
-        <Loading />
-      ) : (
-        <Cards emptyMessage="Nebyly nalezeny žádné místnosti.">
-          {roomListQuery.data?.map((room) => (
-            <Card key={room.id} href={`rooms/${room.id}`}>
-              <h2>{room.name}</h2>
-              <ul>
-                <li>
-                  <BiBuilding /> budova A
-                </li>
-              </ul>
-            </Card>
-          ))}
-        </Cards>
-      )}
+      <Cards emptyMessage="Nebyly nalezeny žádné místnosti.">
+        {roomListQuery.data?.map((room) => (
+          <Card key={room.id} href={`rooms/${room.id}`}>
+            <h2>{room.name}</h2>
+            <ul>
+              <li>
+                <BiBuilding /> budova A
+              </li>
+            </ul>
+          </Card>
+        ))}
+      </Cards>
     </Main>
   );
 };
