@@ -15,7 +15,26 @@ export const getGroups = authedProcedure
   .input(getGroupsSchema)
   .output(z.array(GroupSchema))
   .query(async ({ input, ctx }) => {
-    const groups = await ctx.prisma.group.findMany({
+    if (ctx.session.user.isAdministrator)
+      return ctx.prisma.group.findMany({
+        where: {
+          id: {
+            in: input.ids,
+          },
+          name: {
+            search: input.name,
+          },
+        },
+        include: {
+          rooms: {
+            include: {
+              room: true,
+            },
+          },
+        },
+      });
+
+    return ctx.prisma.group.findMany({
       where: {
         id: {
           in: input.ids,
@@ -25,9 +44,7 @@ export const getGroups = authedProcedure
         },
         users: {
           some: {
-            userId: ctx.session.user.isAdministrator
-              ? undefined
-              : ctx.session.user.id,
+            userId: ctx.session.user.id,
           },
         },
       },
@@ -39,6 +56,4 @@ export const getGroups = authedProcedure
         },
       },
     });
-
-    return groups;
   });

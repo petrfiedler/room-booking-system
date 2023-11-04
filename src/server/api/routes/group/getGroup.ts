@@ -18,13 +18,15 @@ export const getGroup = authedProcedure
     const group = await ctx.prisma.group.findFirst({
       where: {
         id: input.id,
-        users: {
-          some: {
-            userId: ctx.session.user.isAdministrator
-              ? undefined
-              : ctx.session.user.id,
-          },
-        },
+        ...(ctx.session.user.isAdministrator
+          ? {}
+          : {
+              users: {
+                some: {
+                  userId: ctx.session.user.id,
+                },
+              },
+            }),
       },
       include: {
         rooms: {

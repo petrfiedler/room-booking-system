@@ -15,6 +15,19 @@ export const getRooms = publicProcedure
   .input(getRoomsSchema)
   .output(z.array(RoomSchema))
   .query(async ({ input, ctx }) => {
+    if (ctx.session?.user.isAdministrator)
+      return ctx.prisma.room.findMany({
+        where: {
+          id: {
+            in: input.ids,
+          },
+          name: {
+            search: input.name,
+          },
+          isPublic: input.isPublic,
+        },
+      });
+
     const rooms = await ctx.prisma.room.findMany({
       where: {
         id: {
