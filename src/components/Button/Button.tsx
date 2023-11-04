@@ -4,9 +4,11 @@ import { Loading } from '@/components/Loading';
 import { useRouter } from 'next/router';
 import styles from './Button.module.css';
 import classNames from 'classnames';
+import Link from 'next/link';
 
 type ButtonProps = {
-  onClick?: MouseEventHandler<HTMLButtonElement>;
+  onClick?: MouseEventHandler<HTMLButtonElement> &
+    MouseEventHandler<HTMLAnchorElement>;
   href?: string;
   loading?: boolean;
   type?: 'button' | 'submit' | 'reset';
@@ -19,16 +21,17 @@ export const Button = ({
   onClick,
   loading,
   type = 'button',
-  href,
+  href = '',
   disabled,
   className,
   children,
   appearance = 'default',
 }: ButtonProps) => {
   const router = useRouter();
+  const Element = href ? Link : 'button';
 
   return (
-    <button
+    <Element
       type={type}
       className={classNames(
         styles.button,
@@ -40,16 +43,10 @@ export const Button = ({
           [styles.github!]: appearance === 'github',
         }
       )}
-      onClick={(e) => {
-        if (href) {
-          router.push(href);
-        }
-        if (onClick) {
-          onClick(e);
-        }
-      }}
+      onClick={onClick}
+      href={href}
     >
       {loading ? <Loading /> : children}
-    </button>
+    </Element>
   );
 };
