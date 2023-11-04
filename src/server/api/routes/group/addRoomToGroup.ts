@@ -1,6 +1,6 @@
-import { RoomOnGroupSchema } from 'prisma/generated/zod';
 import { addRoomToGroupSchema } from '@/validation';
 import { administratorProcedure } from '../../procedures/administratorProcedure';
+import { GroupSchema } from 'prisma/generated/zod';
 
 export const addRoomToGroup = administratorProcedure
   .meta({
@@ -12,14 +12,23 @@ export const addRoomToGroup = administratorProcedure
     },
   })
   .input(addRoomToGroupSchema)
-  .output(RoomOnGroupSchema)
+  .output(GroupSchema)
   .mutation(async ({ input, ctx }) => {
-    const roomOnGroup = await ctx.prisma.roomOnGroup.create({
+    const group = await ctx.prisma.group.update({
+      where: {
+        id: input.groupId,
+      },
       data: {
-        roomId: input.roomId,
-        groupId: input.groupId,
+        rooms: {
+          connect: {
+            id: input.roomId,
+          },
+        },
+      },
+      include: {
+        rooms: true,
       },
     });
 
-    return roomOnGroup;
+    return group;
   });

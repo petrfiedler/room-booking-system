@@ -1,7 +1,8 @@
 import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
-import { RoomSchema } from 'prisma/generated/zod';
+import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
+import { z } from 'zod';
 
 export const getRoom = publicProcedure
   .meta({
@@ -13,29 +14,32 @@ export const getRoom = publicProcedure
     },
   })
   .input(getRoomSchema)
-  .output(RoomSchema)
+  .output(
+    RoomSchema.extend({
+      group: z.union([GroupSchema, z.null()]),
+    })
+  )
   .query(async ({ input, ctx }) => {
     const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.id,
+        ...(ctx.session?.user.isAdministrator
+          ? {}
+          : {
+              users: {
+                some: {
+                  userId: ctx.session?.user.id,
+                },
+              },
+            }),
       },
       include: {
-        users: true,
+        group: true,
       },
     });
 
-    if (!room) throw new TRPCError({ code: 'NOT_FOUND' });
-
-    if (room.isPublic === false && ctx.session === null)
-      throw new TRPCError({ code: 'UNAUTHORIZED' });
-
-    if (
-      room.isPublic === false &&
-      room.users.every(
-        (roomOnUser) => roomOnUser.userId !== ctx.session?.user.id
-      )
-    )
-      throw new TRPCError({ code: 'FORBIDDEN' });
+    if (!room)
+      throw new TRPCError({ code: 'NOT_FOUND', message: 'Room not found.' });
 
     return room;
   });

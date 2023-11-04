@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { getRoomsSchema } from '@/validation';
-import { RoomSchema } from 'prisma/generated/zod';
+import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 
 export const getRooms = publicProcedure
@@ -13,8 +13,30 @@ export const getRooms = publicProcedure
     },
   })
   .input(getRoomsSchema)
-  .output(z.array(RoomSchema))
+  .output(
+    z.array(
+      RoomSchema.extend({
+        group: z.union([GroupSchema, z.null()]),
+      })
+    )
+  )
   .query(async ({ input, ctx }) => {
+    if (ctx.session?.user.isAdministrator)
+      return ctx.prisma.room.findMany({
+        where: {
+          id: {
+            in: input.ids,
+          },
+          name: {
+            search: input.name,
+          },
+          isPublic: input.isPublic,
+        },
+        include: {
+          group: true,
+        },
+      });
+
     const rooms = await ctx.prisma.room.findMany({
       where: {
         id: {
@@ -55,6 +77,9 @@ export const getRooms = publicProcedure
               },
             }
           : {}),
+      },
+      include: {
+        group: true,
       },
     });
 
