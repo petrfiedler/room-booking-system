@@ -26,6 +26,12 @@ const CreateRoom = () => {
     name: group.name,
   }));
 
+  const userListQuery = api.user.list.useQuery({});
+  const userOptions = userListQuery.data?.map((user) => ({
+    name: user.name || user.email || user.id,
+    id: user.id,
+  }));
+
   const handleInputErrors = (
     errors: FormikErrors<{
       name: string;
@@ -64,6 +70,7 @@ const CreateRoom = () => {
             <form onSubmit={handleSubmit}>
               <TextField type="text" name="name" label="Název místnosti" />
               <Select options={groupOptions} name="groupId" label="Skupina" />
+              <Select options={userOptions} name="userId" label="Správce" />
               <Checkbox label="veřejná místnost" name="isPublic" />
 
               <ErrorMessage message={errorMessage} />
