@@ -7,11 +7,13 @@ import { Loading } from '@/components/Loading';
 
 const Room = () => {
   const router = useRouter();
-  const id = router.query.id as string;
+  // const buildingId = router.query.building as string;
+  const roomId = router.query.room as string;
+
   const roomQuery = api.room.get.useQuery(
-    { id: id },
+    { id: roomId },
     {
-      enabled: !!id,
+      enabled: !!roomId,
     }
   );
 

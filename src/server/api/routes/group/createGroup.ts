@@ -13,7 +13,7 @@ export const createGroup = administratorProcedure
   })
   .input(createGroupSchema)
   .output(GroupSchema)
-  .query(async ({ input, ctx }) => {
+  .mutation(async ({ input, ctx }) => {
     const group = await ctx.prisma.group.create({
       data: {
         name: input.name,

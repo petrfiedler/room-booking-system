@@ -16,8 +16,10 @@ import { api } from '@/utils/api';
 
 const CreateRoom = () => {
   const [errorMessage, setErrorMessage] = useState('');
-  const createRoomMutation = api.room.create.useMutation();
   const router = useRouter();
+  const buildingId = router.query.building as string;
+
+  const createRoomMutation = api.room.create.useMutation();
 
   const handleInputErrors = (
     errors: FormikErrors<{
@@ -45,9 +47,10 @@ const CreateRoom = () => {
           validateOnMount={true}
           onSubmit={(values, { setSubmitting }) =>
             createRoomMutation.mutate(
-              { ...values },
+              { ...values, building: buildingId },
               {
-                onSuccess: (data) => router.push(`/rooms/${data.id}`),
+                onSuccess: (data) =>
+                  router.push(`/buildings/${buildingId}/rooms/${data.id}`),
                 onError: () => {
                   setErrorMessage('Něco se pokazilo');
                   setSubmitting(false);

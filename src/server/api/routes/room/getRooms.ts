@@ -31,6 +31,9 @@ export const getRooms = publicProcedure
             search: input.name,
           },
           isPublic: input.isPublic,
+          building: {
+            id: input.building,
+          },
         },
         include: {
           group: true,

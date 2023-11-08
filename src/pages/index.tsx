@@ -14,6 +14,8 @@ const Index = () => {
 
   const roomListQuery = api.room.list.useQuery({});
 
+  const createBuildingMutation = api.building.create.useMutation();
+
   const createRoomMutation = api.room.create.useMutation();
 
   const deleteRoomMutation = api.room.delete.useMutation();
@@ -31,19 +33,35 @@ const Index = () => {
 
         <Button
           onClick={() =>
-            createRoomMutation.mutate({ name: 'Private test room' })
+            createBuildingMutation.mutate({ name: 'Test building' })
           }
+        >
+          Create building
+        </Button>
+
+        <Button
+          onClick={() => {
+            if (createBuildingMutation.error) return;
+
+            createRoomMutation.mutate({
+              name: 'Private test room',
+              building: createBuildingMutation.data!.id,
+            });
+          }}
         >
           Create private room
         </Button>
 
         <Button
-          onClick={() =>
+          onClick={() => {
+            if (createBuildingMutation.error) return;
+
             createRoomMutation.mutate({
               name: 'Public test room',
               isPublic: true,
-            })
-          }
+              building: createBuildingMutation.data!.id,
+            });
+          }}
         >
           Create public room
         </Button>

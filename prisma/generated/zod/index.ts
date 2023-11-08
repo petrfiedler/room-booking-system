@@ -20,7 +20,7 @@ export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password',
 
 export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
 
-export const RoomScalarFieldEnumSchema = z.enum(['id','name','groupId','isPublic','createdAt','updatedAt']);
+export const RoomScalarFieldEnumSchema = z.enum(['id','name','groupId','buildingId','isPublic','createdAt','updatedAt']);
 
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
@@ -29,6 +29,8 @@ export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','
 export const GroupScalarFieldEnumSchema = z.enum(['id','name','parentGroupId','createdAt','updatedAt']);
 
 export const GroupOnUserScalarFieldEnumSchema = z.enum(['id','userId','groupId','isAdministrator','createdAt','updatedAt']);
+
+export const BuildingScalarFieldEnumSchema = z.enum(['id','name','createdAt','updatedAt']);
 
 export const SortOrderSchema = z.enum(['asc','desc']);
 
@@ -44,7 +46,7 @@ export const UserOrderByRelevanceFieldEnumSchema = z.enum(['id','name','email','
 
 export const VerificationTokenOrderByRelevanceFieldEnumSchema = z.enum(['identifier','token']);
 
-export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name','groupId']);
+export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name','groupId','buildingId']);
 
 export const RoomOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
 
@@ -53,6 +55,8 @@ export const RoomBookingOrderByRelevanceFieldEnumSchema = z.enum(['id','userId',
 export const GroupOrderByRelevanceFieldEnumSchema = z.enum(['id','name','parentGroupId']);
 
 export const GroupOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','groupId']);
+
+export const BuildingOrderByRelevanceFieldEnumSchema = z.enum(['id','name']);
 
 export const RoomBookingAcceptStateSchema = z.enum(['WAITING','ACCEPTED','DECLINED']);
 
@@ -132,6 +136,7 @@ export const RoomSchema = z.object({
   id: z.string(),
   name: z.string(),
   groupId: z.string().nullable(),
+  buildingId: z.string(),
   isPublic: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
@@ -199,3 +204,16 @@ export const GroupOnUserSchema = z.object({
 })
 
 export type GroupOnUser = z.infer<typeof GroupOnUserSchema>
+
+/////////////////////////////////////////
+// BUILDING SCHEMA
+/////////////////////////////////////////
+
+export const BuildingSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  createdAt: z.date(),
+  updatedAt: z.date(),
+})
+
+export type Building = z.infer<typeof BuildingSchema>

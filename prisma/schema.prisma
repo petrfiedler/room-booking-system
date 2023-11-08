@@ -74,15 +74,17 @@ model VerificationToken {
 }
 
 model Room {
-    id        String        @id @default(cuid())
-    name      String
-    users     RoomOnUser[]
-    bookings  RoomBooking[]
-    group     Group?        @relation(fields: [groupId], references: [id])
-    groupId   String?
-    isPublic  Boolean       @default(false)
-    createdAt DateTime      @default(now())
-    updatedAt DateTime      @updatedAt
+    id         String        @id @default(cuid())
+    name       String
+    users      RoomOnUser[]
+    bookings   RoomBooking[]
+    group      Group?        @relation(fields: [groupId], references: [id])
+    groupId    String?
+    building   Building      @relation(fields: [buildingId], references: [id])
+    buildingId String
+    isPublic   Boolean       @default(false)
+    createdAt  DateTime      @default(now())
+    updatedAt  DateTime      @updatedAt
 }
 
 model RoomOnUser {
@@ -141,5 +143,12 @@ model GroupOnUser {
     updatedAt       DateTime @updatedAt
 
     @@unique([userId, groupId])
-    @@unique([isAdministrator, groupId])
+}
+
+model Building {
+    id        String   @id @default(cuid())
+    name      String
+    rooms     Room[]
+    createdAt DateTime @default(now())
+    updatedAt DateTime @updatedAt
 }

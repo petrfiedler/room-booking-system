@@ -16,9 +16,9 @@ export const removeGroupAdministrator = administratorProcedure
   .mutation(async ({ input, ctx }) => {
     const oldAdministrator = await ctx.prisma.groupOnUser.update({
       where: {
-        isAdministrator_groupId: {
+        userId_groupId: {
           groupId: input.groupId,
-          isAdministrator: true,
+          userId: input.userId,
         },
       },
       data: {
