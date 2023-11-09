@@ -56,6 +56,14 @@ export const createRoomSchema = z.object({
   group: z.string().optional(),
 });
 
+export const updateRoomSchema = z.object({
+  id: z.string(),
+  building: z.string().optional(),
+  name: z.string().min(4).optional(),
+  isPublic: z.boolean().optional(),
+  group: z.string().optional(),
+});
+
 export const deleteRoomSchema = z.object({
   id: z.string(),
 });
@@ -93,6 +101,12 @@ export const getGroupSchema = z.object({
 
 export const createGroupSchema = z.object({
   name: z.string().min(4),
+  parentGroupId: z.string().optional(),
+});
+
+export const updateGroupSchema = z.object({
+  id: z.string(),
+  name: z.string().min(4).optional(),
   parentGroupId: z.string().optional(),
 });
 
@@ -165,6 +179,11 @@ export const getBookRoomRequestSchema = z.object({
 
 export const createBuildingSchema = z.object({
   name: z.string().min(4),
+});
+
+export const updateBuildingSchema = z.object({
+  id: z.string(),
+  name: z.string().min(4).optional(),
 });
 
 export const deleteBuildingSchema = z.object({
