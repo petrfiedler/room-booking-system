@@ -35,12 +35,12 @@
   color: var(--color-grey-darker);
 }
 
-.contentSection.form a {
+.contentSection.form p a {
   color: var(--color-secondary);
   text-decoration: none;
 }
 
-.contentSection.form a:hover {
+.contentSection.form p a:hover {
   text-decoration: underline;
 }
 

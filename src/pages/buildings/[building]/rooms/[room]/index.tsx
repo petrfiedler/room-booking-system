@@ -1,9 +1,13 @@
 import { useRouter } from 'next/router';
 import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
+import { ContentSection } from '@/components/ContentSection';
+import { Button } from '@/components/Button';
+import { BiTrash } from 'react-icons/bi';
 
 const Room = () => {
   const router = useRouter();
+  const buildingId = router.query.building as string;
   const roomId = router.query.room as string;
   const roomQuery = api.room.get.useQuery(
     { id: roomId },
@@ -22,6 +26,15 @@ const Room = () => {
       {roomQuery.data && (
         <>
           <h1>{roomQuery.data.name}</h1>
+          <ContentSection appearance="bare">
+            <Button
+              appearance="secondary"
+              href={`/buildings/${buildingId}/rooms/${roomId}/delete`}
+            >
+              <BiTrash />
+              Odstranit místnost
+            </Button>
+          </ContentSection>
           {JSON.stringify(roomQuery.data)}
         </>
       )}
