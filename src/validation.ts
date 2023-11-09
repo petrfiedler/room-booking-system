@@ -53,6 +53,7 @@ export const createRoomSchema = z.object({
   building: z.string(),
   name: z.string().min(4),
   isPublic: z.boolean().optional(),
+  group: z.string().optional(),
 });
 
 export const deleteRoomSchema = z.object({
@@ -92,6 +93,7 @@ export const getGroupSchema = z.object({
 
 export const createGroupSchema = z.object({
   name: z.string().min(4),
+  parentGroupId: z.string().optional(),
 });
 
 export const deleteGroupSchema = z.object({

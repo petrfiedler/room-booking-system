@@ -1,6 +1,6 @@
 import Styles from './NavLinks.module.css';
 import { NavLinksItem } from '@/components/NavLinksItem';
-import { BiHomeAlt2, BiDoorOpen, BiGroup } from 'react-icons/bi';
+import { BiHomeAlt2, BiBuildings, BiGroup } from 'react-icons/bi';
 
 export const NavLinks = () => {
   return (
@@ -8,8 +8,8 @@ export const NavLinks = () => {
       <NavLinksItem href="/" exact>
         <BiHomeAlt2 /> domů
       </NavLinksItem>
-      <NavLinksItem href="/rooms">
-        <BiDoorOpen /> místnosti
+      <NavLinksItem href="/buildings">
+        <BiBuildings /> budovy
       </NavLinksItem>
       <NavLinksItem href="/groups">
         <BiGroup /> skupiny

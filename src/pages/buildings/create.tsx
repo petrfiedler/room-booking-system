@@ -2,18 +2,18 @@ import { Button } from '@/components/Button';
 import { Formik, FormikErrors } from 'formik';
 import { TextField } from '@/components/TextField';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
-import { createRoomSchema } from '@/validation';
-import Head from 'next/head';
+import { createBuildingSchema } from '@/validation';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
+import { requireAdmin } from '@/acl/requireAdmin';
 
-// TODO: requireAdmin?
+export const getServerSideProps = requireAdmin({});
 
-const CreateRoom = () => {
+const CreateBuilding = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const createBuildingMutation = api.building.create.useMutation();
   const router = useRouter();
@@ -24,30 +24,26 @@ const CreateRoom = () => {
     }>
   ) => {
     if (errors?.name === 'Required') {
-      setErrorMessage('Zadejte název místnosti');
+      setErrorMessage('Zadejte název budovy');
     } else if (errors?.name) {
-      setErrorMessage('Název místnosti je moc krátký');
+      setErrorMessage('Název budovy je moc krátký');
     }
   };
 
   return (
-    <Main appearance="highlight">
-      <Head>
-        <title>Vytvořit místnost</title>
-      </Head>
+    <Main appearance="highlight" title="Vytvořit budovu">
       <ContentSection appearance="form">
-        <h1>Vytvořit místnost</h1>
+        <h1>Vytvořit budovu</h1>
 
         <Formik
           initialValues={{ name: '', isPublic: false }}
-          validationSchema={toFormikValidationSchema(createRoomSchema)}
+          validationSchema={toFormikValidationSchema(createBuildingSchema)}
           validateOnMount={true}
           onSubmit={(values, { setSubmitting }) =>
             createBuildingMutation.mutate(
               { ...values },
               {
-                onSuccess: (data) =>
-                  router.push(`/buildings/${data.id}/rooms/create`),
+                onSuccess: (data) => router.push(`/buildings/${data.id}`),
                 onError: () => {
                   setErrorMessage('Něco se pokazilo');
                   setSubmitting(false);
@@ -78,4 +74,4 @@ const CreateRoom = () => {
   );
 };
 
-export default CreateRoom;
+export default CreateBuilding;

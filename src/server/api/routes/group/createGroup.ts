@@ -17,6 +17,7 @@ export const createGroup = administratorProcedure
     const group = await ctx.prisma.group.create({
       data: {
         name: input.name,
+        parentGroupId: input.parentGroupId,
         users: {
           create: {
             userId: ctx.session.user.id,

@@ -4,7 +4,7 @@ import { useField } from 'formik';
 
 export type TextFieldProps = {
   name: string;
-  type?: 'text' | 'email' | 'password';
+  type?: 'text' | 'email' | 'password' | 'hidden';
   label?: string;
 };
 
