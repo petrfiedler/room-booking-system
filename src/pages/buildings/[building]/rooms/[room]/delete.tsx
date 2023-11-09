@@ -10,7 +10,7 @@ import { requireAdmin } from '@/acl/requireAdmin';
 
 export const getServerSideProps = requireAdmin({});
 
-const CreateRoom = () => {
+const DeleteRoom = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const [isFormSubmitting, setIsFormSubmitting] = useState(false);
   const router = useRouter();
@@ -86,4 +86,4 @@ const CreateRoom = () => {
   );
 };
 
-export default CreateRoom;
+export default DeleteRoom;
