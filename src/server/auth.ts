@@ -10,7 +10,7 @@ import { prisma } from '@/server/prisma';
 import { credentialsSignUpSchema, credentialsSignInSchema } from '@/validation';
 import GitHubProvider from 'next-auth/providers/github';
 import { env } from '@/env.mjs';
-import { hash } from 'bcrypt';
+import { hash, compare } from 'bcrypt';
 
 declare module 'next-auth' {
   interface Session extends DefaultSession {
@@ -57,9 +57,17 @@ export const authOptions: NextAuthOptions = {
         const user = await prisma.user.findFirst({
           where: {
             email: parsedCredentials.data.email,
-            password: await hash(parsedCredentials.data.password, 10),
           },
         });
+
+        if (!user || !user.password) return null;
+
+        const passwordMatch = await compare(
+          parsedCredentials.data.password,
+          user.password
+        );
+
+        if (!passwordMatch) return null;
 
         return user;
       },
