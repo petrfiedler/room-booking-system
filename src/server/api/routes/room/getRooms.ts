@@ -48,6 +48,9 @@ export const getRooms = publicProcedure
         name: {
           search: input.name,
         },
+        building: {
+          id: input.building,
+        },
         ...(input.isPublic === undefined
           ? {
               OR: [
