@@ -26,11 +26,6 @@ const Buildings = () => {
         {buildingListQuery.data?.map((building) => (
           <Card key={building.id} href={`buildings/${building.id}`}>
             <h2>{building.name}</h2>
-            <ul>
-              <li>
-                <BiBuilding /> budova A
-              </li>
-            </ul>
           </Card>
         ))}
       </Cards>
