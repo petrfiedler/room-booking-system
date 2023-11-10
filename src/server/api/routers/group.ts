@@ -9,6 +9,7 @@ import { removeChildGroupFromGroup } from '../routes/group/removeChildGroupFromG
 import { removeGroupAdministrator } from '../routes/group/removeGroupAdministrator';
 import { removeRoomFromGroup } from '../routes/group/removeRoomFromGroup';
 import { removeUserFromGroup } from '../routes/group/removeUserFromGroup';
+import { updateGroup } from '../routes/group/updateGroup';
 import { upsertGroupAdministrator } from '../routes/group/upsertGroupAdministrator';
 import { createTRPCRouter } from '../trpc';
 
@@ -17,6 +18,7 @@ export const groupRouter = createTRPCRouter({
   list: getGroups,
   create: createGroup,
   delete: deleteGroup,
+  update: updateGroup,
   user: createTRPCRouter({
     add: addUserToGroup,
     remove: removeUserFromGroup,

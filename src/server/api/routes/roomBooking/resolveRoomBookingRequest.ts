@@ -1,11 +1,9 @@
 import { resolveBookRoomRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
-import { TRPCError } from '@trpc/server';
-import { isUserAdminOfRoom } from '../../authentication/isUserAdminOfRoom';
 import { RoomBookingAcceptState } from '@prisma/client';
+import { roomAdminProcedure } from '../../procedures/roomAdminProcedure';
 
-export const resolveRoomBookingRequest = authedProcedure
+export const resolveRoomBookingRequest = roomAdminProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -16,18 +14,7 @@ export const resolveRoomBookingRequest = authedProcedure
   })
   .input(resolveBookRoomRequestSchema)
   .output(RoomBookingSchema)
-  .query(async ({ input, ctx }) => {
-    const hasPermissions = await isUserAdminOfRoom({
-      room: { id: input.id },
-      user: ctx.session.user,
-    });
-
-    if (!hasPermissions)
-      throw new TRPCError({
-        code: 'UNAUTHORIZED',
-        message: 'User have to be in room',
-      });
-
+  .mutation(async ({ input, ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.update({
       where: {
         id: input.id,
