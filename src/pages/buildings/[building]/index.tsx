@@ -2,7 +2,6 @@ import { useRouter } from 'next/router';
 import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
 import { RoomList } from '@/components/RoomList';
-import { ContentSection } from '@/components/ContentSection';
 import { Button } from '@/components/Button';
 import { BiTrash } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
@@ -29,9 +28,9 @@ const Building = () => {
     >
       {buildingQuery.data && (
         <>
-          <h1>{buildingQuery.data.name}</h1>
-          {session?.user?.isAdministrator && (
-            <ContentSection appearance="bare">
+          <header>
+            <h1>{buildingQuery.data.name}</h1>
+            {session?.user?.isAdministrator && (
               <Button
                 appearance="secondary"
                 href={`/buildings/${buildingId}/delete`}
@@ -39,8 +38,8 @@ const Building = () => {
                 <BiTrash />
                 Odstranit budovu
               </Button>
-            </ContentSection>
-          )}
+            )}
+          </header>
           <RoomList buildingId={buildingId} />
         </>
       )}

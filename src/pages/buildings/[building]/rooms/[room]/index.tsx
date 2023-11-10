@@ -47,10 +47,10 @@ const Room = () => {
     >
       {roomQuery.data && buildingQuery.data && (
         <>
-          <h1>{roomQuery.data.name}</h1>
+          <header>
+            <h1>{roomQuery.data.name}</h1>
 
-          <ContentSection appearance="bare">
-            <ul className={styles.infoList}>
+            <ul>
               <Link href={`/buildings/${buildingId}`}>
                 <li>
                   <BiBuilding /> {buildingQuery.data.name}
@@ -69,10 +69,8 @@ const Room = () => {
                 </li>
               )}
             </ul>
-          </ContentSection>
 
-          {session?.user?.isAdministrator && (
-            <ContentSection appearance="bare">
+            {session?.user?.isAdministrator && (
               <Button
                 appearance="secondary"
                 href={`/buildings/${buildingId}/rooms/${roomId}/delete`}
@@ -80,8 +78,8 @@ const Room = () => {
                 <BiTrash />
                 Odstranit místnost
               </Button>
-            </ContentSection>
-          )}
+            )}
+          </header>
         </>
       )}
     </Main>

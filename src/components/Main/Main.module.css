@@ -16,8 +16,37 @@
   justify-content: center;
 }
 
-.main > h1 {
-  margin-bottom: 1.5rem;
+.main h1 {
   font-size: 2rem;
   font-weight: bold;
+}
+
+.main > h1 {
+  margin-bottom: 1.5rem;
+}
+
+.main > header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.main > header > ul {
+  display: flex;
+  align-items: center;
+  color: var(--color-primary);
+  gap: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.main > header > ul li {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  border-bottom: 0.025rem solid transparent;
+}
+
+.main > header > ul > a:hover > li {
+  border-color: var(--color-primary);
 }
