@@ -14,27 +14,31 @@ export const createRoom = administratorProcedure
   .input(createRoomSchema)
   .output(RoomSchema)
   .mutation(async ({ input, ctx }) => {
-    const room = await ctx.prisma.room.create({
-      data: {
-        name: input.name,
-        isPublic: input.isPublic,
-        building: {
-          connect: {
-            id: input.building,
-          },
+    const roomData = {
+      name: input.name,
+      isPublic: input.isPublic,
+      building: {
+        connect: {
+          id: input.building,
         },
+      },
+      users: {
+        create: {
+          userId: ctx.session.user.id,
+          isAdministrator: true,
+        },
+      },
+      ...(input.group && {
         group: {
           connect: {
             id: input.group,
           },
         },
-        users: {
-          create: {
-            userId: ctx.session.user.id,
-            isAdministrator: true,
-          },
-        },
-      },
+      }),
+    };
+
+    const room = await ctx.prisma.room.create({
+      data: roomData,
     });
 
     return room;
