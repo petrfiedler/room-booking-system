@@ -6,7 +6,12 @@ import { Button } from '@/components/Button';
 import { BiTrash } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
 import styles from './Room.module.css';
-import { BiBuilding, BiGroup, BiMaleFemale } from 'react-icons/bi';
+import {
+  BiBuilding,
+  BiGroup,
+  BiMaleFemale,
+  BiCalendarCheck,
+} from 'react-icons/bi';
 import Link from 'next/link';
 
 const Room = () => {
@@ -30,6 +35,8 @@ const Room = () => {
     { id: groupId },
     { enabled: !!groupId }
   );
+
+  const roomBookingListQuery = api.roomBooking.list.useQuery();
 
   return (
     <Main
@@ -80,6 +87,19 @@ const Room = () => {
               </Button>
             )}
           </header>
+          <ContentSection>
+            <h2>Rezervace</h2>
+            <Button>
+              <BiCalendarCheck />
+              Rezervovat místnost
+            </Button>
+
+            <ul>
+              {roomBookingListQuery?.data?.map((roomBooking) => (
+                <li key={roomBooking.id}>{JSON.stringify(roomBooking)}</li>
+              ))}
+            </ul>
+          </ContentSection>
         </>
       )}
     </Main>
