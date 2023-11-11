@@ -1,6 +1,7 @@
 import { RoomOnUserSchema } from 'prisma/generated/zod';
 import { removeUserFromRoomSchema } from '@/validation';
 import { administratorProcedure } from '../../procedures/administratorProcedure';
+import { prismaTrpcErrorMapper } from '@/server/error';
 
 export const removeUserFromRoom = administratorProcedure
   .meta({
@@ -14,14 +15,16 @@ export const removeUserFromRoom = administratorProcedure
   .input(removeUserFromRoomSchema)
   .output(RoomOnUserSchema)
   .mutation(async ({ input, ctx }) => {
-    const roomOnUser = await ctx.prisma.roomOnUser.delete({
-      where: {
-        userId_roomId: {
-          userId: input.userId,
-          roomId: input.roomId,
+    const roomOnUser = await ctx.prisma.roomOnUser
+      .delete({
+        where: {
+          userId_roomId: {
+            userId: input.userId,
+            roomId: input.roomId,
+          },
         },
-      },
-    });
+      })
+      .catch(prismaTrpcErrorMapper);
 
     return roomOnUser;
   });

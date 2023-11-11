@@ -10,7 +10,7 @@ import { BiBuilding, BiSolidPlusCircle } from 'react-icons/bi';
 
 const Buildings = () => {
   const { data: session } = useSession();
-  const buildingListQuery = api.building.list.useQuery({});
+  const buildingListQuery = api.building.list.useQuery({}, { retry: false });
   return (
     <Main title="Budovy" isLoading={buildingListQuery.isLoading}>
       <h1>Budovy</h1>

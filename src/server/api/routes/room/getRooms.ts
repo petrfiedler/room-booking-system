@@ -1,6 +1,11 @@
 import { z } from 'zod';
 import { getRoomsSchema } from '@/validation';
-import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
+import {
+  GroupSchema,
+  RoomBookingSchema,
+  RoomOnUserSchema,
+  RoomSchema,
+} from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 
 export const getRooms = publicProcedure
@@ -17,6 +22,8 @@ export const getRooms = publicProcedure
     z.array(
       RoomSchema.extend({
         group: z.union([GroupSchema, z.null()]),
+        bookings: z.array(RoomBookingSchema),
+        users: z.array(RoomOnUserSchema),
       })
     )
   )
@@ -37,6 +44,8 @@ export const getRooms = publicProcedure
         },
         include: {
           group: true,
+          bookings: true,
+          users: true,
         },
       });
 
@@ -86,6 +95,8 @@ export const getRooms = publicProcedure
       },
       include: {
         group: true,
+        bookings: true,
+        users: true,
       },
     });
 

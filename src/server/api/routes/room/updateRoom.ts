@@ -1,6 +1,7 @@
 import { RoomSchema } from 'prisma/generated/zod';
 import { updateRoomSchema } from '@/validation';
 import { administratorProcedure } from '../../procedures/administratorProcedure';
+import { TRPCError } from '@trpc/server';
 
 export const updateRoom = administratorProcedure
   .meta({
@@ -14,6 +15,15 @@ export const updateRoom = administratorProcedure
   .input(updateRoomSchema)
   .output(RoomSchema)
   .mutation(async ({ input, ctx }) => {
+    if (
+      (await ctx.prisma.room.count({
+        where: {
+          id: input.id,
+        },
+      })) === 0
+    )
+      throw new TRPCError({ code: 'NOT_FOUND' });
+
     const room = await ctx.prisma.room.update({
       where: {
         id: input.id,
@@ -21,16 +31,24 @@ export const updateRoom = administratorProcedure
       data: {
         name: input.name,
         isPublic: input.isPublic,
-        building: {
-          connect: {
-            id: input.building,
-          },
-        },
-        group: {
-          connect: {
-            id: input.group,
-          },
-        },
+        ...(input.building
+          ? {
+              building: {
+                connect: {
+                  id: input.building,
+                },
+              },
+            }
+          : {}),
+        ...(input.group
+          ? {
+              group: {
+                connect: {
+                  id: input.group,
+                },
+              },
+            }
+          : {}),
       },
     });
 

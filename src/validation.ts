@@ -54,6 +54,7 @@ export const createRoomSchema = z.object({
   name: z.string().min(4),
   isPublic: z.boolean().optional(),
   group: z.string().optional(),
+  administrator: z.string().optional(),
 });
 
 export const updateRoomSchema = z.object({
