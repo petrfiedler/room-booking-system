@@ -1,7 +1,8 @@
 import { resolveBookRoomRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { RoomBookingAcceptState } from '@prisma/client';
+import { RoomBookingState } from '@prisma/client';
 import { roomAdminProcedure } from '../../procedures/roomAdminProcedure';
+import { TRPCError } from '@trpc/server';
 
 export const resolveRoomBookingRequest = roomAdminProcedure
   .meta({
@@ -15,16 +16,28 @@ export const resolveRoomBookingRequest = roomAdminProcedure
   .input(resolveBookRoomRequestSchema)
   .output(RoomBookingSchema)
   .mutation(async ({ input, ctx }) => {
-    const roomBooking = await ctx.prisma.roomBooking.update({
+    const roomBooking = await ctx.prisma.roomBooking.findUnique({
+      where: {
+        id: input.id,
+      },
+    });
+
+    if (!roomBooking) throw new TRPCError({ code: 'NOT_FOUND' });
+
+    if (roomBooking.state !== RoomBookingState.WAITING)
+      throw new TRPCError({
+        code: 'BAD_REQUEST',
+        message: 'Room booking request was already resolved.',
+      });
+
+    return await ctx.prisma.roomBooking.update({
       where: {
         id: input.id,
       },
       data: {
         state: input.accept
-          ? RoomBookingAcceptState.ACCEPTED
-          : RoomBookingAcceptState.DECLINED,
+          ? RoomBookingState.ACCEPTED
+          : RoomBookingState.DECLINED,
       },
     });
-
-    return roomBooking;
   });

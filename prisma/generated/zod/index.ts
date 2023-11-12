@@ -58,9 +58,9 @@ export const GroupOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId',
 
 export const BuildingOrderByRelevanceFieldEnumSchema = z.enum(['id','name']);
 
-export const RoomBookingAcceptStateSchema = z.enum(['WAITING','ACCEPTED','DECLINED']);
+export const RoomBookingStateSchema = z.enum(['WAITING','ACCEPTED','DECLINED']);
 
-export type RoomBookingAcceptStateType = `${z.infer<typeof RoomBookingAcceptStateSchema>}`
+export type RoomBookingStateType = `${z.infer<typeof RoomBookingStateSchema>}`
 
 /////////////////////////////////////////
 // MODELS
@@ -164,7 +164,7 @@ export type RoomOnUser = z.infer<typeof RoomOnUserSchema>
 /////////////////////////////////////////
 
 export const RoomBookingSchema = z.object({
-  state: RoomBookingAcceptStateSchema,
+  state: RoomBookingStateSchema,
   id: z.string(),
   userId: z.string(),
   roomId: z.string(),

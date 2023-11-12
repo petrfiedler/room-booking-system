@@ -59,10 +59,15 @@ export const createRoomSchema = z.object({
 
 export const updateRoomSchema = z.object({
   id: z.string(),
-  building: z.string().optional(),
+  building: z.object({ id: z.string() }).optional(),
   name: z.string().min(4).optional(),
   isPublic: z.boolean().optional(),
-  group: z.string().optional(),
+  group: z.object({ id: z.string() }).optional(),
+  users: z
+    .array(
+      z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })
+    )
+    .optional(),
 });
 
 export const deleteRoomSchema = z.object({
@@ -109,6 +114,13 @@ export const updateGroupSchema = z.object({
   id: z.string(),
   name: z.string().min(4).optional(),
   parentGroupId: z.string().optional(),
+  groupChildren: z.array(z.object({ id: z.string() })).optional(),
+  users: z
+    .array(
+      z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })
+    )
+    .optional(),
+  rooms: z.array(z.object({ id: z.string() })).optional(),
 });
 
 export const deleteGroupSchema = z.object({
@@ -159,10 +171,23 @@ export const removeChildGroupFromGroupSchema = z.object({
  * ROOM-BOOKING
  */
 export const createBookRoomRequestSchema = z.object({
-  id: z.string(),
+  roomId: z.string(),
   userId: z.string().optional(),
-  dateFrom: z.string().datetime(),
-  dateTo: z.string().datetime(),
+  dateFrom: z.date(),
+  dateTo: z.date(),
+});
+
+export const updateBookRoomRequestSchema = z.object({
+  id: z.string(),
+  roomId: z.string(), // must be required, because of the middleware checking permissions!
+  userId: z.string().optional(),
+  dateFrom: z.date().optional(),
+  dateTo: z.date().optional(),
+});
+
+export const deleteBookRoomRequestSchema = z.object({
+  id: z.string(),
+  roomId: z.string(), // must be required, because of the middleware checking permissions!
 });
 
 export const resolveBookRoomRequestSchema = z.object({
@@ -172,6 +197,14 @@ export const resolveBookRoomRequestSchema = z.object({
 
 export const getBookRoomRequestSchema = z.object({
   id: z.string(),
+});
+
+export const getRoomBookingsSchema = z.object({
+  ids: z.array(z.string()).optional(),
+  userIds: z.array(z.string()).optional(),
+  roomIds: z.array(z.string()).optional(),
+  dateFrom: z.date(),
+  dateTo: z.date(),
 });
 
 /**

@@ -10,6 +10,7 @@ import { Button } from '@/components/Button';
 import { BiSolidPlusCircle, BiBuilding } from 'react-icons/bi';
 import { Cards } from '@/components/Cards';
 import { Card } from '@/components/Card';
+import { useEffect } from 'react';
 
 const Building = () => {
   const router = useRouter();
@@ -21,6 +22,11 @@ const Building = () => {
   const roomListQuery = api.room.list.useQuery({
     building: buildingId,
   });
+
+  const deleteBuildingMutation = api.building.delete.useMutation({
+    onSuccess: () => router.push('/buildings'),
+  });
+
   const { data: session } = useSession();
 
   return (
@@ -37,6 +43,7 @@ const Building = () => {
       {buildingQuery.data && (
         <>
           <h1>{buildingQuery.data.name}</h1>
+
           <ContentSection appearance="bare">
             {/* TODO: make this it's own component */}
             {session?.user?.isAdministrator && (
@@ -58,6 +65,16 @@ const Building = () => {
               ))}
             </Cards>
           </ContentSection>
+
+          <button
+            onClick={() => {
+              deleteBuildingMutation.mutate({
+                id: buildingId,
+              });
+            }}
+          >
+            Smazat budovu
+          </button>
         </>
       )}
     </Main>

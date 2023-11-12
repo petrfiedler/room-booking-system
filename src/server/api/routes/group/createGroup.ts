@@ -18,12 +18,6 @@ export const createGroup = administratorProcedure
       data: {
         name: input.name,
         parentGroupId: input.parentGroupId,
-        users: {
-          create: {
-            userId: ctx.session.user.id,
-            isAdministrator: true,
-          },
-        },
       },
     });
 

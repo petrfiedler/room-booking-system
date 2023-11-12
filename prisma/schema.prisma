@@ -98,23 +98,22 @@ model RoomOnUser {
     updatedAt       DateTime @updatedAt
 
     @@unique([userId, roomId])
-    @@unique([isAdministrator, roomId])
 }
 
 model RoomBooking {
-    id        String                 @id @default(cuid())
-    user      User                   @relation(fields: [userId], references: [id], onDelete: Cascade)
+    id        String           @id @default(cuid())
+    user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
     userId    String
-    room      Room                   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+    room      Room             @relation(fields: [roomId], references: [id], onDelete: Cascade)
     roomId    String
     bookFrom  DateTime
     bookTo    DateTime
-    state     RoomBookingAcceptState @default(WAITING)
-    createdAt DateTime               @default(now())
-    updatedAt DateTime               @updatedAt
+    state     RoomBookingState @default(WAITING)
+    createdAt DateTime         @default(now())
+    updatedAt DateTime         @updatedAt
 }
 
-enum RoomBookingAcceptState {
+enum RoomBookingState {
     WAITING
     ACCEPTED
     DECLINED

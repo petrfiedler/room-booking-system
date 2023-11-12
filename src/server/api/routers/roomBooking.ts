@@ -3,10 +3,14 @@ import { createRoomBookingRequest } from '../routes/roomBooking/createRoomBookin
 import { resolveRoomBookingRequest } from '../routes/roomBooking/resolveRoomBookingRequest';
 import { getRoomBookingRequest } from '../routes/roomBooking/getRoomBookingRequest';
 import { getRoomBookingRequests } from '../routes/roomBooking/getRoomBookingRequests';
+import { updateRoomBookingRequest } from '../routes/roomBooking/updateRoomBookingRequest';
+import { deleteRoomBookingRequest } from '../routes/roomBooking/deleteRoomBookingRequest';
 
 export const roomBookingRouter = createTRPCRouter({
   create: createRoomBookingRequest,
   resolve: resolveRoomBookingRequest,
   list: getRoomBookingRequests,
   get: getRoomBookingRequest,
+  update: updateRoomBookingRequest,
+  delete: deleteRoomBookingRequest,
 });

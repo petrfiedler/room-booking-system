@@ -1,8 +1,9 @@
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
+import { roomUserProcedure } from '../../procedures/roomUserProcedure';
 import { z } from 'zod';
+import { getRoomBookingsSchema } from '@/validation';
 
-export const getRoomBookingRequests = authedProcedure
+export const getRoomBookingRequests = roomUserProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -11,11 +12,23 @@ export const getRoomBookingRequests = authedProcedure
       protect: true,
     },
   })
+  .input(getRoomBookingsSchema)
   .output(z.array(RoomBookingSchema))
-  .query(async ({ ctx }) => {
+  .query(async ({ input, ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.findMany({
       where: {
-        userId: ctx.session.user.id,
+        userId: {
+          in: input.userIds,
+        },
+        roomId: {
+          in: input.roomIds,
+        },
+        bookFrom: {
+          gte: input.dateFrom,
+        },
+        bookTo: {
+          lte: input.dateTo,
+        },
       },
     });
 
