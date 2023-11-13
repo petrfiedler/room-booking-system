@@ -4,10 +4,10 @@ import { isUserAdminOfRoom } from '../authentication/isUserAdminOfRoom';
 import { TRPCError } from '@trpc/server';
 
 export const roomAdminProcedure = authedProcedure
-  .input(z.object({ id: z.string() }))
+  .input(z.object({ roomId: z.string() }))
   .use(async ({ input, ctx, next }) => {
     const hasPermissions = await isUserAdminOfRoom({
-      room: { id: input.id },
+      room: { id: input.roomId },
       user: ctx.session.user,
     });
 

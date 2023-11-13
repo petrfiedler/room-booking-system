@@ -55,3 +55,12 @@
   background-color: unset;
   box-shadow: none;
 }
+
+.contentSection.buttons {
+  padding: 0;
+  background-color: unset;
+  box-shadow: none;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}

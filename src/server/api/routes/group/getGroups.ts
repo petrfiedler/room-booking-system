@@ -1,6 +1,10 @@
 import { z } from 'zod';
 import { getGroupsSchema } from '@/validation';
-import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
+import {
+  GroupOnUserSchema,
+  GroupSchema,
+  RoomSchema,
+} from 'prisma/generated/zod';
 import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const getGroups = authedProcedure
@@ -16,7 +20,9 @@ export const getGroups = authedProcedure
   .output(
     z.array(
       GroupSchema.extend({
+        users: z.array(GroupOnUserSchema),
         rooms: z.array(RoomSchema),
+        groupChildren: z.array(GroupSchema),
       })
     )
   )
@@ -32,7 +38,9 @@ export const getGroups = authedProcedure
           },
         },
         include: {
+          users: true,
           rooms: true,
+          groupChildren: true,
         },
       });
 
@@ -51,7 +59,9 @@ export const getGroups = authedProcedure
         },
       },
       include: {
+        users: true,
         rooms: true,
+        groupChildren: true,
       },
     });
   });

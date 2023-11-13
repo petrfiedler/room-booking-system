@@ -1,6 +1,11 @@
 import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
-import { GroupSchema, RoomSchema } from 'prisma/generated/zod';
+import {
+  GroupSchema,
+  RoomBookingSchema,
+  RoomOnUserSchema,
+  RoomSchema,
+} from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 import { z } from 'zod';
 
@@ -17,6 +22,8 @@ export const getRoom = publicProcedure
   .output(
     RoomSchema.extend({
       group: z.union([GroupSchema, z.null()]),
+      bookings: z.array(RoomBookingSchema),
+      users: z.array(RoomOnUserSchema),
     })
   )
   .query(async ({ input, ctx }) => {
@@ -27,6 +34,7 @@ export const getRoom = publicProcedure
       include: {
         group: true,
         users: true,
+        bookings: true,
       },
     });
 

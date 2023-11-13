@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import { Loading } from '@/components/Loading';
 
 export type ContentSectionProps = {
-  appearance?: 'default' | 'form' | 'bare';
+  appearance?: 'default' | 'form' | 'bare' | 'buttons';
   isLoading?: boolean;
 } & ChildrenProps;
 
@@ -18,6 +18,7 @@ export const ContentSection = ({
       className={classNames(styles.contentSection, {
         [styles.form!]: appearance === 'form',
         [styles.bare!]: appearance === 'bare',
+        [styles.buttons!]: appearance === 'buttons',
       })}
     >
       {isLoading ? <Loading /> : children}

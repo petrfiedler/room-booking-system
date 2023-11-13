@@ -3,8 +3,9 @@ import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
 import { RoomList } from '@/components/RoomList';
 import { Button } from '@/components/Button';
-import { BiTrash } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
+import { BiTrash } from 'react-icons/bi';
+import { ContentSection } from '@/components/ContentSection';
 
 const Building = () => {
   const { data: session } = useSession();
@@ -14,6 +15,10 @@ const Building = () => {
     { id: buildingId },
     { enabled: !!buildingId }
   );
+
+  const deleteBuildingMutation = api.building.delete.useMutation({
+    onSuccess: () => router.push('/buildings'),
+  });
 
   return (
     <Main
@@ -30,6 +35,7 @@ const Building = () => {
         <>
           <header>
             <h1>{buildingQuery.data.name}</h1>
+
             {session?.user?.isAdministrator && (
               <Button
                 appearance="secondary"
@@ -40,7 +46,21 @@ const Building = () => {
               </Button>
             )}
           </header>
-          <RoomList buildingId={buildingId} />
+          <ContentSection appearance="bare">
+            <RoomList buildingId={buildingId} />
+          </ContentSection>
+
+          <ContentSection appearance="buttons">
+            <Button
+              onClick={() => {
+                deleteBuildingMutation.mutate({
+                  id: buildingId,
+                });
+              }}
+            >
+              Smazat budovu
+            </Button>
+          </ContentSection>
         </>
       )}
     </Main>

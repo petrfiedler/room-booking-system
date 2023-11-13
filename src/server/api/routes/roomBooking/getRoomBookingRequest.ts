@@ -1,9 +1,9 @@
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../../procedures/authedProcedure';
 import { getBookRoomRequestSchema } from '@/validation';
 import { TRPCError } from '@trpc/server';
+import { roomUserProcedure } from '../../procedures/roomUserProcedure';
 
-export const getRoomBookingRequest = authedProcedure
+export const getRoomBookingRequest = roomUserProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -18,11 +18,20 @@ export const getRoomBookingRequest = authedProcedure
     const roomBooking = await ctx.prisma.roomBooking.findFirst({
       where: {
         id: input.id,
-        userId: ctx.session.user.id,
       },
     });
 
     if (!roomBooking) throw new TRPCError({ code: 'NOT_FOUND' });
+
+    if (
+      roomBooking.userId !== ctx.session.user.id &&
+      !ctx.session.isAdministratorInRoom
+    )
+      throw new TRPCError({
+        code: 'FORBIDDEN',
+        message:
+          'Get room booking of another user can only room or group administrator.',
+      });
 
     return roomBooking;
   });
