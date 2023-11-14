@@ -14,27 +14,28 @@ type MainProps = {
 
 export const Main = ({
   title,
-  error,
-  isLoading,
   appearance = 'default',
-  children,
-}: MainProps) => {
-  return (
+  ...props
+}: MainProps) => (
+  <>
+    <Head>
+      <title>{title}</title>
+    </Head>
     <main
       className={classNames(styles.main, {
-        [styles.highlight!]: appearance === 'highlight' || error || isLoading,
+        [styles.highlight!]:
+          appearance === 'highlight' || props.error || props.isLoading,
       })}
     >
-      <Head>
-        <title>{title}</title>
-      </Head>
-      {error ? (
-        <Error code={error} />
-      ) : isLoading ? (
-        <Loading appearance="main" />
-      ) : (
-        children
-      )}
+      <Wrapper {...props} />
     </main>
-  );
+  </>
+);
+
+type WrapperProps = { error?: number; isLoading?: boolean } & ChildrenProps;
+
+const Wrapper = ({ error, isLoading, children }: WrapperProps) => {
+  if (isLoading) return <Loading appearance="main" />;
+  if (error) return <Error code={error} />;
+  return children;
 };

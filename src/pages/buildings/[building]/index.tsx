@@ -11,6 +11,7 @@ const Building = () => {
   const { data: session } = useSession();
   const router = useRouter();
   const buildingId = router.query.building as string;
+
   const buildingQuery = api.building.get.useQuery(
     { id: buildingId },
     { enabled: !!buildingId }
