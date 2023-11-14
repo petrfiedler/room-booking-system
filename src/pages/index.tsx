@@ -20,6 +20,19 @@ const Index = () => {
 
   const deleteRoomMutation = api.room.delete.useMutation();
 
+  const test = api.test.useQuery({
+    obj: {
+      string: '1',
+      a: 1,
+      b: 2,
+      x: 3,
+    },
+  });
+
+  console.log('number', test.data?.obj.a);
+
+  console.log('test', test);
+
   return (
     <>
       <Head>

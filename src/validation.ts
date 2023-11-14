@@ -43,6 +43,8 @@ export const getRoomsSchema = z.object({
   ids: z.array(z.string()).optional(),
   isPublic: z.boolean().optional(),
   name: z.string().optional(),
+  isFreeFromDate: z.date().optional(),
+  isFreeToDate: z.date().optional(),
 });
 
 export const getRoomSchema = z.object({

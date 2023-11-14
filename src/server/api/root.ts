@@ -4,11 +4,25 @@ import { roomRouter } from './routers/room';
 import { groupRouter } from './routers/group';
 import { buildingRouter } from './routers/building';
 
+import { z } from 'zod';
+import { publicProcedure } from './procedures/publicProcedure';
+
+export const test = publicProcedure
+  .input(z.object({ obj: z.object({ string: z.string(), x: z.number() }) }))
+  .input(z.object({ obj: z.object({ string: z.string(), a: z.number() }) }))
+  .use(({ input, next }) => {
+    console.log('input', input);
+    return next();
+  })
+  .input(z.object({ obj: z.object({ string: z.string(), b: z.number() }) }))
+  .query(({ input }) => input);
+
 export const appRouter = createTRPCRouter({
   building: buildingRouter,
   user: userRouter,
   room: roomRouter,
   group: groupRouter,
+  test,
 });
 
 export type AppRouter = typeof appRouter;

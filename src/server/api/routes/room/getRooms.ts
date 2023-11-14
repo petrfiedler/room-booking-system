@@ -7,6 +7,7 @@ import {
   RoomSchema,
 } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
+import { RoomBookingState } from '@prisma/client';
 
 export const getRooms = publicProcedure
   .meta({
@@ -40,6 +41,17 @@ export const getRooms = publicProcedure
           isPublic: input.isPublic,
           building: {
             id: input.building,
+          },
+          bookings: {
+            every: {
+              bookFrom: {
+                gte: input.isFreeFromDate,
+              },
+              bookTo: {
+                lte: input.isFreeToDate,
+              },
+              state: RoomBookingState.WAITING,
+            },
           },
         },
         include: {
