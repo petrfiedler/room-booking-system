@@ -1,13 +1,16 @@
 import styles from './ContentSection.module.css';
 import { ChildrenProps } from '@/types';
 import classNames from 'classnames';
+import { Loading } from '@/components/Loading';
 
 export type ContentSectionProps = {
-  appearance?: 'default' | 'form' | 'bare';
+  appearance?: 'default' | 'form' | 'bare' | 'buttons';
+  isLoading?: boolean;
 } & ChildrenProps;
 
 export const ContentSection = ({
   appearance = 'default',
+  isLoading = false,
   children,
 }: ContentSectionProps) => {
   return (
@@ -15,9 +18,10 @@ export const ContentSection = ({
       className={classNames(styles.contentSection, {
         [styles.form!]: appearance === 'form',
         [styles.bare!]: appearance === 'bare',
+        [styles.buttons!]: appearance === 'buttons',
       })}
     >
-      {children}
+      {isLoading ? <Loading /> : children}
     </section>
   );
 };

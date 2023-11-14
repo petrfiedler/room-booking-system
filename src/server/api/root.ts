@@ -3,6 +3,7 @@ import { userRouter } from './routers/user';
 import { roomRouter } from './routers/room';
 import { groupRouter } from './routers/group';
 import { buildingRouter } from './routers/building';
+import { roomBookingRouter } from './routers/roomBooking';
 
 import { z } from 'zod';
 import { publicProcedure } from './procedures/publicProcedure';
@@ -22,7 +23,7 @@ export const appRouter = createTRPCRouter({
   user: userRouter,
   room: roomRouter,
   group: groupRouter,
-  test,
+  roomBooking: roomBookingRouter,
 });
 
 export type AppRouter = typeof appRouter;
