@@ -1,11 +1,10 @@
 import { Button } from '@/components/Button';
-import { useSession, signIn } from 'next-auth/react';
-import { Formik, FormikErrors } from 'formik';
+import { signIn } from 'next-auth/react';
+import { FormikProvider, useFormik, Form } from 'formik';
 import { TextField } from '@/components/TextField';
 import { toFormikValidationSchema } from 'zod-formik-adapter';
 import { credentialsSignUpSchema } from '@/validation';
 import { requireNotAuth } from '@/acl/requireNotAuth';
-import Head from 'next/head';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import Link from 'next/link';
@@ -14,6 +13,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { BiLogoGithub } from 'react-icons/bi';
 import { DivisionBar } from '@/components/DivisionBar';
+import { handleInputErrors } from '@/utils/handleInputErrors';
 
 export const getServerSideProps = requireNotAuth({
   redirect: '/',
@@ -23,25 +23,28 @@ const SignUp = () => {
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
 
-  const handleInputErrors = (
-    errors: FormikErrors<{
-      email: string;
-      password: string;
-      confirmPassword: string;
-    }>
-  ) => {
-    if (errors?.email === 'Required') {
-      setErrorMessage('Zadejte email');
-    } else if (errors?.email === 'Invalid email') {
-      setErrorMessage('Zadejte platný email');
-    } else if (errors?.password === 'Required') {
-      setErrorMessage('Zadejte heslo');
-    } else if (errors?.confirmPassword === 'Required') {
-      setErrorMessage('Zadejte heslo znovu');
-    } else if (errors?.confirmPassword === 'Passwords do not match') {
-      setErrorMessage('Hesla se neshodují');
-    }
-  };
+  const formik = useFormik({
+    initialValues: {
+      email: '',
+      password: '',
+      confirmPassword: '',
+    },
+    validationSchema: toFormikValidationSchema(credentialsSignUpSchema),
+    initialErrors: { email: 'Required' },
+    onSubmit: async (values) => {
+      const res = await signIn('credentials-signup', {
+        ...values,
+        redirect: false,
+      });
+
+      if (!res?.ok) {
+        setErrorMessage('Účet s tímto emailem již existuje');
+        return;
+      }
+
+      router.push('/');
+    },
+  });
 
   return (
     <Main appearance="highlight" title="Registrace">
@@ -56,49 +59,33 @@ const SignUp = () => {
         </Button>
         <DivisionBar>nebo</DivisionBar>
 
-        <Formik
-          initialValues={{
-            email: '',
-            password: '',
-            confirmPassword: '',
-          }}
-          validationSchema={toFormikValidationSchema(credentialsSignUpSchema)}
-          onSubmit={async (values) => {
-            const res = await signIn('credentials-signup', {
-              ...values,
-              redirect: false,
-            });
+        <FormikProvider value={formik}>
+          <Form>
+            <TextField type="email" name="email" label="Email" />
+            <TextField
+              type="password"
+              name="password"
+              label="Heslo"
+              autoComplete="new-password"
+            />
+            <TextField
+              type="password"
+              name="confirmPassword"
+              label="Heslo znovu"
+            />
 
-            if (!res?.ok) {
-              setErrorMessage('Účet s tímto emailem již existuje');
-              return;
-            }
+            <ErrorMessage message={errorMessage} />
 
-            router.push('/');
-          }}
-        >
-          {({ handleSubmit, isSubmitting, isValid, errors }) => (
-            <form onSubmit={handleSubmit}>
-              <TextField type="email" name="email" label="Email" />
-              <TextField type="password" name="password" label="Heslo" />
-              <TextField
-                type="password"
-                name="confirmPassword"
-                label="Heslo znovu"
-              />
-
-              <ErrorMessage message={errorMessage} />
-
-              <Button
-                type="submit"
-                disabled={isSubmitting || !isValid}
-                onClick={() => handleInputErrors(errors)}
-              >
-                Zaregistrovat se
-              </Button>
-            </form>
-          )}
-        </Formik>
+            <Button
+              type="submit"
+              disabled={!formik.isValid}
+              loading={formik.isSubmitting}
+              onClick={() => handleInputErrors(formik.errors, setErrorMessage)}
+            >
+              Zaregistrovat se
+            </Button>
+          </Form>
+        </FormikProvider>
       </ContentSection>
     </Main>
   );

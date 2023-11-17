@@ -1,5 +1,5 @@
 import { Button } from '@/components/Button';
-import { Formik } from 'formik';
+import { FormikProvider, useFormik, Form } from 'formik';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
@@ -12,7 +12,6 @@ export const getServerSideProps = requireAdmin({});
 
 const DeleteBuilding = () => {
   const [errorMessage, setErrorMessage] = useState('');
-  const [isFormSubmitting, setIsFormSubmitting] = useState(false);
   const router = useRouter();
   const buildingId = router.query.building as string;
   const buildingQuery = api.building.get.useQuery(
@@ -20,66 +19,43 @@ const DeleteBuilding = () => {
     { enabled: !!buildingId }
   );
 
-  const deleteBuildingMutation = api.building.delete.useMutation();
+  const deleteBuildingMutation = api.building.delete.useMutation({
+    onSuccess: () => router.push(`/buildings/`),
+    onError: () => setErrorMessage('Něco se pokazilo'),
+  });
+
+  const formik = useFormik({
+    initialValues: {},
+    onSubmit: () => deleteBuildingMutation.mutate({ id: buildingId }),
+  });
 
   return (
     <Main
       appearance="highlight"
       title={`Odstranit budovu ${buildingQuery?.data?.name || ''}`}
-      error={
-        isFormSubmitting
-          ? undefined
-          : buildingQuery.failureReason?.data?.httpStatus ||
-            (!buildingQuery.data &&
-            buildingQuery.status !== 'loading' &&
-            !isFormSubmitting
-              ? 500
-              : undefined)
-      }
+      error={buildingQuery.failureReason?.data?.httpStatus}
+      isLoading={buildingQuery.isFetching || formik.isSubmitting}
     >
       <ContentSection appearance="form">
         <h1>Odstranit budovu {buildingQuery?.data?.name}?</h1>
 
-        <Formik
-          initialValues={{}}
-          onSubmit={() => {
-            deleteBuildingMutation.mutate(
-              { id: buildingId },
-              {
-                onSuccess: () => router.push(`/buildings/`),
-                onError: () => {
-                  setErrorMessage('Něco se pokazilo');
-                },
-              }
-            );
-          }}
-        >
-          {({ handleSubmit, isSubmitting }) => {
-            setIsFormSubmitting(isSubmitting);
-            return (
-              <form onSubmit={handleSubmit}>
-                <ErrorMessage message={errorMessage} />
+        <FormikProvider value={formik}>
+          <Form>
+            <ErrorMessage message={errorMessage} />
 
-                <Button
-                  appearance="secondary"
-                  type="submit"
-                  loading={isSubmitting}
-                >
-                  Ano, odstranit
-                </Button>
+            <Button
+              appearance="secondary"
+              type="submit"
+              loading={formik.isSubmitting}
+            >
+              Ano, odstranit
+            </Button>
 
-                <Button
-                  type="button"
-                  onClick={() => {
-                    router.push(`/buildings/${buildingId}`);
-                  }}
-                >
-                  Ne, ponechat
-                </Button>
-              </form>
-            );
-          }}
-        </Formik>
+            <Button type="button" href={`/buildings/${buildingId}`}>
+              Ne, ponechat
+            </Button>
+          </Form>
+        </FormikProvider>
       </ContentSection>
     </Main>
   );

@@ -1,0 +1,26 @@
+import { Dictionary } from '@/types';
+
+const errorMessages: Dictionary = {
+  Required: 'zadejte %s',
+  'Invalid email': 'zadejte platný email',
+  'Passwords do not match': 'hesla se neshodují',
+  'String must contain at least 4 character(s)':
+    '%s musí obsahovat alespoň 4 znaky',
+};
+
+const defaultErrorMessage = 'Něco se pokazilo';
+
+const errorKeyTranslations: Dictionary = {
+  password: 'heslo',
+  confirmPassword: 'heslo znovu',
+  name: 'název',
+};
+
+const translateErrorKey = (key: string) => {
+  return errorKeyTranslations[key] || key;
+};
+
+export const translateError = (key: string, value: string) => {
+  const translation = errorMessages[value] || defaultErrorMessage;
+  return translation.replace('%s', translateErrorKey(key));
+};

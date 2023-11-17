@@ -7,3 +7,7 @@ export type ChildrenProps = {
 export type ClassNameProps = {
   className?: string;
 };
+
+export type Dictionary = {
+  [key: string]: string;
+};

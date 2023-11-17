@@ -6,9 +6,15 @@ export type TextFieldProps = {
   name: string;
   type?: 'text' | 'email' | 'password' | 'hidden';
   label?: string;
+  autoComplete?: string;
 };
 
-export const TextField = ({ name, type = 'text', label }: TextFieldProps) => {
+export const TextField = ({
+  name,
+  type = 'text',
+  label,
+  autoComplete,
+}: TextFieldProps) => {
   const [field, meta, helpers] = useField<string>(name);
   const id = useId();
 
@@ -32,6 +38,7 @@ export const TextField = ({ name, type = 'text', label }: TextFieldProps) => {
         onBlur={field.onBlur}
         onChange={field.onChange}
         className={styles.textField}
+        autoComplete={autoComplete}
       />
     </>
   );
