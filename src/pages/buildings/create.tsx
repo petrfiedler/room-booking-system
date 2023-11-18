@@ -19,7 +19,10 @@ const CreateBuilding = () => {
   const router = useRouter();
   const createBuildingMutation = api.building.create.useMutation({
     onSuccess: (data) => router.push(`/buildings/${data.id}`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   const formik = useFormik({

@@ -36,7 +36,10 @@ const CreateRoom = () => {
   const createRoomMutation = api.room.create.useMutation({
     onSuccess: (data) =>
       router.push(`/buildings/${buildingId}/rooms/${data.id}`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   const formik = useFormik({

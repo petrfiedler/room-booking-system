@@ -21,7 +21,10 @@ const DeleteBuilding = () => {
 
   const deleteBuildingMutation = api.building.delete.useMutation({
     onSuccess: () => router.push(`/buildings/`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   const formik = useFormik({

@@ -22,7 +22,10 @@ const DeleteRoom = () => {
 
   const deleteRoomMutation = api.room.delete.useMutation({
     onSuccess: () => router.push(`/buildings/${buildingId}`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   const formik = useFormik({

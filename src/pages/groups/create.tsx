@@ -27,7 +27,10 @@ const CreateGroup = () => {
 
   const createGroupMutation = api.group.create.useMutation({
     onSuccess: (data) => router.push(`/groups/${data.id}`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   const formik = useFormik({

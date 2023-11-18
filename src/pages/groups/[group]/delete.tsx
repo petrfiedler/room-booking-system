@@ -27,7 +27,10 @@ const DeleteGroup = () => {
 
   const deleteGroupMutation = api.group.delete.useMutation({
     onSuccess: () => router.push(`/groups`),
-    onError: () => setErrorMessage('Něco se pokazilo'),
+    onError: () => {
+      setErrorMessage('Něco se pokazilo');
+      formik.setSubmitting(false);
+    },
   });
 
   return (
