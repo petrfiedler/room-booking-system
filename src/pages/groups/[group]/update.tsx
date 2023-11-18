@@ -33,8 +33,8 @@ const UpdateGroup = () => {
   });
 
   const groupOptions = groupListQuery.data?.map((group) => ({
-    name: group.name,
-    id: group.id,
+    label: group.name,
+    value: group.id,
   }));
 
   const updateGroupMutation = api.group.update.useMutation({
