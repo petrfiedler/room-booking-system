@@ -23,11 +23,8 @@ const Group = () => {
 
   return (
     <Main
-      isLoading={groupQuery.status === 'loading'}
-      error={
-        groupQuery.failureReason?.data?.httpStatus ||
-        (!groupQuery.data && groupQuery.status !== 'loading' ? 500 : undefined)
-      }
+      isLoading={groupQuery.isFetching}
+      error={groupQuery.failureReason?.data?.httpStatus}
       title={groupQuery.data ? groupQuery.data.name : 'Skupina'}
     >
       {groupQuery.data && (

@@ -17,7 +17,11 @@ const Groups = () => {
   const { data: session } = useSession();
   const groupListQuery = api.group.list.useQuery({});
   return (
-    <Main title="Skupiny" isLoading={groupListQuery.isLoading}>
+    <Main
+      title="Skupiny"
+      isLoading={groupListQuery.isFetching}
+      error={groupListQuery.failureReason?.data?.httpStatus}
+    >
       <h1>Skupiny</h1>
       {session?.user?.isAdministrator && (
         <ContentSection appearance="bare">

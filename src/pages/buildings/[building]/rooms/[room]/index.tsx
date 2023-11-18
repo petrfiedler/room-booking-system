@@ -47,16 +47,8 @@ const Room = () => {
 
   return (
     <Main
-      isLoading={
-        roomQuery.status === 'loading' || buildingQuery.status === 'loading'
-      }
-      error={
-        roomQuery.failureReason?.data?.httpStatus ||
-        (!roomQuery.data && roomQuery.status !== 'loading' ? 500 : undefined) ||
-        (roomQuery.data && buildingId != roomQuery.data.buildingId)
-          ? 404
-          : undefined
-      }
+      isLoading={roomQuery.isFetching || buildingQuery.isFetching}
+      error={roomQuery.failureReason?.data?.httpStatus}
       title={roomQuery.data ? roomQuery.data.name : 'Místnost'}
     >
       {roomQuery.data && buildingQuery.data && (

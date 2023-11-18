@@ -23,13 +23,8 @@ const Building = () => {
 
   return (
     <Main
-      isLoading={buildingQuery.status === 'loading'}
-      error={
-        buildingQuery.failureReason?.data?.httpStatus ||
-        (!buildingQuery.data && buildingQuery.status !== 'loading'
-          ? 500
-          : undefined)
-      }
+      isLoading={buildingQuery.isFetching}
+      error={buildingQuery.failureReason?.data?.httpStatus}
       title={buildingQuery.data ? buildingQuery.data.name : 'Budova'}
     >
       {buildingQuery.data && (

@@ -11,7 +11,11 @@ const Buildings = () => {
   const { data: session } = useSession();
   const buildingListQuery = api.building.list.useQuery({}, { retry: false });
   return (
-    <Main title="Budovy" isLoading={buildingListQuery.isLoading}>
+    <Main
+      title="Budovy"
+      isLoading={buildingListQuery.isFetching}
+      error={buildingListQuery.failureReason?.data?.httpStatus}
+    >
       <h1>Budovy</h1>
       {session?.user?.isAdministrator && (
         <ContentSection appearance="bare">
