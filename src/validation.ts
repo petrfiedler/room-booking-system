@@ -64,7 +64,7 @@ export const updateRoomSchema = z.object({
   building: z.object({ id: z.string() }).optional(),
   name: z.string().min(4).optional(),
   isPublic: z.boolean().optional(),
-  group: z.object({ id: z.string() }).optional(),
+  group: z.object({ id: z.string() }).nullish(),
   users: z
     .array(
       z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })

@@ -69,6 +69,10 @@ const UpdateGroup = () => {
         groupListQuery.isFetching ||
         formik.isSubmitting
       }
+      error={
+        groupQuery.failureReason?.data?.httpStatus ||
+        groupListQuery.failureReason?.data?.httpStatus
+      }
     >
       <ContentSection appearance="form">
         <h1>Upravit skupinu {groupQuery.data?.name}</h1>

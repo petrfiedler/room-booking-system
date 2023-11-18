@@ -3,7 +3,7 @@ import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
 import { ContentSection } from '@/components/ContentSection';
 import { Button } from '@/components/Button';
-import { BiTrash } from 'react-icons/bi';
+import { BiTrash, BiPencil } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
 import {
   BiBuilding,
@@ -85,13 +85,21 @@ const Room = () => {
             </ul>
 
             {session?.user?.isAdministrator && (
-              <Button
-                appearance="secondary"
-                href={`/buildings/${buildingId}/rooms/${roomId}/delete`}
-              >
-                <BiTrash />
-                Odstranit místnost
-              </Button>
+              <ContentSection appearance="buttons">
+                <Button
+                  appearance="secondary"
+                  href={`/buildings/${buildingId}/rooms/${roomId}/delete`}
+                >
+                  <BiTrash />
+                  Odstranit místnost
+                </Button>
+                <Button
+                  href={`/buildings/${buildingId}/rooms/${roomId}/update`}
+                >
+                  <BiPencil />
+                  Upravit místnost
+                </Button>
+              </ContentSection>
             )}
           </header>
           <ContentSection>
