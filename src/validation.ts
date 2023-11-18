@@ -115,7 +115,7 @@ export const createGroupSchema = z.object({
 export const updateGroupSchema = z.object({
   id: z.string(),
   name: z.string().min(4).optional(),
-  parentGroupId: z.string().optional(),
+  parentGroupId: z.string().nullish(),
   groupChildren: z.array(z.object({ id: z.string() })).optional(),
   users: z
     .array(

@@ -31,7 +31,10 @@ const UpdateGroup = () => {
     name: group.name,
     id: group.id,
   }));
-  groupOptions?.splice(groupOptions.findIndex((group) => group.id === groupId));
+  groupOptions?.splice(
+    groupOptions.findIndex((group) => group.id === groupId),
+    1
+  );
 
   const updateGroupMutation = api.group.update.useMutation({
     onSuccess: (data) => router.push(`/groups/${data.id}`),
@@ -50,7 +53,11 @@ const UpdateGroup = () => {
     enableReinitialize: true,
     validate: toFormikValidate(updateGroupSchema),
     validateOnMount: true,
-    onSubmit: (values) => updateGroupMutation.mutate(values),
+    onSubmit: (values) =>
+      updateGroupMutation.mutate({
+        ...values,
+        parentGroupId: values.parentGroupId || null,
+      }),
   });
 
   return (
