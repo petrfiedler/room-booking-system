@@ -3,7 +3,7 @@ import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
 import { ContentSection } from '@/components/ContentSection';
 import { Button } from '@/components/Button';
-import { BiTrash } from 'react-icons/bi';
+import { BiTrash, BiPencil } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
 
 const Group = () => {
@@ -34,10 +34,14 @@ const Group = () => {
         <>
           <h1>{groupQuery.data.name}</h1>
           {session?.user?.isAdministrator && (
-            <ContentSection appearance="bare">
+            <ContentSection appearance="buttons">
               <Button appearance="secondary" href={`/groups/${groupId}/delete`}>
                 <BiTrash />
                 Odstranit skupinu
+              </Button>
+              <Button href={`/groups/${groupId}/update`}>
+                <BiPencil />
+                Upravit skupinu
               </Button>
             </ContentSection>
           )}
