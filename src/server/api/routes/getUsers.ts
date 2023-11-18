@@ -18,7 +18,8 @@ export const getUsers = authedProcedure
     const users = await ctx.prisma.user.findMany({
       where: {
         id: {
-          in: input.ids,
+          in: input.ids?.in,
+          notIn: input.ids?.notIn,
         },
       },
     });

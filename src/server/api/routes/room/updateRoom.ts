@@ -65,7 +65,7 @@ export const updateRoom = administratorProcedure
             ? {
                 building: {
                   connect: {
-                    id: input.building.id,
+                    id: input.building,
                   },
                 },
               }
@@ -74,8 +74,14 @@ export const updateRoom = administratorProcedure
             ? {
                 group: {
                   connect: {
-                    id: input.group.id,
+                    id: input.group,
                   },
+                },
+              }
+            : input.group === null
+            ? {
+                group: {
+                  disconnect: true,
                 },
               }
             : {}),

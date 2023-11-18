@@ -26,15 +26,16 @@ const UpdateGroup = () => {
     { enabled: !!groupId }
   );
 
-  const groupListQuery = api.group.list.useQuery({});
+  const groupListQuery = api.group.list.useQuery({
+    ids: {
+      notIn: [groupId],
+    },
+  });
+
   const groupOptions = groupListQuery.data?.map((group) => ({
     name: group.name,
     id: group.id,
   }));
-  groupOptions?.splice(
-    groupOptions.findIndex((group) => group.id === groupId),
-    1
-  );
 
   const updateGroupMutation = api.group.update.useMutation({
     onSuccess: (data) => router.push(`/groups/${data.id}`),

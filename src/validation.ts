@@ -28,7 +28,12 @@ export const credentialsSignInSchema = z.object({
  * USER
  */
 export const getUsersSchema = z.object({
-  ids: z.array(z.string()).optional(),
+  ids: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
 });
 
 export const getUserSchema = z.object({
@@ -40,7 +45,12 @@ export const getUserSchema = z.object({
  */
 export const getRoomsSchema = z.object({
   building: z.string().optional(),
-  ids: z.array(z.string()).optional(),
+  ids: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
   isPublic: z.boolean().optional(),
   name: z.string().optional(),
   isFreeFromDate: z.date().optional(),
@@ -61,10 +71,10 @@ export const createRoomSchema = z.object({
 
 export const updateRoomSchema = z.object({
   id: z.string(),
-  building: z.object({ id: z.string() }).optional(),
+  building: z.string().optional(),
   name: z.string().min(4).optional(),
   isPublic: z.boolean().optional(),
-  group: z.object({ id: z.string() }).nullish(),
+  group: z.string().nullish(),
   users: z
     .array(
       z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })
@@ -99,7 +109,12 @@ export const removeRoomAdministratorSchema = z.object({
  * GROUP
  */
 export const getGroupsSchema = z.object({
-  ids: z.array(z.string()).optional(),
+  ids: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
   name: z.string().optional(),
 });
 
@@ -122,7 +137,7 @@ export const updateGroupSchema = z.object({
       z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })
     )
     .optional(),
-  rooms: z.array(z.object({ id: z.string() })).optional(),
+  rooms: z.array(z.string()).optional(),
 });
 
 export const deleteGroupSchema = z.object({
@@ -202,9 +217,24 @@ export const getBookRoomRequestSchema = z.object({
 });
 
 export const getRoomBookingsSchema = z.object({
-  ids: z.array(z.string()).optional(),
-  userIds: z.array(z.string()).optional(),
-  roomIds: z.array(z.string()).optional(),
+  ids: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
+  userIds: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
+  roomIds: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
   dateFrom: z.date(),
   dateTo: z.date(),
 });
@@ -231,6 +261,11 @@ export const getBuildingSchema = z.object({
 });
 
 export const getBuildingsSchema = z.object({
-  ids: z.array(z.string()).optional(),
+  ids: z
+    .object({
+      in: z.array(z.string()).optional(),
+      notIn: z.array(z.string()).optional(),
+    })
+    .optional(),
   name: z.string().optional(),
 });

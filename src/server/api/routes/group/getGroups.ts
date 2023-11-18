@@ -31,7 +31,8 @@ export const getGroups = authedProcedure
       return ctx.prisma.group.findMany({
         where: {
           id: {
-            in: input.ids,
+            in: input.ids?.in,
+            notIn: input.ids?.notIn,
           },
           name: {
             search: input.name,
@@ -47,7 +48,8 @@ export const getGroups = authedProcedure
     return ctx.prisma.group.findMany({
       where: {
         id: {
-          in: input.ids,
+          in: input.ids?.in,
+          notIn: input.ids?.notIn,
         },
         name: {
           search: input.name,

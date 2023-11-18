@@ -18,7 +18,8 @@ export const getBuildings = publicProcedure
     const buildings = await ctx.prisma.building.findMany({
       where: {
         id: {
-          in: input.ids,
+          in: input.ids?.in,
+          notIn: input.ids?.notIn,
         },
         name: {
           search: input.name,

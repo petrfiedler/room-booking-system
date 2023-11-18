@@ -25,14 +25,14 @@ const UpdateRoom = () => {
 
   const groupListQuery = api.group.list.useQuery({});
   const groupOptions = groupListQuery.data?.map((group) => ({
-    id: group.id,
-    name: group.name,
+    value: group.id,
+    label: group.name,
   }));
 
   const buildingListQuery = api.building.list.useQuery({});
   const buildingOptions = buildingListQuery.data?.map((building) => ({
-    id: building.id,
-    name: building.name,
+    value: building.id,
+    label: building.name,
   }));
 
   const updateRoomMutation = api.room.update.useMutation({
@@ -45,24 +45,19 @@ const UpdateRoom = () => {
   });
 
   const formik = useFormik({
+    enableReinitialize: true,
     initialValues: {
       id: roomId,
       name: roomQuery.data?.name ?? undefined,
       isPublic: roomQuery.data?.isPublic ?? false,
-      building: roomQuery.data?.buildingId
-        ? { id: roomQuery.data.buildingId }
-        : undefined,
-      group: roomQuery.data?.group?.id
-        ? { id: roomQuery.data.group.id }
-        : undefined,
+      building: roomQuery.data?.buildingId,
+      group: roomQuery.data?.group?.id ?? null,
     },
     validate: toFormikValidate(updateRoomSchema),
     validateOnMount: true,
     onSubmit: (values) =>
       updateRoomMutation.mutate({
         ...values,
-        group: values.group?.id ? { id: values.group.id } : null,
-        building: values.building?.id ? { id: values.building.id } : undefined,
       }),
   });
 
@@ -82,11 +77,12 @@ const UpdateRoom = () => {
         <FormikProvider value={formik}>
           <Form>
             <TextField type="text" name="name" label="Název místnosti" />
-            <Select options={groupOptions} name="group.id" label="Skupina" />
+            <Select options={groupOptions} name="group" label="Skupina" />
             <Select
               options={buildingOptions}
-              name="building.id"
+              name="building"
               label="Budova"
+              required
             />
             <Checkbox label="veřejná místnost" name="isPublic" />
 

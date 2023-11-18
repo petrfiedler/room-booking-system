@@ -33,7 +33,8 @@ export const getRooms = publicProcedure
       return ctx.prisma.room.findMany({
         where: {
           id: {
-            in: input.ids,
+            in: input.ids?.in,
+            notIn: input.ids?.notIn,
           },
           name: {
             search: input.name,
@@ -64,7 +65,8 @@ export const getRooms = publicProcedure
     const rooms = await ctx.prisma.room.findMany({
       where: {
         id: {
-          in: input.ids,
+          in: input.ids?.in,
+          notIn: input.ids?.notIn,
         },
         name: {
           search: input.name,
