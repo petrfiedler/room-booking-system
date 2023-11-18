@@ -2,11 +2,10 @@ import { Card } from '@/components/Card';
 import { Cards } from '@/components/Cards';
 import { Main } from '@/components/Main';
 import { api } from '@/utils/api';
-import { Loading } from '@/components/Loading';
 import { useSession } from 'next-auth/react';
 import { Button } from '@/components/Button';
 import { ContentSection } from '@/components/ContentSection';
-import { BiBuilding, BiSolidPlusCircle } from 'react-icons/bi';
+import { BiSolidPlusCircle } from 'react-icons/bi';
 
 const Buildings = () => {
   const { data: session } = useSession();

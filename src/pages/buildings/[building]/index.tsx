@@ -4,7 +4,7 @@ import { api } from '@/utils/api';
 import { RoomList } from '@/components/RoomList';
 import { Button } from '@/components/Button';
 import { useSession } from 'next-auth/react';
-import { BiTrash } from 'react-icons/bi';
+import { BiTrash, BiPencil } from 'react-icons/bi';
 import { ContentSection } from '@/components/ContentSection';
 
 const Building = () => {
@@ -38,13 +38,19 @@ const Building = () => {
             <h1>{buildingQuery.data.name}</h1>
 
             {session?.user?.isAdministrator && (
-              <Button
-                appearance="secondary"
-                href={`/buildings/${buildingId}/delete`}
-              >
-                <BiTrash />
-                Odstranit budovu
-              </Button>
+              <ContentSection appearance="buttons">
+                <Button
+                  appearance="secondary"
+                  href={`/buildings/${buildingId}/delete`}
+                >
+                  <BiTrash />
+                  Odstranit budovu
+                </Button>
+                <Button href={`/buildings/${buildingId}/update`}>
+                  <BiPencil />
+                  Upravit budovu
+                </Button>
+              </ContentSection>
             )}
           </header>
           <ContentSection appearance="bare">
