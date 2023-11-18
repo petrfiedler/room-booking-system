@@ -1,7 +1,7 @@
 import { Button } from '@/components/Button';
-import { Form, useFormik, FormikProvider, FormikErrors } from 'formik';
+import { Form, useFormik, FormikProvider } from 'formik';
 import { TextField } from '@/components/TextField';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
+import { toFormikValidate } from 'zod-formik-adapter';
 import { updateGroupSchema } from '@/validation';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
@@ -44,11 +44,11 @@ const UpdateGroup = () => {
   const formik = useFormik({
     initialValues: {
       id: groupId,
-      name: groupQuery.data?.name || undefined,
-      parentGroupId: groupQuery.data?.parentGroupId || undefined,
+      name: groupQuery.data?.name ?? undefined,
+      parentGroupId: groupQuery.data?.parentGroupId ?? undefined,
     },
     enableReinitialize: true,
-    validationSchema: toFormikValidationSchema(updateGroupSchema),
+    validate: toFormikValidate(updateGroupSchema),
     validateOnMount: true,
     onSubmit: (values) => updateGroupMutation.mutate(values),
   });
