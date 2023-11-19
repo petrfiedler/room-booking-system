@@ -1,7 +1,7 @@
 import styles from './Select.module.css';
 import { useField } from 'formik';
 import { useId } from 'react';
-import ReactSelect from 'react-select';
+import ReactSelect, { ThemeConfig } from 'react-select';
 
 type SelectProps = {
   options?: { value: string | null | undefined; label: string }[];
@@ -26,6 +26,15 @@ export const Select = ({ options, label, name, required }: SelectProps) => {
         ]),
   ];
 
+  const themeConfig: ThemeConfig = (theme) => ({
+    ...theme,
+    colors: {
+      ...theme.colors,
+      primary25: '#eff0f7',
+      primary: '#45496a',
+    },
+  });
+
   return (
     <>
       <label htmlFor={selectId}>{label}</label>
@@ -36,6 +45,9 @@ export const Select = ({ options, label, name, required }: SelectProps) => {
         onChange={(singleValue) => helpers.setValue(singleValue?.value)}
         id={selectId}
         options={parsedOptions}
+        theme={themeConfig}
+        loadingMessage={() => 'Načítám...'}
+        noOptionsMessage={() => 'Žádné možnosti'}
       />
     </>
   );

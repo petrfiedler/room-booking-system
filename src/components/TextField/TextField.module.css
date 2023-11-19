@@ -7,9 +7,17 @@
   margin-bottom: 1rem;
 }
 
+.textField:hover {
+  border-color: var(--color-grey-dark);
+}
+
 .textField:focus,
 .textField:active {
   outline: 0.1rem solid var(--color-primary);
+}
+
+.textField:focus:hover,
+.textField:active:hover {
   border-color: var(--color-primary);
 }
 
