@@ -23,14 +23,14 @@ const CreateRoom = () => {
 
   const groupListQuery = api.group.list.useQuery({});
   const groupOptions = groupListQuery.data?.map((group) => ({
-    id: group.id,
-    name: group.name,
+    value: group.id,
+    label: group.name,
   }));
 
   const userListQuery = api.user.list.useQuery({});
   const userOptions = userListQuery.data?.map((user) => ({
-    name: user.name || user.email || user.id,
-    id: user.id,
+    value: user.id,
+    label: user.name || user.email || user.id,
   }));
 
   const createRoomMutation = api.room.create.useMutation({

@@ -21,8 +21,8 @@ const CreateGroup = () => {
 
   const groupListQuery = api.group.list.useQuery({});
   const groupOptions = groupListQuery.data?.map((group) => ({
-    name: group.name,
-    id: group.id,
+    label: group.name,
+    value: group.id,
   }));
 
   const createGroupMutation = api.group.create.useMutation({
