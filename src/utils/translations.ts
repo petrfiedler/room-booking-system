@@ -6,9 +6,10 @@ const errorMessages: Dictionary = {
   'Passwords do not match': 'hesla se neshodují',
   'String must contain at least 4 character(s)':
     '%s musí obsahovat alespoň 4 znaky',
+  'Expected date, received null': 'zadejte datum a čas',
 };
 
-const defaultErrorMessage = 'Něco se pokazilo';
+const defaultErrorMessage = 'něco se pokazilo';
 
 const errorKeyTranslations: Dictionary = {
   password: 'heslo',

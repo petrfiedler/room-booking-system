@@ -9,5 +9,5 @@ export type ClassNameProps = {
 };
 
 export type Dictionary = {
-  [key: string]: string;
+  [key: string]: any;
 };

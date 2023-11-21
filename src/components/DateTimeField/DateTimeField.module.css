@@ -1,0 +1,23 @@
+.dateTimeField {
+  border-width: 0.1rem;
+  border-color: var(--color-grey-medium);
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  width: 100%;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.dateTimeField:hover {
+  border-color: var(--color-grey-dark);
+}
+
+.dateTimeField:focus,
+.dateTimeField:active {
+  outline: 0.1rem solid var(--color-primary);
+}
+
+.dateTimeField:focus:hover,
+.dateTimeField:active:hover {
+  border-color: var(--color-primary);
+}

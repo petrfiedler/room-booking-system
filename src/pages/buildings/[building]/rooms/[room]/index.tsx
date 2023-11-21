@@ -96,7 +96,9 @@ const Room = () => {
           </header>
           <ContentSection>
             <h2>Rezervace</h2>
-            <Button>
+            <Button
+              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/create`}
+            >
               <BiCalendarCheck />
               Rezervovat místnost
             </Button>
