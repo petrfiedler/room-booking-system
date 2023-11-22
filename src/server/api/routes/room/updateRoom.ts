@@ -33,12 +33,12 @@ export const updateRoom = administratorProcedure
           ctx.prisma.roomOnUser.upsert({
             where: {
               userId_roomId: {
-                roomId: input.id,
+                roomId: input.roomId,
                 userId: user.userId,
               },
             },
             create: {
-              roomId: input.id,
+              roomId: input.roomId,
               userId: user.userId,
               isAdministrator: user.isAdministrator,
             },
@@ -56,7 +56,7 @@ export const updateRoom = administratorProcedure
     const room = await ctx.prisma.room
       .update({
         where: {
-          id: input.id,
+          id: input.roomId,
         },
         data: {
           name: input.name,

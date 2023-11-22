@@ -1,5 +1,5 @@
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { getBookRoomRequestSchema } from '@/validation';
+import { getRoomBookingRequestSchema } from '@/validation';
 import { TRPCError } from '@trpc/server';
 import { roomUserProcedure } from '../../procedures/roomUserProcedure';
 
@@ -12,12 +12,12 @@ export const getRoomBookingRequest = roomUserProcedure
       protect: true,
     },
   })
-  .input(getBookRoomRequestSchema)
+  .input(getRoomBookingRequestSchema)
   .output(RoomBookingSchema)
   .query(async ({ input, ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.findFirst({
       where: {
-        id: input.id,
+        id: input.roomBookingId,
       },
     });
 

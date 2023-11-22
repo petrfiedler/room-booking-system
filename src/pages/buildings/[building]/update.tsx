@@ -20,7 +20,7 @@ const UpdateBuilding = () => {
 
   const buildingId = router.query.building as string;
   const buildingQuery = api.building.get.useQuery(
-    { id: buildingId },
+    { buildingId },
     { enabled: !!buildingId }
   );
 
@@ -34,7 +34,7 @@ const UpdateBuilding = () => {
 
   const formik = useFormik({
     initialValues: {
-      id: buildingId,
+      buildingId,
       name: buildingQuery.data?.name ?? undefined,
     },
     validate: toFormikValidate(updateBuildingSchema),

@@ -1,4 +1,4 @@
-import { createBookRoomRequestSchema } from '@/validation';
+import { createRoomBookingRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { roomUserProcedure } from '../../procedures/roomUserProcedure';
 import { TRPCError } from '@trpc/server';
@@ -12,7 +12,7 @@ export const createRoomBookingRequest = roomUserProcedure
       protect: true,
     },
   })
-  .input(createBookRoomRequestSchema)
+  .input(createRoomBookingRequestSchema)
   .output(RoomBookingSchema)
   .mutation(async ({ input, ctx }) => {
     if (!ctx.session.isAdministratorInRoom && input.userId)

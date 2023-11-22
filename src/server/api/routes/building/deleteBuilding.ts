@@ -16,7 +16,7 @@ export const deleteBuilding = administratorProcedure
   .mutation(async ({ input, ctx }) => {
     const building = await ctx.prisma.building.delete({
       where: {
-        id: input.id,
+        id: input.buildingId,
       },
     });
 

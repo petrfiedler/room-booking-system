@@ -15,10 +15,7 @@ const DeleteRoom = () => {
   const router = useRouter();
   const buildingId = router.query.building as string;
   const roomId = router.query.room as string;
-  const roomQuery = api.room.get.useQuery(
-    { id: roomId },
-    { enabled: !!roomId }
-  );
+  const roomQuery = api.room.get.useQuery({ roomId }, { enabled: !!roomId });
 
   const deleteRoomMutation = api.room.delete.useMutation({
     onSuccess: () => router.push(`/buildings/${buildingId}`),
@@ -30,7 +27,7 @@ const DeleteRoom = () => {
 
   const formik = useFormik({
     initialValues: {},
-    onSubmit: () => deleteRoomMutation.mutate({ id: roomId }),
+    onSubmit: () => deleteRoomMutation.mutate({ roomId }),
   });
 
   return (

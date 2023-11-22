@@ -16,7 +16,7 @@ export const deleteRoom = administratorProcedure
   .mutation(async ({ input, ctx }) => {
     const room = await ctx.prisma.room.delete({
       where: {
-        id: input.id,
+        id: input.roomId,
       },
     });
 

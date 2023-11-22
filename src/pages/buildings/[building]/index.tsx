@@ -13,7 +13,7 @@ const Building = () => {
   const buildingId = router.query.building as string;
 
   const buildingQuery = api.building.get.useQuery(
-    { id: buildingId },
+    { buildingId },
     { enabled: !!buildingId }
   );
 
@@ -56,7 +56,7 @@ const Building = () => {
             <Button
               onClick={() => {
                 deleteBuildingMutation.mutate({
-                  id: buildingId,
+                  buildingId,
                 });
               }}
             >

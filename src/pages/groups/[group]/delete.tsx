@@ -16,13 +16,13 @@ const DeleteGroup = () => {
   const groupId = router.query.group as string;
 
   const groupQuery = api.group.get.useQuery(
-    { id: groupId },
+    { groupId },
     { enabled: !!groupId }
   );
 
   const formik = useFormik({
     initialValues: {},
-    onSubmit: () => deleteGroupMutation.mutate({ id: groupId }),
+    onSubmit: () => deleteGroupMutation.mutate({ groupId }),
   });
 
   const deleteGroupMutation = api.group.delete.useMutation({

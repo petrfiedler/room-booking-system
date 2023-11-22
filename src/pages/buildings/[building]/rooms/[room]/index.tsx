@@ -18,20 +18,17 @@ const Room = () => {
   const router = useRouter();
 
   const roomId = router.query.room as string;
-  const roomQuery = api.room.get.useQuery(
-    { id: roomId },
-    { enabled: !!roomId }
-  );
+  const roomQuery = api.room.get.useQuery({ roomId }, { enabled: !!roomId });
 
   const buildingId = router.query.building as string;
   const buildingQuery = api.building.get.useQuery(
-    { id: buildingId },
+    { buildingId },
     { enabled: !!buildingId }
   );
 
   const groupId = roomQuery.data?.groupId as string;
   const groupQuery = api.group.get.useQuery(
-    { id: groupId },
+    { groupId },
     { enabled: !!groupId }
   );
 
@@ -107,7 +104,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   name: 'Test private',
                   isPublic: false,
                 })
@@ -119,7 +116,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   name: 'Test public',
                   isPublic: true,
                 })
@@ -131,7 +128,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   users: [
                     ...(roomQuery.data?.users ?? []),
                     {
@@ -147,7 +144,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   users: [
                     ...(roomQuery.data?.users ?? []).filter(
                       (user) => user.userId !== 'clou6f6wb0009z3ck3k8wu62m'
@@ -162,7 +159,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   users: [
                     ...(roomQuery.data?.users ?? []).map((user) => ({
                       ...user,
@@ -181,7 +178,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomMutation.mutate({
-                  id: roomId,
+                  roomId,
                   users: [
                     ...(roomQuery.data?.users ?? []).map((user) => ({
                       ...user,
@@ -212,7 +209,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 updateRoomBookingMutation.mutate({
-                  id: createRoomBookingMutation.data!.id,
+                  roomBookingId: createRoomBookingMutation.data!.id,
                   roomId: roomId, // must be required, because of the middleware checking permissions!
                   dateTo: new Date(new Date().getTime() + 2 * 60 * 60 * 1000), // +2 hour
                 })
@@ -224,7 +221,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 deleteRoomBookingMutation.mutate({
-                  id: createRoomBookingMutation.data!.id,
+                  roomBookingId: createRoomBookingMutation.data!.id,
                   roomId: roomId, // must be required, because of the middleware checking permissions!
                 })
               }
@@ -235,7 +232,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 resolveRoomBookingMutation.mutate({
-                  id: createRoomBookingMutation.data!.id,
+                  roomBookingId: createRoomBookingMutation.data!.id,
                   roomId: roomId, // must be required, because of the middleware checking permissions!
                   accept: true,
                 })
@@ -247,7 +244,7 @@ const Room = () => {
             <Button
               onClick={() =>
                 resolveRoomBookingMutation.mutate({
-                  id: createRoomBookingMutation.data!.id,
+                  roomBookingId: createRoomBookingMutation.data!.id,
                   roomId: roomId, // must be required, because of the middleware checking permissions!
                   accept: false,
                 })

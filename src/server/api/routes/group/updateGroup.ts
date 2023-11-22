@@ -16,7 +16,7 @@ export const updateGroup = administratorProcedure
   .input(updateGroupSchema)
   .output(GroupSchema)
   .mutation(async ({ input, ctx }) => {
-    if (input.groupChildren?.find((groupChild) => groupChild.id === input.id))
+    if (input.groupChildren?.find((groupChild) => groupChild === input.groupId))
       throw new TRPCError({
         code: 'BAD_REQUEST',
         message: 'Child group cannot be the group itself.',
@@ -28,12 +28,12 @@ export const updateGroup = administratorProcedure
           ctx.prisma.groupOnUser.upsert({
             where: {
               userId_groupId: {
-                groupId: input.id,
+                groupId: input.groupId,
                 userId: user.userId,
               },
             },
             create: {
-              groupId: input.id,
+              groupId: input.groupId,
               userId: user.userId,
               isAdministrator: user.isAdministrator,
             },
@@ -48,7 +48,7 @@ export const updateGroup = administratorProcedure
     const group = await ctx.prisma.group
       .update({
         where: {
-          id: input.id,
+          id: input.groupId,
         },
         data: {
           parentGroupId: input.parentGroupId,
@@ -56,7 +56,9 @@ export const updateGroup = administratorProcedure
           ...(input.groupChildren
             ? {
                 groupChildren: {
-                  set: input.groupChildren,
+                  set: input.groupChildren.map((groupChildId) => ({
+                    id: groupChildId,
+                  })),
                 },
               }
             : {}),
@@ -74,7 +76,7 @@ export const updateGroup = administratorProcedure
           ...(input.rooms
             ? {
                 rooms: {
-                  set: input.rooms,
+                  set: input.rooms.map((roomId) => ({ id: roomId })),
                 },
               }
             : {}),

@@ -28,7 +28,7 @@ export const getGroup = authedProcedure
   .query(async ({ input, ctx }) => {
     const group = await ctx.prisma.group.findFirst({
       where: {
-        id: input.id,
+        id: input.groupId,
         ...(ctx.session.user.isAdministrator
           ? {}
           : {

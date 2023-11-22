@@ -21,7 +21,7 @@ const UpdateRoom = () => {
   const router = useRouter();
   const roomId = router.query.room as string;
 
-  const roomQuery = api.room.get.useQuery({ id: roomId });
+  const roomQuery = api.room.get.useQuery({ roomId });
 
   const groupListQuery = api.group.list.useQuery({});
   const groupOptions = groupListQuery.data?.map((group) => ({
@@ -47,7 +47,7 @@ const UpdateRoom = () => {
   const formik = useFormik({
     enableReinitialize: true,
     initialValues: {
-      id: roomId,
+      roomId,
       name: roomQuery.data?.name ?? undefined,
       isPublic: roomQuery.data?.isPublic ?? false,
       building: roomQuery.data?.buildingId,

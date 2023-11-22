@@ -16,7 +16,7 @@ export const updateBuilding = administratorProcedure
   .mutation(async ({ input, ctx }) => {
     const building = await ctx.prisma.building.update({
       where: {
-        id: input.id,
+        id: input.buildingId,
       },
       data: {
         name: input.name,

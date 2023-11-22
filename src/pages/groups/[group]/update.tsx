@@ -22,7 +22,7 @@ const UpdateGroup = () => {
   const groupId = router.query.group as string;
 
   const groupQuery = api.group.get.useQuery(
-    { id: groupId },
+    { groupId },
     { enabled: !!groupId }
   );
 
@@ -47,7 +47,7 @@ const UpdateGroup = () => {
 
   const formik = useFormik({
     initialValues: {
-      id: groupId,
+      groupId,
       name: groupQuery.data?.name ?? undefined,
       parentGroupId: groupQuery.data?.parentGroupId ?? undefined,
     },

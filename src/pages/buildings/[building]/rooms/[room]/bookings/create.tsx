@@ -1,7 +1,7 @@
 import { Button } from '@/components/Button';
 import { FormikProvider, useFormik, Form } from 'formik';
-import { toFormikValidationSchema } from 'zod-formik-adapter';
-import { createBookRoomRequestSchema } from '@/validation';
+import { toFormikValidate } from 'zod-formik-adapter';
+import { createRoomBookingRequestSchema } from '@/validation';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
@@ -24,7 +24,7 @@ const CreateBooking = () => {
   const buildingId = router.query.building as string;
   const roomId = router.query.room as string;
 
-  const roomQuery = api.room.get.useQuery({ id: roomId });
+  const roomQuery = api.room.get.useQuery({ roomId });
 
   const createRoomMutation = api.roomBooking.create.useMutation({
     onSuccess: (data) =>
@@ -42,7 +42,7 @@ const CreateBooking = () => {
       dateFrom: new Date(),
       dateTo: new Date(),
     },
-    validationSchema: toFormikValidationSchema(createBookRoomRequestSchema),
+    validate: toFormikValidate(createRoomBookingRequestSchema),
     validateOnMount: true,
     onSubmit: (values) => createRoomMutation.mutate(values),
   });

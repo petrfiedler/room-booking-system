@@ -15,7 +15,7 @@ const DeleteBuilding = () => {
   const router = useRouter();
   const buildingId = router.query.building as string;
   const buildingQuery = api.building.get.useQuery(
-    { id: buildingId },
+    { buildingId },
     { enabled: !!buildingId }
   );
 
@@ -29,7 +29,7 @@ const DeleteBuilding = () => {
 
   const formik = useFormik({
     initialValues: {},
-    onSubmit: () => deleteBuildingMutation.mutate({ id: buildingId }),
+    onSubmit: () => deleteBuildingMutation.mutate({ buildingId }),
   });
 
   return (

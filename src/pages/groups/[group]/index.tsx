@@ -11,7 +11,7 @@ const Group = () => {
   const router = useRouter();
   const groupId = router.query.group as string;
   const groupQuery = api.group.get.useQuery(
-    { id: groupId },
+    { groupId },
     { enabled: !!groupId }
   );
 
@@ -47,7 +47,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 deleteGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                 });
               }}
             >
@@ -57,7 +57,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   name: 'Updated name',
                 });
               }}
@@ -68,10 +68,12 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   groupChildren: [
-                    ...(groupQuery.data?.groupChildren ?? []),
-                    { id: 'clovc9jj4003fz3bhyz6cxw97' },
+                    ...(groupQuery.data?.groupChildren ?? []).map(
+                      (groupChild) => groupChild.id
+                    ),
+                    'clovc9jj4003fz3bhyz6cxw97',
                   ],
                 });
               }}
@@ -82,10 +84,10 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
-                  groupChildren: (groupQuery.data?.groupChildren ?? []).filter(
-                    (group) => group.id !== 'clovc9jj4003fz3bhyz6cxw97'
-                  ),
+                  groupId,
+                  groupChildren: (groupQuery.data?.groupChildren ?? [])
+                    .filter((group) => group.id !== 'clovc9jj4003fz3bhyz6cxw97')
+                    .map((groupChild) => groupChild.id),
                 });
               }}
             >
@@ -95,7 +97,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   users: [
                     ...(groupQuery.data?.users ?? []),
                     {
@@ -111,7 +113,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   users: (groupQuery.data?.users ?? []).map((user) => ({
                     ...user,
                     isAdministrator:
@@ -128,7 +130,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   users: (groupQuery.data?.users ?? []).map((user) => ({
                     ...user,
                     isAdministrator:
@@ -145,7 +147,7 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   users: [
                     ...(groupQuery.data?.users ?? []).filter(
                       (user) => user.userId !== 'clou6f6wb0009z3ck3k8wu62m'
@@ -160,12 +162,10 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
+                  groupId,
                   rooms: [
-                    ...(groupQuery.data?.rooms ?? []),
-                    {
-                      id: 'clov99j4s0007z3bhp0tsm9ns',
-                    },
+                    ...(groupQuery.data?.rooms ?? []).map((room) => room.id),
+                    'clov99j4s0007z3bhp0tsm9ns',
                   ],
                 });
               }}
@@ -176,10 +176,10 @@ const Group = () => {
             <Button
               onClick={() => {
                 updateGroupMutation.mutate({
-                  id: groupId,
-                  rooms: [...(groupQuery.data?.rooms ?? [])].filter(
-                    (room) => room.id !== 'clov99j4s0007z3bhp0tsm9ns'
-                  ),
+                  groupId,
+                  rooms: [...(groupQuery.data?.rooms ?? [])]
+                    .filter((room) => room.id !== 'clov99j4s0007z3bhp0tsm9ns')
+                    .map((room) => room.id),
                 });
               }}
             >

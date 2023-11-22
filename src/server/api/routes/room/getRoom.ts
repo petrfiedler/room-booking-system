@@ -29,7 +29,7 @@ export const getRoom = publicProcedure
   .query(async ({ input, ctx }) => {
     const room = await ctx.prisma.room.findFirst({
       where: {
-        id: input.id,
+        id: input.roomId,
       },
       include: {
         group: true,

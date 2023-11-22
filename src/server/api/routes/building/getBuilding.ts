@@ -17,7 +17,7 @@ export const getBuilding = publicProcedure
   .query(async ({ input, ctx }) => {
     const building = await ctx.prisma.building.findUnique({
       where: {
-        id: input.id,
+        id: input.buildingId,
       },
     });
 

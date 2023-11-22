@@ -16,7 +16,7 @@ export const deleteGroup = administratorProcedure
   .mutation(async ({ input, ctx }) => {
     const group = await ctx.prisma.group.delete({
       where: {
-        id: input.id,
+        id: input.groupId,
       },
     });
 

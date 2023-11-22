@@ -1,4 +1,4 @@
-import { resolveBookRoomRequestSchema } from '@/validation';
+import { resolveRoomBookingRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { RoomBookingState } from '@prisma/client';
 import { roomAdminProcedure } from '../../procedures/roomAdminProcedure';
@@ -13,12 +13,12 @@ export const resolveRoomBookingRequest = roomAdminProcedure
       protect: true,
     },
   })
-  .input(resolveBookRoomRequestSchema)
+  .input(resolveRoomBookingRequestSchema)
   .output(RoomBookingSchema)
   .mutation(async ({ input, ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.findUnique({
       where: {
-        id: input.id,
+        id: input.roomBookingId,
       },
     });
 
@@ -32,7 +32,7 @@ export const resolveRoomBookingRequest = roomAdminProcedure
 
     return await ctx.prisma.roomBooking.update({
       where: {
-        id: input.id,
+        id: input.roomBookingId,
       },
       data: {
         state: input.accept

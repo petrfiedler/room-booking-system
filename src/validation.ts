@@ -37,7 +37,7 @@ export const getUsersSchema = z.object({
 });
 
 export const getUserSchema = z.object({
-  id: z.string().optional(),
+  userId: z.string().optional(),
 });
 
 /**
@@ -58,7 +58,7 @@ export const getRoomsSchema = z.object({
 });
 
 export const getRoomSchema = z.object({
-  id: z.string(),
+  roomId: z.string(),
 });
 
 export const createRoomSchema = z.object({
@@ -70,7 +70,7 @@ export const createRoomSchema = z.object({
 });
 
 export const updateRoomSchema = z.object({
-  id: z.string(),
+  roomId: z.string(),
   building: z.string().optional(),
   name: z.string().min(4).optional(),
   isPublic: z.boolean().optional(),
@@ -83,7 +83,7 @@ export const updateRoomSchema = z.object({
 });
 
 export const deleteRoomSchema = z.object({
-  id: z.string(),
+  roomId: z.string(),
 });
 
 export const addUserToRoomSchema = z.object({
@@ -119,7 +119,7 @@ export const getGroupsSchema = z.object({
 });
 
 export const getGroupSchema = z.object({
-  id: z.string(),
+  groupId: z.string(),
 });
 
 export const createGroupSchema = z.object({
@@ -128,10 +128,10 @@ export const createGroupSchema = z.object({
 });
 
 export const updateGroupSchema = z.object({
-  id: z.string(),
+  groupId: z.string(),
   name: z.string().min(4).optional(),
   parentGroupId: z.string().nullish(),
-  groupChildren: z.array(z.object({ id: z.string() })).optional(),
+  groupChildren: z.array(z.string()).optional(),
   users: z
     .array(
       z.object({ userId: z.string(), isAdministrator: z.boolean().optional() })
@@ -141,7 +141,7 @@ export const updateGroupSchema = z.object({
 });
 
 export const deleteGroupSchema = z.object({
-  id: z.string(),
+  groupId: z.string(),
 });
 
 export const addUserToGroupSchema = z.object({
@@ -187,33 +187,51 @@ export const removeChildGroupFromGroupSchema = z.object({
 /**
  * ROOM-BOOKING
  */
-export const createBookRoomRequestSchema = z.object({
-  roomId: z.string(),
-  userId: z.string().optional(),
-  dateFrom: z.date(),
-  dateTo: z.date(),
-});
+export const createRoomBookingRequestSchema = z
+  .object({
+    roomId: z.string(),
+    userId: z.string().optional(),
+    dateFrom: z.date(),
+    dateTo: z.date(),
+  })
+  .superRefine(({ dateFrom, dateTo }, ctx) => {
+    if (dateFrom.getTime() >= dateTo.getTime()) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'dateFrom is greater or equal compared to dateTo',
+        path: ['dateFrom'],
+      });
+    }
 
-export const updateBookRoomRequestSchema = z.object({
-  id: z.string(),
+    if (dateFrom.getTime() <= Date.now()) {
+      ctx.addIssue({
+        code: 'custom',
+        message: 'dateFrom is in the past',
+        path: ['dateFrom'],
+      });
+    }
+  });
+
+export const updateRoomBookingRequestSchema = z.object({
+  roomBookingId: z.string(),
   roomId: z.string(), // must be required, because of the middleware checking permissions!
   userId: z.string().optional(),
   dateFrom: z.date().optional(),
   dateTo: z.date().optional(),
 });
 
-export const deleteBookRoomRequestSchema = z.object({
-  id: z.string(),
+export const deleteRoomBookingRequestSchema = z.object({
+  roomBookingId: z.string(),
   roomId: z.string(), // must be required, because of the middleware checking permissions!
 });
 
-export const resolveBookRoomRequestSchema = z.object({
-  id: z.string(),
+export const resolveRoomBookingRequestSchema = z.object({
+  roomBookingId: z.string(),
   accept: z.boolean(),
 });
 
-export const getBookRoomRequestSchema = z.object({
-  id: z.string(),
+export const getRoomBookingRequestSchema = z.object({
+  roomBookingId: z.string(),
 });
 
 export const getRoomBookingsSchema = z.object({
@@ -248,16 +266,16 @@ export const createBuildingSchema = z.object({
 });
 
 export const updateBuildingSchema = z.object({
-  id: z.string(),
+  buildingId: z.string(),
   name: z.string().min(4).optional(),
 });
 
 export const deleteBuildingSchema = z.object({
-  id: z.string(),
+  buildingId: z.string(),
 });
 
 export const getBuildingSchema = z.object({
-  id: z.string(),
+  buildingId: z.string(),
 });
 
 export const getBuildingsSchema = z.object({

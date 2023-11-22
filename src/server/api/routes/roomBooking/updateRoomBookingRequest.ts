@@ -1,9 +1,8 @@
-import { updateBookRoomRequestSchema } from '@/validation';
+import { updateRoomBookingRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
-import { roomUserProcedure } from '../../procedures/roomUserProcedure';
-import { TRPCError } from '@trpc/server';
+import { canEditBookingRequestProcedure } from '../../procedures/canEditbookingRequestProcedure';
 
-export const updateRoomBookingRequest = roomUserProcedure
+export const updateRoomBookingRequest = canEditBookingRequestProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -12,19 +11,12 @@ export const updateRoomBookingRequest = roomUserProcedure
       protect: true,
     },
   })
-  .input(updateBookRoomRequestSchema)
+  .input(updateRoomBookingRequestSchema)
   .output(RoomBookingSchema)
   .mutation(async ({ input, ctx }) => {
-    if (!ctx.session.isAdministratorInRoom && input.userId)
-      throw new TRPCError({
-        code: 'FORBIDDEN',
-        message:
-          'Create room booking for another user can only room or group administrator.',
-      });
-
     const roomBooking = await ctx.prisma.roomBooking.update({
       where: {
-        id: input.id,
+        id: input.roomBookingId,
       },
       data: {
         userId: input.userId ?? ctx.session.user.id,

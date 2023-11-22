@@ -17,7 +17,7 @@ export const getUser = authedProcedure
   .query(async ({ input, ctx }) => {
     const group = await ctx.prisma.user.findUnique({
       where: {
-        id: input.id,
+        id: input.userId,
       },
     });
 
