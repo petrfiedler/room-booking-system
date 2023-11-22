@@ -124,7 +124,6 @@ export const getGroupSchema = z.object({
 
 export const createGroupSchema = z.object({
   name: z.string().min(4),
-  parentGroupId: z.string().optional(),
 });
 
 export const updateGroupSchema = z.object({
