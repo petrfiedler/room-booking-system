@@ -1,6 +1,6 @@
 import { prisma } from '@/server/prisma';
 import { Room, User } from '@prisma/client';
-import { isUserAdminOfGroupsRecursion } from './isUserAdminOfGroupsRecursion';
+import { isUserAdminOfGroup } from './isUserAdminOfGroup';
 
 export const isUserAdminOfRoom = async ({
   room,
@@ -30,10 +30,12 @@ export const isUserAdminOfRoom = async ({
     },
   });
 
-  const isAdministratorPropagation = await isUserAdminOfGroupsRecursion({
-    groups: roomGroup ? [roomGroup] : [],
-    user,
+  if (!roomGroup) return false;
+
+  const isUserAdministratorOfRoomGroup = await isUserAdminOfGroup({
+    group: roomGroup,
+    user: user,
   });
 
-  return isAdministratorPropagation;
+  return isUserAdministratorOfRoomGroup;
 };

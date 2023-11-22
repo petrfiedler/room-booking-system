@@ -3,6 +3,7 @@ import { updateGroupSchema } from '@/validation';
 import { administratorProcedure } from '../../procedures/administratorProcedure';
 import { prismaTrpcErrorMapper } from '@/server/error';
 import { TRPCError } from '@trpc/server';
+import { getInferiorGroups } from '@/server/utils/getInferiorGroups';
 
 export const updateGroup = administratorProcedure
   .meta({
@@ -16,11 +17,20 @@ export const updateGroup = administratorProcedure
   .input(updateGroupSchema)
   .output(GroupSchema)
   .mutation(async ({ input, ctx }) => {
-    if (input.groupChildren?.find((groupChild) => groupChild === input.groupId))
-      throw new TRPCError({
-        code: 'BAD_REQUEST',
-        message: 'Child group cannot be the group itself.',
+    if (input.parentGroupId) {
+      const allGroups = await ctx.prisma.group.findMany();
+
+      const inferiorGroups = getInferiorGroups({
+        groupId: input.groupId,
+        groups: allGroups,
       });
+
+      if (inferiorGroups.includes(input.parentGroupId))
+        throw new TRPCError({
+          code: 'BAD_REQUEST',
+          message: 'Inferior group cannot be parent of its parent.',
+        });
+    }
 
     if (input.users) {
       await ctx.prisma.$transaction(
