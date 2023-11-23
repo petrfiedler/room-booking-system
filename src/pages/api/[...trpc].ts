@@ -1,4 +1,7 @@
-import { createOpenApiNextHandler } from 'trpc-openapi';
+import {
+  createOpenApiNextHandler,
+  generateOpenApiDocument,
+} from 'trpc-openapi';
 import { env } from '@/env.mjs';
 import { appRouter } from '@/server/api/root';
 import { createTRPCContext } from '@/server/api/trpc';
@@ -15,4 +18,10 @@ export default createOpenApiNextHandler({
           );
         }
       : undefined,
+});
+
+const doc = generateOpenApiDocument(appRouter, {
+  title: 'Tornado',
+  version: '1',
+  baseUrl: 'http://localhost:3000/trpc',
 });
