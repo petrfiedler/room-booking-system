@@ -1,9 +1,6 @@
 import { type Session } from 'next-auth';
 import { SessionProvider } from 'next-auth/react';
 import { type AppType } from 'next/app';
-import Head from 'next/head';
-
-import { Layout } from '@/components/Layout';
 
 import { api } from '@/utils/api';
 
@@ -15,12 +12,7 @@ const MyApp: AppType<{ session: Session | null }> = ({
 }) => {
   return (
     <SessionProvider session={session}>
-      <Head>
-        <title>Rezervační systém učeben</title>
-      </Head>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
+      <Component {...pageProps} />
     </SessionProvider>
   );
 };

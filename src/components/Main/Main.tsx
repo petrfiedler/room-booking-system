@@ -4,6 +4,9 @@ import { ChildrenProps } from '@/types';
 import { Loading } from '@/components/Loading';
 import { Error } from '@/components/Error';
 import Head from 'next/head';
+import { SideNav } from '@/components/SideNav';
+import { TopBar } from '@/components/TopBar';
+import { SideNavProvider } from '@/contexts/SideNavContext';
 
 type MainProps = {
   title: string;
@@ -21,13 +24,19 @@ export const Main = ({
     <Head>
       <title>{title}</title>
     </Head>
-    <main
-      className={classNames(styles.main, {
-        [styles.highlight!]:
-          appearance === 'highlight' || props.error || props.isLoading,
-      })}
-    >
-      <Wrapper {...props} />
+    <main className={styles.main}>
+      <SideNavProvider>
+        <TopBar />
+        <SideNav />
+      </SideNavProvider>
+      <article
+        className={classNames(styles.content, {
+          [styles.highlight!]:
+            appearance === 'highlight' || props.error || props.isLoading,
+        })}
+      >
+        <Wrapper {...props} />
+      </article>
     </main>
   </>
 );
