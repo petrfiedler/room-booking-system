@@ -186,14 +186,13 @@ export const removeChildGroupFromGroupSchema = z.object({
 /**
  * ROOM-BOOKING
  */
-export const createRoomBookingRequestSchema = z
-  .object({
-    roomId: z.string(),
-    userId: z.string().optional(),
-    dateFrom: z.date(),
-    dateTo: z.date(),
-  })
-  .superRefine(({ dateFrom, dateTo }, ctx) => {
+export const createRoomBookingRequestSchema = z.object({
+  roomId: z.string(),
+  userId: z.string().optional(),
+  dateFrom: z.date(),
+  dateTo: z.date(),
+});
+/*.superRefine(({ dateFrom, dateTo }, ctx) => {
     if (dateFrom.getTime() >= dateTo.getTime()) {
       ctx.addIssue({
         code: 'custom',
@@ -209,7 +208,7 @@ export const createRoomBookingRequestSchema = z
         path: ['dateFrom'],
       });
     }
-  });
+  });*/
 
 export const updateRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),

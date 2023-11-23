@@ -7,10 +7,10 @@ import { updateRoomBookingRequest } from '../routes/roomBooking/updateRoomBookin
 import { deleteRoomBookingRequest } from '../routes/roomBooking/deleteRoomBookingRequest';
 
 export const roomBookingRouter = createTRPCRouter({
-  create: createRoomBookingRequest,
   resolve: resolveRoomBookingRequest,
   list: getRoomBookingRequests,
   get: getRoomBookingRequest,
   update: updateRoomBookingRequest,
   delete: deleteRoomBookingRequest,
+  create: createRoomBookingRequest,
 });
