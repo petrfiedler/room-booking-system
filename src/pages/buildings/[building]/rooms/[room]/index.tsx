@@ -34,8 +34,6 @@ const Room = () => {
 
   const updateRoomMutation = api.room.update.useMutation();
 
-  const createRoomBookingMutation = api.room.booking.create.useMutation();
-
   const updateRoomBookingMutation = api.room.booking.update.useMutation();
 
   const deleteRoomBookingMutation = api.room.booking.delete.useMutation();
@@ -125,133 +123,69 @@ const Room = () => {
               Edit to public
             </Button>
 
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  users: [
-                    ...(roomQuery.data?.users ?? []),
-                    {
-                      userId: 'clou6f6wb0009z3ck3k8wu62m',
-                    },
-                  ],
-                })
-              }
-            >
-              Add user to room
-            </Button>
-
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  users: [
-                    ...(roomQuery.data?.users ?? []).filter(
-                      (user) => user.userId !== 'clou6f6wb0009z3ck3k8wu62m'
-                    ),
-                  ],
-                })
-              }
-            >
-              Remove user to room
-            </Button>
-
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  users: [
-                    ...(roomQuery.data?.users ?? []).map((user) => ({
-                      ...user,
-                      isAdministrator:
-                        user.userId === 'clou6f6wb0009z3ck3k8wu62m'
-                          ? true
-                          : user.isAdministrator,
-                    })),
-                  ],
-                })
-              }
-            >
-              promote user to admin
-            </Button>
-
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  users: [
-                    ...(roomQuery.data?.users ?? []).map((user) => ({
-                      ...user,
-                      isAdministrator:
-                        user.userId === 'clou6f6wb0009z3ck3k8wu62m'
-                          ? false
-                          : user.isAdministrator,
-                    })),
-                  ],
-                })
-              }
-            >
-              down user to pleb
-            </Button>
-
-            <Button
-              onClick={() =>
-                createRoomBookingMutation.mutate({
-                  roomId: roomId,
-                  dateFrom: new Date(),
-                  dateTo: new Date(new Date().getTime() + 1 * 60 * 60 * 1000), // +1 hour
-                })
-              }
-            >
-              Create room booking
-            </Button>
-
-            <Button
-              onClick={() =>
-                updateRoomBookingMutation.mutate({
-                  roomBookingId: createRoomBookingMutation.data!.id,
-                  roomId: roomId, // must be required, because of the middleware checking permissions!
-                  dateTo: new Date(new Date().getTime() + 2 * 60 * 60 * 1000), // +2 hour
-                })
-              }
-            >
-              update room booking
-            </Button>
-
-            <Button
-              onClick={() =>
-                deleteRoomBookingMutation.mutate({
-                  roomBookingId: createRoomBookingMutation.data!.id,
-                  roomId: roomId, // must be required, because of the middleware checking permissions!
-                })
-              }
-            >
-              delete room booking
-            </Button>
-
-            <Button
-              onClick={() =>
-                resolveRoomBookingMutation.mutate({
-                  roomBookingId: createRoomBookingMutation.data!.id,
-                  roomId: roomId, // must be required, because of the middleware checking permissions!
-                  accept: true,
-                })
-              }
-            >
-              resolve room booking as ACCEPTED
-            </Button>
-
-            <Button
-              onClick={() =>
-                resolveRoomBookingMutation.mutate({
-                  roomBookingId: createRoomBookingMutation.data!.id,
-                  roomId: roomId, // must be required, because of the middleware checking permissions!
-                  accept: false,
-                })
-              }
-            >
-              resolve room booking as DECLINED
-            </Button>
+            <h2>Room bookings...</h2>
+            <ul>
+              {roomQuery.data?.bookings.map((booking) => (
+                <li key={booking.id}>
+                  <div>user: {booking.user.email}</div>
+                  <div>from: {booking.bookFrom.toISOString()}</div>
+                  <div>to: {booking.bookTo.toISOString()}</div>
+                  <div>state: {booking.state}</div>
+                  <Button
+                    onClick={() =>
+                      updateRoomBookingMutation.mutate({
+                        roomBookingId: booking.id,
+                        roomId: roomId, // must be required, because of the middleware checking permissions!
+                        dateTo: new Date(
+                          new Date().getTime() + 2 * 60 * 60 * 1000
+                        ), // +2 hour
+                      })
+                    }
+                  >
+                    update room booking
+                  </Button>
+                  <Button
+                    onClick={() =>
+                      deleteRoomBookingMutation.mutate({
+                        roomBookingId: booking.id,
+                        roomId: roomId, // must be required, because of the middleware checking permissions!
+                      })
+                    }
+                  >
+                    delete
+                  </Button>
+                  <div>
+                    resolve:
+                    {session?.user.isAdministrator && (
+                      <div>
+                        <Button
+                          onClick={() =>
+                            resolveRoomBookingMutation.mutate({
+                              roomId,
+                              roomBookingId: booking.id,
+                              accept: true,
+                            })
+                          }
+                        >
+                          Mark as confirmed
+                        </Button>
+                        <Button
+                          onClick={() =>
+                            resolveRoomBookingMutation.mutate({
+                              roomId,
+                              roomBookingId: booking.id,
+                              accept: false,
+                            })
+                          }
+                        >
+                          Mark as declined
+                        </Button>
+                      </div>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </ContentSection>
         </>
       )}

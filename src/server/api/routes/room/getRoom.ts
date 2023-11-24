@@ -5,9 +5,11 @@ import {
   RoomBookingSchema,
   RoomOnUserSchema,
   RoomSchema,
+  UserSchema,
 } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 import { z } from 'zod';
+import { getInferiorRooms } from '@/server/utils/getInferiorRooms';
 
 export const getRoom = publicProcedure
   .meta({
@@ -22,7 +24,11 @@ export const getRoom = publicProcedure
   .output(
     RoomSchema.extend({
       group: z.union([GroupSchema, z.null()]),
-      bookings: z.array(RoomBookingSchema),
+      bookings: z.array(
+        RoomBookingSchema.extend({
+          user: UserSchema,
+        })
+      ),
       users: z.array(RoomOnUserSchema),
     })
   )
@@ -34,7 +40,11 @@ export const getRoom = publicProcedure
       include: {
         group: true,
         users: true,
-        bookings: true,
+        bookings: {
+          include: {
+            user: true,
+          },
+        },
       },
     });
 
@@ -46,7 +56,12 @@ export const getRoom = publicProcedure
 
     if (ctx.session.user.isAdministrator) return room;
 
-    if (room.users.every((user) => user.userId !== ctx.session!.user.id))
+    const inferiorRooms = await getInferiorRooms({
+      userId: ctx.session.user.id,
+      groups: await ctx.prisma.group.findMany(),
+    });
+
+    if (!inferiorRooms.includes(room.id))
       throw new TRPCError({ code: 'FORBIDDEN' });
 
     return room;

@@ -12,6 +12,7 @@ import { requireAuth } from '@/acl/requireAuth';
 import { DateTimeField } from '@/components/DateTimeField';
 import { handleInputErrors } from '@/utils/handleInputErrors';
 import { useSession } from 'next-auth/react';
+import { DateTime } from 'luxon';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
@@ -26,9 +27,8 @@ const CreateBooking = () => {
 
   const roomQuery = api.room.get.useQuery({ roomId });
 
-  const createRoomMutation = api.roomBooking.create.useMutation({
-    onSuccess: (data) =>
-      router.push(`/buildings/${buildingId}/rooms/${roomId}`),
+  const createRoomMutation = api.room.booking.create.useMutation({
+    onSuccess: () => router.push(`/buildings/${buildingId}/rooms/${roomId}`),
     onError: () => {
       setErrorMessage('něco se pokazilo');
       formik.setSubmitting(false);
@@ -39,8 +39,8 @@ const CreateBooking = () => {
     initialValues: {
       roomId: roomId,
       userId: session?.user?.id,
-      dateFrom: new Date(),
-      dateTo: new Date(),
+      dateFrom: DateTime.now().toJSDate(),
+      dateTo: DateTime.now().plus({ hours: 1 }).toJSDate(),
     },
     validate: toFormikValidate(createRoomBookingRequestSchema),
     validateOnMount: true,

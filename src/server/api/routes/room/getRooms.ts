@@ -5,9 +5,12 @@ import {
   RoomBookingSchema,
   RoomOnUserSchema,
   RoomSchema,
+  UserSchema,
 } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
-import { RoomBookingState } from '@prisma/client';
+import { Prisma } from '@prisma/client';
+import { getInferiorRooms } from '@/server/utils/getInferiorRooms';
+import { TRPCError } from '@trpc/server';
 
 export const getRooms = publicProcedure
   .meta({
@@ -23,96 +26,77 @@ export const getRooms = publicProcedure
     z.array(
       RoomSchema.extend({
         group: z.union([GroupSchema, z.null()]),
-        bookings: z.array(RoomBookingSchema),
+        bookings: z.array(
+          RoomBookingSchema.extend({
+            user: UserSchema,
+          })
+        ),
         users: z.array(RoomOnUserSchema),
       })
     )
   )
   .query(async ({ input, ctx }) => {
-    if (ctx.session?.user.isAdministrator)
-      return ctx.prisma.room.findMany({
-        where: {
-          id: {
-            in: input.ids?.in,
-            notIn: input.ids?.notIn,
+    const where = {
+      id: {
+        in: input.ids?.in,
+        notIn: input.ids?.notIn,
+      },
+      name: {
+        search: input.name,
+      },
+      isPublic: input.isPublic,
+      building: {
+        id: input.building,
+      },
+      bookings: {
+        every: {
+          bookFrom: {
+            gte: input.isFreeFromDate,
           },
-          name: {
-            search: input.name,
+          bookTo: {
+            lte: input.isFreeToDate,
           },
-          isPublic: input.isPublic,
-          building: {
-            id: input.building,
-          },
-          bookings: {
-            every: {
-              bookFrom: {
-                gte: input.isFreeFromDate,
-              },
-              bookTo: {
-                lte: input.isFreeToDate,
-              },
-              state: RoomBookingState.WAITING,
-            },
-          },
+          // state: RoomBookingState.WAITING,
         },
+      },
+    } satisfies Prisma.RoomWhereInput;
+
+    const include = {
+      group: true,
+      users: true,
+      bookings: {
         include: {
-          group: true,
-          bookings: true,
-          users: true,
+          user: true,
         },
+      },
+    } satisfies Prisma.RoomInclude;
+
+    if (!ctx.session && input.isPublic === false)
+      throw new TRPCError({ code: 'UNAUTHORIZED' });
+
+    if (!ctx.session) {
+      const publicOnlyRooms = await ctx.prisma.room.findMany({
+        where: {
+          ...where,
+          isPublic: true,
+        },
+        include,
       });
 
-    const rooms = await ctx.prisma.room.findMany({
-      where: {
-        id: {
-          in: input.ids?.in,
-          notIn: input.ids?.notIn,
-        },
-        name: {
-          search: input.name,
-        },
-        building: {
-          id: input.building,
-        },
-        ...(input.isPublic === undefined
-          ? {
-              OR: [
-                ctx.session?.user.id
-                  ? {
-                      isPublic: false,
-                      users: {
-                        some: {
-                          userId: ctx.session.user.id,
-                        },
-                      },
-                    }
-                  : {},
-                {
-                  isPublic: true,
-                },
-              ],
-            }
-          : input.isPublic === true
-          ? {
-              isPublic: true,
-            }
-          : ctx.session?.user.id
-          ? {
-              isPublic: false,
-              users: {
-                some: {
-                  userId: ctx.session?.user.id,
-                },
-              },
-            }
-          : {}),
-      },
-      include: {
-        group: true,
-        bookings: true,
-        users: true,
-      },
+      return publicOnlyRooms;
+    }
+
+    const anyRooms = await ctx.prisma.room.findMany({
+      where,
+      include,
     });
 
-    return rooms;
+    if (ctx.session?.user.isAdministrator) return anyRooms;
+
+    const inferiorRooms = await getInferiorRooms({
+      userId: ctx.session.user.id,
+      groups: await ctx.prisma.group.findMany(),
+    });
+
+    return anyRooms.filter((anyRoom) => inferiorRooms.includes(anyRoom.id));
   });
