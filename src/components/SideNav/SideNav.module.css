@@ -1,6 +1,7 @@
 .nav {
   position: sticky;
   height: 100vh;
+  height: 100dvh;
   top: 0px;
   flex-shrink: 0;
   flex-basis: 16rem;
