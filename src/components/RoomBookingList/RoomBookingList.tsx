@@ -1,20 +1,32 @@
 import styles from './RoomBookingList.module.css';
 import { api } from '@/utils/api';
-import { useSession } from 'next-auth/react';
 import { RoomBookingListItem } from '../RoomBookingListItem';
+import { useRef } from 'react';
 
 type RoomBookingListProps = {
   roomId: string;
 };
 
 export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
-  const roomQuery = api.room.get.useQuery({ roomId }, { enabled: false });
+  const fromDateFilter = useRef(new Date());
+  const roomQuery = api.room.get.useQuery(
+    {
+      roomId,
+      booking: { from: fromDateFilter.current },
+    },
+    { enabled: !!roomId }
+  );
 
   return (
-    <ul className={styles.list}>
-      {roomQuery.data?.bookings.map((booking) => (
-        <RoomBookingListItem booking={booking} key={booking.id} />
-      ))}
-    </ul>
+    <>
+      <ul className={styles.list}>
+        {roomQuery.data?.bookings.map((booking) => (
+          <RoomBookingListItem booking={booking} key={booking.id} />
+        ))}
+      </ul>
+      {roomQuery.data?.bookings.length === 0 && (
+        <section className={styles.noBookings}>žádné budoucí rezervace</section>
+      )}
+    </>
   );
 };

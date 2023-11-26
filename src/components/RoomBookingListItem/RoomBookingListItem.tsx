@@ -35,6 +35,7 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
         <article>-</article>
         <article>{getDateTimeString(booking.bookTo)}</article>
       </section>
+      <section>{booking.user.name || booking.user.email}</section>
       {/* <div>user: {booking.user.email}</div>
       <div>from: {booking.bookFrom.toISOString()}</div>
       <div>to: {booking.bookTo.toISOString()}</div>
