@@ -4,8 +4,9 @@ import { type AppRouter } from '@/server/api/root';
 import { api } from '@/utils/api';
 import { Button } from '@/components/Button';
 import { useSession } from 'next-auth/react';
-import { getDateTimeString } from '@/server/utils/dateUtils';
+import { getDateTimeString } from '@/utils/dateUtils';
 import classNames from 'classnames';
+import { BiCheck, BiX } from 'react-icons/bi';
 
 type RoomBookingListItemProps = {
   booking: inferRouterOutputs<AppRouter>['room']['get']['bookings'][number];
@@ -36,6 +37,45 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
         <article>{getDateTimeString(booking.bookTo)}</article>
       </section>
       <section>{booking.user.name || booking.user.email}</section>
+      <section className={styles.bookingOptions}>
+        {session?.user.isAdministrator && isWaiting && (
+          <>
+            <Button
+              onClick={() =>
+                resolveRoomBookingMutation.mutate({
+                  roomId,
+                  roomBookingId: booking.id,
+                  accept: true,
+                })
+              }
+              appearance="accept"
+            >
+              <BiCheck />
+              Potvrdit
+            </Button>
+
+            <Button
+              onClick={() =>
+                resolveRoomBookingMutation.mutate({
+                  roomId,
+                  roomBookingId: booking.id,
+                  accept: false,
+                })
+              }
+              appearance="decline"
+            >
+              <BiX />
+              Zamítnout
+            </Button>
+          </>
+        )}
+        {isDeclined && (
+          <span className={styles.declinedMessage}>
+            <BiX />
+            Zamítnuto
+          </span>
+        )}
+      </section>
       {/* <div>user: {booking.user.email}</div>
       <div>from: {booking.bookFrom.toISOString()}</div>
       <div>to: {booking.bookTo.toISOString()}</div>

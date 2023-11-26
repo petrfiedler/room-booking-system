@@ -12,7 +12,11 @@ export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
   const roomQuery = api.room.get.useQuery(
     {
       roomId,
-      booking: { from: fromDateFilter.current },
+      booking: {
+        to: { gte: fromDateFilter.current },
+        orderBy: 'from',
+        orderMethod: 'asc',
+      },
     },
     { enabled: !!roomId }
   );

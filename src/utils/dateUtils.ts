@@ -1,14 +1,14 @@
 export const getDateString = (date: Date): string => {
-  const year = date.getFullYear();
-  const month = date.getMonth() + 1;
-  const day = date.getDate();
+  const year = date.getUTCFullYear();
+  const month = date.getUTCMonth() + 1;
+  const day = date.getUTCDate();
 
   return `${day}. ${month}. ${year}`;
 };
 
 export const getTimeString = (date: Date): string => {
-  const hours = date.getHours();
-  const minutes = date.getMinutes();
+  const hours = date.getUTCHours();
+  const minutes = date.getUTCMinutes();
 
   const hoursString = hours < 10 ? `0${hours}` : `${hours}`;
   const minutesString = minutes < 10 ? `0${minutes}` : `${minutes}`;

@@ -17,6 +17,9 @@
   --color-white: #fcfcfc;
 
   --color-danger: #b9103a;
+  --color-danger-dark: #8f0f2e;
+  --color-success: rgb(50, 155, 96);
+  --color-success-dark: rgb(45, 136, 84);
 
   --color-github: #24292e;
   --color-github-dark: #1c1f23;

@@ -63,3 +63,21 @@
 .button.github:hover {
   background: var(--color-github-dark);
 }
+
+.button.accept {
+  background: var(--color-success);
+  color: var(--color-white);
+}
+
+.button.accept:hover {
+  background: var(--color-success-dark);
+}
+
+.button.decline {
+  background: var(--color-danger);
+  color: var(--color-white);
+}
+
+.button.decline:hover {
+  background: var(--color-danger-dark);
+}

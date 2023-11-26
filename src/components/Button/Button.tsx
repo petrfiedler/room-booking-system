@@ -12,7 +12,13 @@ type ButtonProps = {
   loading?: boolean;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
-  appearance?: 'default' | 'secondary' | 'signin' | 'github';
+  appearance?:
+    | 'default'
+    | 'secondary'
+    | 'signin'
+    | 'github'
+    | 'decline'
+    | 'accept';
 } & ChildrenProps &
   ClassNameProps;
 
@@ -39,6 +45,8 @@ export const Button = ({
           [styles.secondary!]: appearance === 'secondary',
           [styles.signin!]: appearance === 'signin',
           [styles.github!]: appearance === 'github',
+          [styles.decline!]: appearance === 'decline',
+          [styles.accept!]: appearance === 'accept',
         }
       )}
       onClick={onClick}
