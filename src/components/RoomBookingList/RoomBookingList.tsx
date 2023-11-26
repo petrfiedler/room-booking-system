@@ -14,10 +14,6 @@ export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
 
   const roomQuery = api.room.get.useQuery({ roomId }, { enabled: false });
 
-  useEffect(() => {
-    roomQuery.refetch();
-  }, [roomId]);
-
   const updateRoomBookingMutation = api.room.booking.update.useMutation();
   const deleteRoomBookingMutation = api.room.booking.delete.useMutation();
   const resolveRoomBookingMutation = api.room.booking.resolve.useMutation();
