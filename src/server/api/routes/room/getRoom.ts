@@ -44,12 +44,20 @@ export const getRoom = publicProcedure
           skip: input?.booking?.skip,
           take: input?.booking?.take,
           where: {
-            bookFrom: {
-              gte: input?.booking?.from,
-            },
-            bookTo: {
-              lte: input?.booking?.to,
-            },
+            ...(input?.booking?.from
+              ? {
+                  bookFrom: {
+                    gte: input.booking.from,
+                  },
+                }
+              : {}),
+            ...(input?.booking?.to
+              ? {
+                  bookTo: {
+                    lte: input?.booking?.to,
+                  },
+                }
+              : {}),
           },
           ...(input?.booking?.orderBy
             ? {
