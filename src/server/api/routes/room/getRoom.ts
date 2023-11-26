@@ -10,6 +10,7 @@ import {
 import { publicProcedure } from '../../procedures/publicProcedure';
 import { z } from 'zod';
 import { getInferiorRooms } from '@/server/utils/getInferiorRooms';
+import { Prisma } from '@prisma/client';
 
 export const getRoom = publicProcedure
   .meta({
@@ -33,6 +34,28 @@ export const getRoom = publicProcedure
     })
   )
   .query(async ({ input, ctx }) => {
+    const whereBookingFrom: Prisma.RoomBookingWhereInput = {
+      ...(input?.booking?.from?.gte || input?.booking?.from?.lte
+        ? {
+            bookFrom: {
+              gte: input?.booking?.from?.gte,
+              lte: input?.booking?.from?.lte,
+            },
+          }
+        : {}),
+    };
+
+    const whereBookingTo: Prisma.RoomBookingWhereInput = {
+      ...(input?.booking?.to?.gte || input?.booking?.to?.lte
+        ? {
+            bookTo: {
+              gte: input?.booking?.to?.gte,
+              lte: input?.booking?.to?.lte,
+            },
+          }
+        : {}),
+    };
+
     const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.roomId,
@@ -44,20 +67,8 @@ export const getRoom = publicProcedure
           skip: input?.booking?.skip,
           take: input?.booking?.take,
           where: {
-            ...(input?.booking?.from
-              ? {
-                  bookFrom: {
-                    gte: input.booking.from,
-                  },
-                }
-              : {}),
-            ...(input?.booking?.to
-              ? {
-                  bookTo: {
-                    lte: input?.booking?.to,
-                  },
-                }
-              : {}),
+            ...whereBookingFrom,
+            ...whereBookingTo,
           },
           ...(input?.booking?.orderBy
             ? {
