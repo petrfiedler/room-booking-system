@@ -41,6 +41,29 @@ export const getRoom = publicProcedure
         group: true,
         users: true,
         bookings: {
+          skip: input?.booking?.skip,
+          take: input?.booking?.take,
+          where: {
+            bookFrom: {
+              gte: input?.booking?.from,
+            },
+            bookTo: {
+              lte: input?.booking?.to,
+            },
+          },
+          ...(input?.booking?.orderBy
+            ? {
+                orderBy: {
+                  ...(input.booking.orderBy === 'from'
+                    ? {
+                        bookFrom: input.booking.orderMethod ?? 'desc',
+                      }
+                    : {
+                        bookTo: input.booking?.orderMethod ?? 'desc',
+                      }),
+                },
+              }
+            : {}),
           include: {
             user: true,
           },

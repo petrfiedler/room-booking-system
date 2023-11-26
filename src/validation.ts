@@ -59,6 +59,16 @@ export const getRoomsSchema = z.object({
 
 export const getRoomSchema = z.object({
   roomId: z.string(),
+  booking: z
+    .object({
+      from: z.date().optional(),
+      to: z.date().optional(),
+      skip: z.number().optional(),
+      take: z.number().optional(),
+      orderBy: z.enum(['from', 'to']).optional(),
+      orderMethod: z.enum(['asc', 'desc']).optional(),
+    })
+    .optional(),
 });
 
 export const createRoomSchema = z.object({
