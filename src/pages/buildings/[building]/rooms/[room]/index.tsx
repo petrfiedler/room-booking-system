@@ -12,6 +12,7 @@ import {
   BiCalendarCheck,
 } from 'react-icons/bi';
 import Link from 'next/link';
+import { RoomBookingList } from '@/components/RoomBookingList';
 
 const Room = () => {
   const { data: session } = useSession();
@@ -31,14 +32,6 @@ const Room = () => {
     { groupId },
     { enabled: !!groupId }
   );
-
-  const updateRoomMutation = api.room.update.useMutation();
-
-  const updateRoomBookingMutation = api.room.booking.update.useMutation();
-
-  const deleteRoomBookingMutation = api.room.booking.delete.useMutation();
-
-  const resolveRoomBookingMutation = api.room.booking.resolve.useMutation();
 
   return (
     <Main
@@ -89,6 +82,7 @@ const Room = () => {
               </ContentSection>
             )}
           </header>
+
           <ContentSection>
             <h2>Rezervace</h2>
             <Button
@@ -97,95 +91,7 @@ const Room = () => {
               <BiCalendarCheck />
               Rezervovat místnost
             </Button>
-          </ContentSection>
-          <ContentSection appearance="buttons">
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  name: 'Test private',
-                  isPublic: false,
-                })
-              }
-            >
-              Edit to non-public
-            </Button>
-
-            <Button
-              onClick={() =>
-                updateRoomMutation.mutate({
-                  roomId,
-                  name: 'Test public',
-                  isPublic: true,
-                })
-              }
-            >
-              Edit to public
-            </Button>
-
-            <h2>Room bookings...</h2>
-            <ul>
-              {roomQuery.data?.bookings.map((booking) => (
-                <li key={booking.id}>
-                  <div>user: {booking.user.email}</div>
-                  <div>from: {booking.bookFrom.toISOString()}</div>
-                  <div>to: {booking.bookTo.toISOString()}</div>
-                  <div>state: {booking.state}</div>
-                  <Button
-                    onClick={() =>
-                      updateRoomBookingMutation.mutate({
-                        roomBookingId: booking.id,
-                        roomId: roomId, // must be required, because of the middleware checking permissions!
-                        dateTo: new Date(
-                          new Date().getTime() + 2 * 60 * 60 * 1000
-                        ), // +2 hour
-                      })
-                    }
-                  >
-                    update room booking
-                  </Button>
-                  <Button
-                    onClick={() =>
-                      deleteRoomBookingMutation.mutate({
-                        roomBookingId: booking.id,
-                        roomId: roomId, // must be required, because of the middleware checking permissions!
-                      })
-                    }
-                  >
-                    delete
-                  </Button>
-                  <div>
-                    resolve:
-                    {session?.user.isAdministrator && (
-                      <div>
-                        <Button
-                          onClick={() =>
-                            resolveRoomBookingMutation.mutate({
-                              roomId,
-                              roomBookingId: booking.id,
-                              accept: true,
-                            })
-                          }
-                        >
-                          Mark as confirmed
-                        </Button>
-                        <Button
-                          onClick={() =>
-                            resolveRoomBookingMutation.mutate({
-                              roomId,
-                              roomBookingId: booking.id,
-                              accept: false,
-                            })
-                          }
-                        >
-                          Mark as declined
-                        </Button>
-                      </div>
-                    )}
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <RoomBookingList roomId={roomId} />
           </ContentSection>
         </>
       )}
