@@ -1,0 +1,17 @@
+.listItem {
+  display: grid;
+  align-items: center;
+  border-bottom: 0.1rem solid var(--color-grey-medium);
+  padding: 1.5rem 0;
+  gap: 2rem;
+  grid-template-columns: 22rem 10fr;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.dateRange {
+  display: flex;
+  justify-content: space-between;
+}
