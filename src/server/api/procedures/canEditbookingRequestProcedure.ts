@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { authedProcedure } from './authedProcedure';
 import { TRPCError } from '@trpc/server';
-import { isUserAdminOfRoom } from '../authentication/isUserAdminOfRoom';
+import { isUserAdminInRoom } from '../authentication/isUserAdminInRoom';
 
 export const canEditBookingRequestProcedure = authedProcedure
   .input(z.object({ roomBookingId: z.string() }))
@@ -14,7 +14,7 @@ export const canEditBookingRequestProcedure = authedProcedure
 
     if (!roomBooking) throw new TRPCError({ code: 'NOT_FOUND' });
 
-    const isRoomAdministrator = await isUserAdminOfRoom({
+    const isRoomAdministrator = await isUserAdminInRoom({
       room: { id: roomBooking.roomId },
       user: ctx.session.user,
     });

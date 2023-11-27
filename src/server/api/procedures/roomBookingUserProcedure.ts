@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { authedProcedure } from './authedProcedure';
 import { isUserInRoom } from '../authentication/isUserInRoom';
 import { TRPCError } from '@trpc/server';
-import { isUserAdminOfRoom } from '../authentication/isUserAdminOfRoom';
+import { isUserAdminInRoom } from '../authentication/isUserAdminInRoom';
 
 export const roomBookingUserProcedure = authedProcedure
   .input(z.object({ roomId: z.string() }))
@@ -12,7 +12,7 @@ export const roomBookingUserProcedure = authedProcedure
       user: ctx.session.user,
     });
 
-    const isAdministratorInRoom = await isUserAdminOfRoom({
+    const isAdministratorInRoom = await isUserAdminInRoom({
       room: { id: input.roomId },
       user: ctx.session.user,
     });

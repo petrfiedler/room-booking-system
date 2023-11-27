@@ -2,7 +2,7 @@ import { prisma } from '@/server/prisma';
 import { Room, User } from '@prisma/client';
 import { isUserAdminOfGroup } from './isUserAdminOfGroup';
 
-export const isUserAdminOfRoom = async ({
+export const isUserAdminInRoom = async ({
   room,
   user,
 }: {
