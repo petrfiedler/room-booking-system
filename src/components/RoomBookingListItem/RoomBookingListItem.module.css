@@ -1,11 +1,9 @@
 .listItem {
-  display: grid;
+  display: flex;
   align-items: center;
   border-bottom: 0.1rem solid var(--color-grey-medium);
   min-height: 5rem;
   gap: 1rem;
-  grid-template-columns: 2fr 1fr 4fr;
-  justify-items: center;
 }
 
 .listItem.waiting {
@@ -25,6 +23,7 @@
   grid-template-columns: 1fr auto 1fr;
   gap: 0.5rem;
   width: 100%;
+  max-width: 22rem;
   white-space: nowrap;
 }
 
@@ -32,7 +31,8 @@
   justify-self: flex-end;
 }
 
-.listItem.declined.declined .dateRange {
+.listItem.declined .dateRange {
+  color: var(--color-grey-dark);
   text-decoration: line-through;
 }
 
@@ -40,14 +40,49 @@
   display: flex;
   justify-content: flex-end;
   gap: 1rem;
-  justify-self: flex-end;
+  margin-left: auto;
   align-items: center;
 }
 
-.listItem.declined.declined .declinedMessage {
+.listItem.declined .declinedMessage {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   color: var(--color-danger);
   text-decoration: none;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 5vw;
+}
+
+.userInfo > figure {
+  --size: 2rem;
+}
+
+.listItem.declined .userInfo img {
+  opacity: 0.5;
+}
+
+.listItem.waiting .userInfo img {
+  opacity: 0.5;
+}
+
+@media screen and (max-width: 1400px) {
+  .listItem {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 0;
+  }
+
+  .bookingOptions {
+    margin-left: 0;
+  }
+  .userInfo {
+    margin-left: 0;
+  }
 }

@@ -1,0 +1,12 @@
+.profilePicture {
+  --size: 3rem;
+  font-size: var(--size);
+}
+
+.profilePicture img {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  object-fit: cover;
+  overflow: hidden;
+}

@@ -11,17 +11,7 @@
 
 .userImage {
   grid-row: 1 / span 2;
-  font-size: 3rem;
 }
-
-.userImage img {
-  width: 3rem;
-  height: 3rem;
-  border-radius: 50%;
-  object-fit: cover;
-  overflow: hidden;
-}
-
 .userEmail {
   font-size: 0.8rem;
   color: var(--color-grey-dark);

@@ -1,7 +1,4 @@
-.list {
-  margin-top: 2rem;
-}
-
 .noBookings {
+  margin-top: 2rem;
   color: var(--color-grey-darker);
 }
