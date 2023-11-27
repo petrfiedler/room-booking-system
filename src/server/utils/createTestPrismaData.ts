@@ -73,11 +73,41 @@ export const createTestPrismaData = async () => {
     ].map((group) => prisma.group.create({ data: group }))
   );
 
+  const inferiorGroupsLevel1 = await prisma.$transaction(
+    [
+      {
+        name: 'inferior group level 1',
+        parentGroupId: groups[0]!.id,
+      },
+    ].map((group) => prisma.group.create({ data: group }))
+  );
+
+  const inferiorGroupsLevel2 = await prisma.$transaction(
+    [
+      {
+        name: 'inferior group level 2',
+        parentGroupId: inferiorGroupsLevel1[0]!.id,
+      },
+    ].map((group) => prisma.group.create({ data: group }))
+  );
+
+  const inferiorGroupsLevel3 = await prisma.$transaction(
+    [
+      {
+        name: 'inferior group level 3',
+        parentGroupId: inferiorGroupsLevel2[0]!.id,
+      },
+    ].map((group) => prisma.group.create({ data: group }))
+  );
+
   return {
     users,
     buildings,
     rooms,
     groups,
+    inferiorGroupsLevel1,
+    inferiorGroupsLevel2,
+    inferiorGroupsLevel3,
   };
 };
 

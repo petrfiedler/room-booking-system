@@ -143,3 +143,173 @@ test('Should get room as authenticated non admin but admin in room', async () =>
     ],
   });
 });
+
+test('Should get one level inferior rooms as authenticated superior group user', async () => {
+  const { users, rooms, groups, inferiorGroupsLevel1 } =
+    await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[1]);
+
+  await prisma.groupOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      groupId: groups[0]!.id,
+      isAdministrator: true,
+    },
+  });
+
+  expect(inferiorGroupsLevel1[0]!.parentGroupId).toBe(groups[0]!.id);
+
+  const inferiorGroupUpdate = await prisma.group.update({
+    where: {
+      id: inferiorGroupsLevel1[0]!.id,
+    },
+    data: {
+      rooms: {
+        connect: {
+          id: rooms[0]!.id,
+        },
+      },
+    },
+    include: {
+      rooms: true,
+    },
+  });
+
+  expect(inferiorGroupUpdate.rooms).toMatchObject([
+    await prisma.room.findUnique({
+      where: {
+        id: rooms[0]!.id,
+      },
+    }),
+  ]);
+
+  const roomResponse = await caller.room.get({
+    roomId: rooms[0]!.id,
+  });
+
+  const actualRoom = await prisma.room.findUnique({
+    where: {
+      id: rooms[0]!.id,
+    },
+  });
+
+  expect(roomResponse).toMatchObject(actualRoom!);
+});
+
+test('Should not get superior rooms as authenticated inferior group user level 1', async () => {
+  const { users, rooms, groups, inferiorGroupsLevel1 } =
+    await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[1]);
+
+  await prisma.groupOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      groupId: inferiorGroupsLevel1[0]!.id,
+      isAdministrator: true,
+    },
+  });
+
+  await prisma.group.update({
+    where: {
+      id: groups[0]!.id,
+    },
+    data: {
+      rooms: {
+        connect: {
+          id: rooms[0]!.id,
+        },
+      },
+    },
+  });
+
+  await expect(() =>
+    caller.room.get({
+      roomId: rooms[0]!.id,
+    })
+  ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should get 2 levels down inferior rooms as authenticated superior group user', async () => {
+  const { users, rooms, groups, inferiorGroupsLevel1, inferiorGroupsLevel2 } =
+    await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[1]);
+
+  await prisma.groupOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      groupId: groups[0]!.id,
+      isAdministrator: true,
+    },
+  });
+
+  expect(inferiorGroupsLevel1[0]!.parentGroupId).toBe(groups[0]!.id);
+
+  const inferiorGroupUpdate = await prisma.group.update({
+    where: {
+      id: inferiorGroupsLevel2[0]!.id,
+    },
+    data: {
+      rooms: {
+        connect: {
+          id: rooms[0]!.id,
+        },
+      },
+    },
+    include: {
+      rooms: true,
+    },
+  });
+
+  expect(inferiorGroupUpdate.rooms).toMatchObject([
+    await prisma.room.findUnique({
+      where: {
+        id: rooms[0]!.id,
+      },
+    }),
+  ]);
+
+  const roomResponse = await caller.room.get({
+    roomId: rooms[0]!.id,
+  });
+
+  const actualRoom = await prisma.room.findUnique({
+    where: {
+      id: rooms[0]!.id,
+    },
+  });
+
+  expect(roomResponse).toMatchObject(actualRoom!);
+});
+
+test('Should not get superioer rooms as authenticated inferior group user level 2, but the iteration is 1', async () => {
+  const { users, rooms, groups, inferiorGroupsLevel1, inferiorGroupsLevel2 } =
+    await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[1]);
+
+  await prisma.groupOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      groupId: inferiorGroupsLevel2[0]!.id,
+      isAdministrator: true,
+    },
+  });
+
+  await prisma.group.update({
+    where: {
+      id: inferiorGroupsLevel1[0]!.id,
+    },
+    data: {
+      rooms: {
+        connect: {
+          id: rooms[0]!.id,
+        },
+      },
+    },
+  });
+
+  await expect(() =>
+    caller.room.get({
+      roomId: rooms[0]!.id,
+    })
+  ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
