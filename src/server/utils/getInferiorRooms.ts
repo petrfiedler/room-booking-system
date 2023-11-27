@@ -25,7 +25,7 @@ export const getInferiorRooms = async ({
     where: {
       users: {
         some: {
-          id: userId,
+          userId: userId,
         },
       },
     },

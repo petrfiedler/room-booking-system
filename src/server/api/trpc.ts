@@ -15,7 +15,7 @@ type CreateContextOptions = {
   session: Session | null;
 };
 
-const createInnerTRPCContext = (opts: CreateContextOptions) => {
+export const createInnerTRPCContext = (opts: CreateContextOptions) => {
   return {
     req: opts.req,
     res: opts.res,

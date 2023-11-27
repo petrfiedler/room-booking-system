@@ -25,37 +25,10 @@ export const getRoom = publicProcedure
   .output(
     RoomSchema.extend({
       group: z.union([GroupSchema, z.null()]),
-      bookings: z.array(
-        RoomBookingSchema.extend({
-          user: UserSchema,
-        })
-      ),
       users: z.array(RoomOnUserSchema),
     })
   )
   .query(async ({ input, ctx }) => {
-    const whereBookingFrom: Prisma.RoomBookingWhereInput = {
-      ...(input?.booking?.from?.gte || input?.booking?.from?.lte
-        ? {
-            bookFrom: {
-              gte: input?.booking?.from?.gte,
-              lte: input?.booking?.from?.lte,
-            },
-          }
-        : {}),
-    };
-
-    const whereBookingTo: Prisma.RoomBookingWhereInput = {
-      ...(input?.booking?.to?.gte || input?.booking?.to?.lte
-        ? {
-            bookTo: {
-              gte: input?.booking?.to?.gte,
-              lte: input?.booking?.to?.lte,
-            },
-          }
-        : {}),
-    };
-
     const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.roomId,
@@ -63,30 +36,6 @@ export const getRoom = publicProcedure
       include: {
         group: true,
         users: true,
-        bookings: {
-          skip: input?.booking?.skip,
-          take: input?.booking?.take,
-          where: {
-            ...whereBookingFrom,
-            ...whereBookingTo,
-          },
-          ...(input?.booking?.orderBy
-            ? {
-                orderBy: {
-                  ...(input.booking.orderBy === 'from'
-                    ? {
-                        bookFrom: input.booking.orderMethod ?? 'desc',
-                      }
-                    : {
-                        bookTo: input.booking?.orderMethod ?? 'desc',
-                      }),
-                },
-              }
-            : {}),
-          include: {
-            user: true,
-          },
-        },
       },
     });
 
@@ -94,7 +43,7 @@ export const getRoom = publicProcedure
 
     if (room.isPublic === true) return room;
 
-    if (!ctx.session) throw new TRPCError({ code: 'FORBIDDEN' });
+    if (!ctx.session) throw new TRPCError({ code: 'UNAUTHORIZED' });
 
     if (ctx.session.user.isAdministrator) return room;
 

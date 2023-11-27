@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import { UserSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
 import { getUsersSchema } from '../../../validation';
+import { publicProcedure } from '../procedures/publicProcedure';
 
-export const getUsers = authedProcedure
+export const getUsers = publicProcedure
   .meta({
     openapi: {
       enabled: true,
@@ -13,7 +13,7 @@ export const getUsers = authedProcedure
     },
   })
   .input(getUsersSchema)
-  .output(z.array(UserSchema))
+  .output(z.array(UserSchema.omit({ password: true })))
   .query(async ({ input, ctx }) => {
     const users = await ctx.prisma.user.findMany({
       where: {
@@ -21,6 +21,14 @@ export const getUsers = authedProcedure
           in: input.ids?.in,
           notIn: input.ids?.notIn,
         },
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        emailVerified: true,
+        isAdministrator: true,
+        image: true,
       },
     });
 

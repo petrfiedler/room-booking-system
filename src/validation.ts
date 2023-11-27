@@ -37,7 +37,7 @@ export const getUsersSchema = z.object({
 });
 
 export const getUserSchema = z.object({
-  userId: z.string().optional(),
+  userId: z.string(),
 });
 
 /**
@@ -59,26 +59,6 @@ export const getRoomsSchema = z.object({
 
 export const getRoomSchema = z.object({
   roomId: z.string(),
-  booking: z
-    .object({
-      from: z
-        .object({
-          gte: z.date().optional(),
-          lte: z.date().optional(),
-        })
-        .optional(),
-      to: z
-        .object({
-          gte: z.date().optional(),
-          lte: z.date().optional(),
-        })
-        .optional(),
-      skip: z.number().optional(),
-      take: z.number().optional(),
-      orderBy: z.enum(['from', 'to']).optional(),
-      orderMethod: z.enum(['asc', 'desc']).optional(),
-    })
-    .optional(),
 });
 
 export const createRoomSchema = z.object({
@@ -271,8 +251,22 @@ export const getRoomBookingsSchema = z.object({
       notIn: z.array(z.string()).optional(),
     })
     .optional(),
-  dateFrom: z.date(),
-  dateTo: z.date(),
+  from: z
+    .object({
+      gte: z.date().optional(),
+      lte: z.date().optional(),
+    })
+    .optional(),
+  to: z
+    .object({
+      gte: z.date().optional(),
+      lte: z.date().optional(),
+    })
+    .optional(),
+  skip: z.number().optional(),
+  take: z.number().optional(),
+  orderBy: z.enum(['from', 'to']).optional(),
+  orderMethod: z.enum(['asc', 'desc']).optional(),
 });
 
 /**
