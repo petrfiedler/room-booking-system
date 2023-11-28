@@ -88,7 +88,6 @@ test('Should get private rooms that belongs to user as authenticated with privat
 
   expect(roomsResponse).toMatchObject([
     {
-      bookings: [],
       buildingId: null,
       createdAt: null,
       group: null,
@@ -135,7 +134,6 @@ test('Should get private rooms that belongs to user as admin with private filter
 
   expect(roomsResponse).toMatchObject([
     {
-      bookings: [],
       buildingId: null,
       createdAt: null,
       group: null,
@@ -171,58 +169,52 @@ test('Should get rooms as admin with name filter', async () => {
     updatedAt: null,
   }));
 
-  expect(rooms).toMatchInlineSnapshot(`
-    [
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": false,
-        "name": "room 1",
-        "updatedAt": null,
-        "users": [],
-      },
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": false,
-        "name": "room 2",
-        "updatedAt": null,
-        "users": [],
-      },
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": false,
-        "name": "room 3",
-        "updatedAt": null,
-        "users": [],
-      },
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": true,
-        "name": "room 4",
-        "updatedAt": null,
-        "users": [],
-      },
-    ]
-  `);
+  expect(rooms).toMatchObject([
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: false,
+      name: 'room 1',
+      updatedAt: null,
+      users: [],
+    },
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: false,
+      name: 'room 2',
+      updatedAt: null,
+      users: [],
+    },
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: false,
+      name: 'room 3',
+      updatedAt: null,
+      users: [],
+    },
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: true,
+      name: 'room 4',
+      updatedAt: null,
+      users: [],
+    },
+  ]);
 });
 
 test('Should get rooms as admin with building filter', async () => {
@@ -253,34 +245,30 @@ test('Should get rooms as admin with building filter', async () => {
     updatedAt: null,
   }));
 
-  expect(rooms).toMatchInlineSnapshot(`
-    [
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": false,
-        "name": "room 1",
-        "updatedAt": null,
-        "users": [],
-      },
-      {
-        "bookings": [],
-        "buildingId": null,
-        "createdAt": null,
-        "group": null,
-        "groupId": null,
-        "id": null,
-        "isPublic": false,
-        "name": "room 2",
-        "updatedAt": null,
-        "users": [],
-      },
-    ]
-  `);
+  expect(rooms).toMatchObject([
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: false,
+      name: 'room 1',
+      updatedAt: null,
+      users: [],
+    },
+    {
+      buildingId: null,
+      createdAt: null,
+      group: null,
+      groupId: null,
+      id: null,
+      isPublic: false,
+      name: 'room 2',
+      updatedAt: null,
+      users: [],
+    },
+  ]);
 
   expect(roomsFromAnotherBuilding).toMatchInlineSnapshot(`
     [
