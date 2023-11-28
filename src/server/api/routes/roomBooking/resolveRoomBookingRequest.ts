@@ -1,10 +1,10 @@
 import { resolveRoomBookingRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { RoomBookingState } from '@prisma/client';
-import { roomAdminProcedure } from '../../procedures/roomAdminProcedure';
 import { TRPCError } from '@trpc/server';
+import { canResolveRoomBookingRequest } from '../../procedures/canResolveRoomBookingRequest';
 
-export const resolveRoomBookingRequest = roomAdminProcedure
+export const resolveRoomBookingRequest = canResolveRoomBookingRequest
   .meta({
     openapi: {
       enabled: true,

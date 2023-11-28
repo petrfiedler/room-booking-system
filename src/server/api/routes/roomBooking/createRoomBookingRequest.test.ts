@@ -493,20 +493,16 @@ test('Should create room booking as authenticated user in public room', async ()
   });
 });
 
-test('Should not create new room if user is not administrator', async () => {
-  const { users } = await createTestPrismaData();
+test('Should not create new room booking if user is not in room and the room is not public', async () => {
+  const { users, rooms } = await createTestPrismaData();
 
   const caller = createTrpcTestCaller(users[1]);
-  const adminCaller = createTrpcTestCaller(users[0]);
-
-  const building = await adminCaller.building.create({
-    name: 'Test',
-  });
 
   await expect(() =>
-    caller.room.create({
-      name: 'Test',
-      building: building.id,
+    caller.room.booking.create({
+      roomId: rooms[0]!.id,
+      dateFrom: new Date(),
+      dateTo: new Date(new Date().getTime() + 1000 * 60),
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
 });

@@ -100,6 +100,29 @@ export const createTestPrismaData = async () => {
     ].map((group) => prisma.group.create({ data: group }))
   );
 
+  const roomBookings = await prisma.$transaction(
+    [
+      {
+        roomId: rooms[0]!.id,
+        bookFrom: new Date(),
+        bookTo: new Date(new Date().getTime() + 1000 * 60 * 60),
+        userId: users[0]!.id,
+      },
+      {
+        roomId: rooms[0]!.id,
+        bookFrom: new Date(new Date().getTime() + 1000 * 60 * 60),
+        bookTo: new Date(2 * new Date().getTime() + 1000 * 60 * 60),
+        userId: users[0]!.id,
+      },
+      {
+        roomId: rooms[1]!.id,
+        bookFrom: new Date(),
+        bookTo: new Date(new Date().getTime() + 1000 * 60 * 60),
+        userId: users[1]!.id,
+      },
+    ].map((roomBooking) => prisma.roomBooking.create({ data: roomBooking }))
+  );
+
   return {
     users,
     buildings,
@@ -108,6 +131,7 @@ export const createTestPrismaData = async () => {
     inferiorGroupsLevel1,
     inferiorGroupsLevel2,
     inferiorGroupsLevel3,
+    roomBookings,
   };
 };
 
