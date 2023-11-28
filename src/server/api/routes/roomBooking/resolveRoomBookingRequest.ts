@@ -30,6 +30,19 @@ export const resolveRoomBookingRequest = canResolveRoomBookingRequest
         message: 'Room booking request was already resolved.',
       });
 
+    if (input.accept)
+      await ctx.prisma.roomBooking.updateMany({
+        where: {
+          roomId: roomBooking.roomId,
+          id: {
+            not: input.roomBookingId,
+          },
+        },
+        data: {
+          state: RoomBookingState.DECLINED,
+        },
+      });
+
     return await ctx.prisma.roomBooking.update({
       where: {
         id: input.roomBookingId,

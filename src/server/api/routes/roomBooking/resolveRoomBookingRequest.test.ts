@@ -398,3 +398,37 @@ test('Should not resolve room booking that owns another user as authenticated su
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
 });
+
+test('Should resolve room booking as authenticated admin, other bookings on the same room should be REJECTED', async () => {
+  const { users, roomBookings } = await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[0]);
+
+  const roomBooking = await caller.room.booking.resolve({
+    roomBookingId: roomBookings[0]!.id,
+    accept: true,
+  });
+
+  expect(roomBooking).toMatchObject({
+    bookFrom: roomBookings[0]!.bookFrom,
+    bookTo: roomBookings[0]!.bookTo,
+    id: roomBookings[0]!.id,
+    roomId: roomBookings[0]!.roomId,
+    state: 'ACCEPTED',
+    userId: users[0]!.id,
+  });
+
+  const roomBookingsResponse = await caller.room.booking.list({
+    roomId: roomBookings[0]!.roomId,
+  });
+
+  expect(roomBookingsResponse).toMatchObject([
+    {
+      id: roomBookings[1]!.id,
+      state: 'DECLINED',
+    },
+    {
+      id: roomBookings[0]!.id,
+      state: 'ACCEPTED',
+    },
+  ]);
+});

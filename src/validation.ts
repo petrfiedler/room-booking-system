@@ -211,40 +211,12 @@ export const getRoomBookingRequestSchema = z.object({
 });
 
 export const getRoomBookingsSchema = z.object({
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  userIds: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  roomIds: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  from: z
-    .object({
-      gte: z.date().optional(),
-      lte: z.date().optional(),
-    })
-    .optional(),
-  to: z
-    .object({
-      gte: z.date().optional(),
-      lte: z.date().optional(),
-    })
-    .optional(),
+  roomId: z.string(),
+  userId: z.string().optional(),
+  fromIsGte: z.date().optional(),
+  toIsGte: z.date().optional(),
   skip: z.number().optional(),
   take: z.number().optional(),
-  orderBy: z.enum(['from', 'to']).optional(),
-  orderMethod: z.enum(['asc', 'desc']).optional(),
 });
 
 /**
