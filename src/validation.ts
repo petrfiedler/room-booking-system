@@ -170,23 +170,6 @@ export const createRoomBookingRequestSchema = z.object({
   dateFrom: z.date(),
   dateTo: z.date(),
 });
-/*.superRefine(({ dateFrom, dateTo }, ctx) => {
-    if (dateFrom.getTime() >= dateTo.getTime()) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'dateFrom is greater or equal compared to dateTo',
-        path: ['dateFrom'],
-      });
-    }
-
-    if (dateFrom.getTime() <= Date.now()) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'dateFrom is in the past',
-        path: ['dateFrom'],
-      });
-    }
-  });*/
 
 export const updateRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),

@@ -19,7 +19,11 @@ test('Should get all rooms as authenticated admin', async () => {
 
   const roomsResponse = await caller.room.list({});
 
-  expect(roomsResponse).toMatchObject(rooms);
+  for (const room of roomsResponse) {
+    expect(room).toMatchObject(
+      rooms.find((roomTemplate) => roomTemplate.id === room.id)!
+    );
+  }
 });
 
 test('Should get all public rooms as non authenticated', async () => {

@@ -104,20 +104,20 @@ export const createTestPrismaData = async () => {
     [
       {
         roomId: rooms[0]!.id,
-        bookFrom: new Date(),
-        bookTo: new Date(new Date().getTime() + 1000 * 60 * 60),
+        bookFrom: new Date(Date.now() + 1000 * 60 * 60),
+        bookTo: new Date(Date.now() + 1000 * 60 * 60 * 2),
         userId: users[0]!.id,
       },
       {
         roomId: rooms[0]!.id,
-        bookFrom: new Date(new Date().getTime() + 1000 * 60 * 60),
-        bookTo: new Date(2 * new Date().getTime() + 1000 * 60 * 60),
+        bookFrom: new Date(Date.now() + 1000 * 60 * 60),
+        bookTo: new Date(Date.now() + 1000 * 60 * 60 * 3),
         userId: users[0]!.id,
       },
       {
         roomId: rooms[1]!.id,
-        bookFrom: new Date(),
-        bookTo: new Date(new Date().getTime() + 1000 * 60 * 60),
+        bookFrom: new Date(Date.now() + 1000 * 60 * 60),
+        bookTo: new Date(Date.now() + 1000 * 60 * 60 * 3),
         userId: users[1]!.id,
       },
     ].map((roomBooking) => prisma.roomBooking.create({ data: roomBooking }))

@@ -15,8 +15,8 @@ test('Should create room booking as authenticated admin', async () => {
   const { users, rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[0]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   const roomBooking = await caller.room.booking.create({
     roomId: rooms[0]!.id,
@@ -37,8 +37,8 @@ test('Should create room booking for another user as authenticated admin', async
   const { users, rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[0]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   const roomBooking = await caller.room.booking.create({
     roomId: rooms[0]!.id,
@@ -60,8 +60,8 @@ test('Should create room booking user as group user', async () => {
   const { users, rooms, groups } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -102,8 +102,8 @@ test('Should create room booking for another user as group admin', async () => {
   const { users, rooms, groups } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -139,8 +139,8 @@ test('Should create room booking for another user as group admin', async () => {
   const { users, rooms, groups } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -184,8 +184,8 @@ test('Should create room booking as level 1 superior group user', async () => {
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -227,8 +227,8 @@ test('Should create room booking as level 1 superior group user', async () => {
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -265,8 +265,8 @@ test('Should create room booking for another user as level 1 superior group admi
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -310,8 +310,8 @@ test('Should not create room booking for another user as level 2 superior group 
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -348,8 +348,8 @@ test('Should create room booking for another user as level 2 superior group admi
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -393,8 +393,8 @@ test('Should create room booking for another user as level 2 superior group admi
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -438,8 +438,8 @@ test('Should create room booking for another user as level 2 superior group admi
     await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   await prisma.groupOnUser.create({
     data: {
@@ -475,8 +475,8 @@ test('Should create room booking as authenticated user in public room', async ()
   const { users, rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const from = new Date();
-  const to = new Date(new Date().getTime() + 1 * 60 * 60 * 1000);
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   const roomBooking = await caller.room.booking.create({
     roomId: rooms[3]!.id,
@@ -505,4 +505,23 @@ test('Should not create new room booking if user is not in room and the room is 
       dateTo: new Date(new Date().getTime() + 1000 * 60),
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should not create new room booking if some other booking was already resolver for that time', async () => {
+  const { users, rooms, roomBookings } = await createTestPrismaData();
+
+  const caller = createTrpcTestCaller(users[0]);
+
+  await caller.room.booking.resolve({
+    roomBookingId: roomBookings[0]!.id,
+    accept: true,
+  });
+
+  await expect(() =>
+    caller.room.booking.create({
+      roomId: roomBookings[0]!.roomId,
+      dateFrom: new Date(roomBookings[0]!.bookFrom.getTime() + 1),
+      dateTo: new Date(roomBookings[0]!.bookTo.getTime() + 1),
+    })
+  ).rejects.toThrow(new TRPCError({ code: 'BAD_REQUEST' }));
 });

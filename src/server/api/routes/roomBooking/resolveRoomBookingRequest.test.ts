@@ -403,6 +403,16 @@ test('Should resolve room booking as authenticated admin, other bookings on the 
   const { users, roomBookings } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[0]);
 
+  // simulate booking date overlapping
+  const newOverlappingRoomBooking = await prisma.roomBooking.create({
+    data: {
+      roomId: roomBookings[0]!.roomId,
+      userId: roomBookings[0]!.userId,
+      bookFrom: new Date(roomBookings[0]!.bookFrom.getTime() + 1),
+      bookTo: new Date(roomBookings[0]!.bookTo.getTime() + 1),
+    },
+  });
+
   const roomBooking = await caller.room.booking.resolve({
     roomBookingId: roomBookings[0]!.id,
     accept: true,
@@ -421,14 +431,39 @@ test('Should resolve room booking as authenticated admin, other bookings on the 
     roomId: roomBookings[0]!.roomId,
   });
 
-  expect(roomBookingsResponse).toMatchObject([
+  const expectedReponse = [
+    {
+      id: roomBookings[0]!.id,
+      state: 'ACCEPTED',
+    },
     {
       id: roomBookings[1]!.id,
       state: 'DECLINED',
     },
     {
-      id: roomBookings[0]!.id,
-      state: 'ACCEPTED',
+      id: newOverlappingRoomBooking.id,
+      state: 'DECLINED',
     },
-  ]);
+  ];
+
+  expect(roomBookingsResponse[0]).toMatchObject(
+    expectedReponse.find(
+      (expectingRoomBooking) =>
+        expectingRoomBooking.id === roomBookingsResponse[0]!.id
+    )!
+  );
+
+  expect(roomBookingsResponse[1]).toMatchObject(
+    expectedReponse.find(
+      (expectingRoomBooking) =>
+        expectingRoomBooking.id === roomBookingsResponse[1]!.id
+    )!
+  );
+
+  expect(roomBookingsResponse[2]).toMatchObject(
+    expectedReponse.find(
+      (expectingRoomBooking) =>
+        expectingRoomBooking.id === roomBookingsResponse[2]!.id
+    )!
+  );
 });
