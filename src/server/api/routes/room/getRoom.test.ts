@@ -6,6 +6,8 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from 'process';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -312,4 +314,35 @@ test('Should not get superioer rooms as authenticated inferior group user level 
       roomId: rooms[0]!.id,
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should get room by rest api', async () => {
+  const { rooms, buildings } = await createTestPrismaData();
+
+  const response = await axios.get(
+    `http://localhost:3000/api/room/${rooms[0]!.id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    buildingId: buildings[0]!.id,
+    group: null,
+    groupId: null,
+    id: rooms[0]!.id,
+    isPublic: false,
+    name: 'room 1',
+    users: [],
+  });
+});
+
+test('Should not get room by rest api if unauthorized', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  await expect(() =>
+    axios.get(`http://localhost:3000/api/room/${rooms[0]!.id}`)
+  ).rejects.toThrow();
 });

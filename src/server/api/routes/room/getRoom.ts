@@ -2,22 +2,19 @@ import { TRPCError } from '@trpc/server';
 import { getRoomSchema } from '@/validation';
 import {
   GroupSchema,
-  RoomBookingSchema,
   RoomOnUserSchema,
   RoomSchema,
-  UserSchema,
 } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 import { z } from 'zod';
 import { getInferiorRooms } from '@/server/utils/getInferiorRooms';
-import { Prisma } from '@prisma/client';
 
 export const getRoom = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/get',
+      method: 'GET',
+      path: '/room/{roomId}',
       protect: true,
     },
   })

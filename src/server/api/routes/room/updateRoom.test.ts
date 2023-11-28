@@ -6,6 +6,8 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from 'process';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -67,4 +69,38 @@ test('Should not create new room if user is not administrator', async () => {
       roomId: rooms[0]!.id,
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should update room by rest api', async () => {
+  const { rooms, buildings } = await createTestPrismaData();
+
+  const response = await axios.put(
+    `http://localhost:3000/api/room/${rooms[0]!.id}`,
+    {
+      name: 'NEW NAME',
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    buildingId: buildings[0]!.id,
+    groupId: null,
+    id: rooms[0]!.id,
+    isPublic: false,
+    name: 'NEW NAME',
+  });
+});
+
+test('Should not update room by rest api if unauthorized', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  await expect(() =>
+    axios.put(`http://localhost:3000/api/room/${rooms[0]!.id}`, {
+      name: 'NEW NAME',
+    })
+  ).rejects.toThrow('Request failed with status code 401');
 });

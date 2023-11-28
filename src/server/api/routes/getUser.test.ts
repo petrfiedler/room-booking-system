@@ -6,6 +6,10 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import buildings from '@/pages/buildings';
+import rooms from '@/pages/buildings/[building]/rooms';
+import axios from 'axios';
+import { env } from 'process';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -43,4 +47,27 @@ test('Should not get user that does not exists', async () => {
   ).rejects.toThrow(
     new TRPCError({ code: 'NOT_FOUND', message: 'User not found.' })
   );
+});
+
+test('Should get user by rest api', async () => {
+  const { users } = await createTestPrismaData();
+
+  const response = await axios.get(
+    `http://localhost:3000/api/user/${users[0]!.id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    email: 'email@email.com',
+    emailVerified: null,
+    id: users[0]!.id,
+    image: null,
+    isAdministrator: true,
+    name: null,
+    password: 'password',
+  });
 });

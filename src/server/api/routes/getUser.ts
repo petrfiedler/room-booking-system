@@ -7,8 +7,8 @@ export const getUser = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/user/get',
+      method: 'GET',
+      path: '/user/{userId}',
       protect: true,
     },
   })

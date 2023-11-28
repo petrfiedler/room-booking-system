@@ -7,7 +7,7 @@ export const createRoomBookingRequest = roomUserProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/room/booking/request',
+      path: '/room/booking',
       protect: true,
     },
   })

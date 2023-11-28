@@ -8,7 +8,7 @@ export const getBuilding = publicProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/building/get',
+      path: '/building/{buildingId}',
       protect: true,
     },
   })

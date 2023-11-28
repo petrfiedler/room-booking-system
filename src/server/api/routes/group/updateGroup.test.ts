@@ -5,6 +5,8 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from '@/env.mjs';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -42,4 +44,36 @@ test('Should not update griup if user is not administrator', async () => {
       name: 'New name',
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should update group by rest api', async () => {
+  const { groups } = await createTestPrismaData();
+
+  const response = await axios.put(
+    `http://localhost:3000/api/group/${groups[0]!.id}`,
+    {
+      name: 'NEW NAME',
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    id: groups[0]!.id,
+    name: 'NEW NAME',
+    parentGroupId: null,
+  });
+});
+
+test('Should not update group by rest api if unauthorized', async () => {
+  const { groups } = await createTestPrismaData();
+
+  await expect(() =>
+    axios.put(`http://localhost:3000/api/group/${groups[0]!.id}`, {
+      name: 'NEW NAME',
+    })
+  ).rejects.toThrow('Request failed with status code 401');
 });

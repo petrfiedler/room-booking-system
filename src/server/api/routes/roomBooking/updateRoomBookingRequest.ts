@@ -6,8 +6,8 @@ export const updateRoomBookingRequest = canEditBookingRequestProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/booking/update',
+      method: 'PUT',
+      path: '/room/booking/{roomBookingId}',
       protect: true,
     },
   })

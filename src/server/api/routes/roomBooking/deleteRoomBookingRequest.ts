@@ -6,8 +6,8 @@ export const deleteRoomBookingRequest = canEditBookingRequestProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/booking/delete',
+      method: 'DELETE',
+      path: '/room/{roomId}/booking/{roomBookingId}',
       protect: true,
     },
   })

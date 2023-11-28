@@ -8,8 +8,8 @@ export const resolveRoomBookingRequest = roomAdminProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/book/resolve',
+      method: 'PUT',
+      path: '/room/book/{roomBookingId}/resolve',
       protect: true,
     },
   })

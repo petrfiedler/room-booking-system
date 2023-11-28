@@ -6,6 +6,8 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from 'process';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -308,4 +310,38 @@ test('Should get rooms as admin with building filter', async () => {
       },
     ]
   `);
+});
+
+test('Should get rooms by rest api', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  const response = await axios.get(`http://localhost:3000/api/room`, {
+    headers: {
+      Authorization: `Bearer ${env.TEST_TOKEN}`,
+    },
+  });
+
+  const testResponse = response.data.map((room: any) => ({
+    id: room.id,
+    isPublic: room.isPublic,
+    name: room.name,
+  }));
+
+  expect(testResponse).toMatchObject(
+    rooms.map((room) => ({
+      id: room.id,
+      isPublic: room.isPublic,
+      name: room.name,
+    }))
+  );
+});
+
+test('Should get public rooms when unauthorized', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  const response = await axios.get(`http://localhost:3000/api/room`);
+
+  expect(response.data.length).toBe(1);
+
+  expect(response.data[0].id).toBe(rooms[3]!.id);
 });

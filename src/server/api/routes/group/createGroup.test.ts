@@ -5,6 +5,8 @@ import {
   createTestPrismaData,
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from 'process';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -40,4 +42,34 @@ test('Should not create new room if user is not administrator', async () => {
       name: 'Test',
     })
   ).rejects.toThrow(new TRPCError({ code: 'FORBIDDEN' }));
+});
+
+test('Should create new group by rest api', async () => {
+  await createTestPrismaData();
+
+  const response = await axios.post(
+    'http://localhost:3000/api/group',
+    {
+      name: 'Test',
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    name: 'Test',
+  });
+});
+
+test('Should not create group by rest api if unauthorized', async () => {
+  await createTestPrismaData();
+
+  await expect(() =>
+    axios.post(`http://localhost:3000/api/group`, {
+      name: 'NEW NAME',
+    })
+  ).rejects.toThrow('Request failed with status code 401');
 });

@@ -16,8 +16,8 @@ export const getRoomBookings = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/booking/get',
+      method: 'GET',
+      path: '/room/booking',
       protect: true,
     },
   })

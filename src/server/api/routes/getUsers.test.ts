@@ -14,7 +14,7 @@ test('Should get all users as authenticated non admin', async () => {
   const { users } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);
 
-  const usersResponse = (await caller.user.list({})).map((user) => ({
+  const usersResponse = (await caller.user.list()).map((user) => ({
     ...user,
     id: null,
   }));
@@ -53,7 +53,7 @@ test('Should get all users as non authenticated', async () => {
   await createTestPrismaData();
   const caller = createTrpcTestCaller();
 
-  const usersResponse = (await caller.user.list({})).map((user) => ({
+  const usersResponse = (await caller.user.list()).map((user) => ({
     ...user,
     id: null,
   }));

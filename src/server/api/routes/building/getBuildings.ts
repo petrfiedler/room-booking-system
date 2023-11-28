@@ -7,8 +7,8 @@ export const getBuildings = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/building/list',
+      method: 'GET',
+      path: '/building',
       protect: true,
     },
   })
@@ -17,10 +17,6 @@ export const getBuildings = publicProcedure
   .query(async ({ input, ctx }) => {
     const buildings = await ctx.prisma.building.findMany({
       where: {
-        id: {
-          in: input.ids?.in,
-          notIn: input.ids?.notIn,
-        },
         name: {
           search: input.name,
         },

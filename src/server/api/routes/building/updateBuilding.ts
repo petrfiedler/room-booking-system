@@ -6,8 +6,8 @@ export const updateBuilding = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/building/update',
+      method: 'PUT',
+      path: '/building/{buildingId}',
       protect: true,
     },
   })

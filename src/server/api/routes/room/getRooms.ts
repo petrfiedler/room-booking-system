@@ -16,8 +16,8 @@ export const getRooms = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/list',
+      method: 'GET',
+      path: '/room',
       protect: true,
     },
   })
@@ -37,10 +37,6 @@ export const getRooms = publicProcedure
   )
   .query(async ({ input, ctx }) => {
     const where = {
-      id: {
-        in: input.ids?.in,
-        notIn: input.ids?.notIn,
-      },
       name: {
         search: input.name,
       },
