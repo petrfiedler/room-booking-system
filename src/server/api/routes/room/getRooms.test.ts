@@ -1,0 +1,184 @@
+import { afterEach, expect, test } from 'vitest';
+import { prisma } from '@/server/prisma';
+import { createTrpcTestCaller } from '@/server/utils/createTrpcTestCaller';
+import { TRPCError } from '@trpc/server';
+import {
+  createTestPrismaData,
+  prismaTestCallerCleanup,
+} from '@/server/utils/createTestPrismaData';
+import axios from 'axios';
+import { env } from 'process';
+
+afterEach(async () => {
+  await prismaTestCallerCleanup();
+});
+
+test('Should get all rooms as authenticated admin', async () => {
+  const { users, rooms } = await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[0]);
+
+  const roomsResponse = await caller.room.list({});
+
+  for (const room of roomsResponse) {
+    expect(room).toMatchObject(
+      rooms.find((roomTemplate) => roomTemplate.id === room.id)!
+    );
+  }
+});
+
+test('Should get all public rooms as non authenticated', async () => {
+  await createTestPrismaData();
+  const caller = createTrpcTestCaller();
+
+  const roomsResponse = await caller.room.list({});
+
+  expect(roomsResponse).toMatchObject([
+    {
+      isPublic: true,
+      name: 'room 4',
+    },
+  ]);
+});
+
+test('Should not get private rooms as non authenticated with private filter', async () => {
+  const caller = createTrpcTestCaller();
+
+  await expect(() =>
+    caller.room.list({
+      isPublic: false,
+    })
+  ).rejects.toThrow(new TRPCError({ code: 'UNAUTHORIZED' }));
+});
+
+test('Should get private rooms that belongs to user as authenticated with private filter', async () => {
+  const { users, rooms } = await createTestPrismaData();
+
+  await prisma.roomOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      roomId: rooms[1]!.id,
+    },
+  });
+
+  const caller = createTrpcTestCaller(users[1]!);
+
+  const roomsResponse = await caller.room.list({
+    isPublic: false,
+  });
+
+  expect(roomsResponse).toMatchObject([
+    {
+      isPublic: false,
+      name: 'room 2',
+    },
+  ]);
+});
+
+test('Should get private rooms that belongs to user as admin with private filter', async () => {
+  const { users, rooms } = await createTestPrismaData();
+
+  await prisma.roomOnUser.create({
+    data: {
+      roomId: rooms[1]!.id,
+      userId: users[1]!.id,
+      isAdministrator: true,
+    },
+  });
+
+  const caller = createTrpcTestCaller(users[1]);
+
+  const roomsResponse = await caller.room.list({
+    isPublic: false,
+  });
+
+  expect(roomsResponse).toMatchObject([
+    {
+      isPublic: false,
+      name: 'room 2',
+    },
+  ]);
+});
+
+test('Should get rooms as admin with name filter', async () => {
+  const { users, rooms } = await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[0]);
+
+  const roomsResponse = await caller.room.list({
+    name: 'room',
+  });
+
+  for (const room of roomsResponse) {
+    expect(room).toMatchObject(
+      rooms.find((roomTemplate) => roomTemplate.id === room.id)!
+    );
+  }
+});
+
+test('Should get rooms as admin with building filter', async () => {
+  const { users, buildings } = await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[0]);
+
+  const rooms = await caller.room.list({
+    building: buildings[0]!.id,
+  });
+
+  const roomsFromAnotherBuilding = await caller.room.list({
+    building: buildings[1]!.id,
+  });
+
+  expect(rooms).toMatchObject([
+    {
+      isPublic: false,
+      name: 'room 1',
+    },
+    {
+      isPublic: false,
+      name: 'room 2',
+    },
+  ]);
+
+  expect(roomsFromAnotherBuilding).toMatchObject([
+    {
+      isPublic: false,
+      name: 'room 3',
+    },
+    {
+      isPublic: true,
+      name: 'room 4',
+    },
+  ]);
+});
+
+test('Should get rooms by rest api', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  const response = await axios.get(`http://localhost:3000/api/room`, {
+    headers: {
+      Authorization: `Bearer ${env.TEST_TOKEN}`,
+    },
+  });
+
+  const testResponse = response.data.map((room: any) => ({
+    id: room.id,
+    isPublic: room.isPublic,
+    name: room.name,
+  }));
+
+  expect(testResponse).toMatchObject(
+    rooms.map((room) => ({
+      id: room.id,
+      isPublic: room.isPublic,
+      name: room.name,
+    }))
+  );
+});
+
+test('Should get public rooms when unauthorized', async () => {
+  const { rooms } = await createTestPrismaData();
+
+  const response = await axios.get(`http://localhost:3000/api/room`);
+
+  expect(response.data.length).toBe(1);
+
+  expect(response.data[0].id).toBe(rooms[3]!.id);
+});

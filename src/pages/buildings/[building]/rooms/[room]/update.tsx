@@ -51,7 +51,7 @@ const UpdateRoom = () => {
       name: roomQuery.data?.name ?? undefined,
       isPublic: roomQuery.data?.isPublic ?? false,
       building: roomQuery.data?.buildingId,
-      group: roomQuery.data?.group?.id ?? null,
+      group: roomQuery.data?.groupId ?? null,
     },
     validate: toFormikValidate(updateRoomSchema),
     validateOnMount: true,

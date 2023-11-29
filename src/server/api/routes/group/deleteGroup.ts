@@ -6,8 +6,8 @@ export const deleteGroup = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/group/delete',
+      method: 'DELETE',
+      path: '/group/{groupId}',
       protect: true,
     },
   })

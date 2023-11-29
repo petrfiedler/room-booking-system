@@ -1,4 +1,4 @@
-import { initTRPC } from '@trpc/server';
+import { TRPCError, initTRPC } from '@trpc/server';
 import { type CreateNextContextOptions } from '@trpc/server/adapters/next';
 import { type Session } from 'next-auth';
 import superjson from 'superjson';
@@ -8,14 +8,15 @@ import { OpenApiMeta } from 'trpc-openapi';
 import { getServerAuthSession } from '@/server/auth';
 import { prisma } from '@/server/prisma';
 import type { NextApiRequest, NextApiResponse } from 'next';
+import { JWT, getToken } from 'next-auth/jwt';
 
 type CreateContextOptions = {
   req: NextApiRequest;
   res: NextApiResponse;
-  session: Session | null;
+  session: { user: JWT } | null;
 };
 
-const createInnerTRPCContext = (opts: CreateContextOptions) => {
+export const createInnerTRPCContext = (opts: CreateContextOptions) => {
   return {
     req: opts.req,
     res: opts.res,
@@ -28,12 +29,16 @@ const createInnerTRPCContext = (opts: CreateContextOptions) => {
 export const createTRPCContext = async (opts: CreateNextContextOptions) => {
   const { req, res } = opts;
 
-  const session = await getServerAuthSession({ req, res });
+  const token = await getToken({ req });
 
   return createInnerTRPCContext({
     req,
     res,
-    session,
+    session: token
+      ? {
+          user: token,
+        }
+      : null,
   });
 };
 

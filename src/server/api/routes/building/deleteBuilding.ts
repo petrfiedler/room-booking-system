@@ -6,8 +6,8 @@ export const deleteBuilding = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/building/delete',
+      method: 'DELETE',
+      path: '/building/{buildingId}',
       protect: true,
     },
   })

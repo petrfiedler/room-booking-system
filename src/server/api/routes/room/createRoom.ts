@@ -7,7 +7,7 @@ export const createRoom = administratorProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/room/create',
+      path: '/room',
       protect: true,
     },
   })
@@ -23,25 +23,6 @@ export const createRoom = administratorProcedure
             id: input.building,
           },
         },
-        ...(input.group
-          ? {
-              group: {
-                connect: {
-                  id: input.group,
-                },
-              },
-            }
-          : {}),
-        ...(input.administrator
-          ? {
-              users: {
-                create: {
-                  userId: input.administrator,
-                  isAdministrator: true,
-                },
-              },
-            }
-          : {}),
       },
     });
 

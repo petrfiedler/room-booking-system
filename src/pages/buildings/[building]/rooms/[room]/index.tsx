@@ -33,6 +33,21 @@ const Room = () => {
     { enabled: !!groupId }
   );
 
+  const roomBookingsQuery = api.room.booking.list.useQuery(
+    { roomId },
+    { enabled: !!roomId }
+  );
+
+  const usersQuery = api.user.list.useQuery({ roomId });
+
+  const updateRoomMutation = api.room.update.useMutation();
+
+  const updateRoomBookingMutation = api.room.booking.update.useMutation();
+
+  const deleteRoomBookingMutation = api.room.booking.delete.useMutation();
+
+  const resolveRoomBookingMutation = api.room.booking.resolve.useMutation();
+
   return (
     <Main
       isLoading={roomQuery.isFetching || buildingQuery.isFetching}
@@ -85,15 +100,103 @@ const Room = () => {
 
           <ContentSection>
             <h2>Rezervace</h2>
-            {session?.user && (
-              <Button
-                href={`/buildings/${buildingId}/rooms/${roomId}/bookings/create`}
-              >
-                <BiCalendarCheck />
-                Rezervovat místnost
-              </Button>
-            )}
-            <RoomBookingList roomId={roomId} />
+            <Button
+              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/create`}
+            >
+              <BiCalendarCheck />
+              Rezervovat místnost
+            </Button>
+          </ContentSection>
+          <ContentSection appearance="buttons">
+            <Button
+              onClick={() =>
+                updateRoomMutation.mutate({
+                  roomId,
+                  name: 'Test private',
+                  isPublic: false,
+                })
+              }
+            >
+              Edit to non-public
+            </Button>
+
+            <Button
+              onClick={() =>
+                updateRoomMutation.mutate({
+                  roomId,
+                  name: 'Test public',
+                  isPublic: true,
+                })
+              }
+            >
+              Edit to public
+            </Button>
+
+            <h2>Room bookings...</h2>
+            <ul>
+              {roomBookingsQuery.data?.map((booking) => {
+                const roomBookingUser = usersQuery.data?.find(
+                  (user) => user.id === booking.userId
+                );
+
+                return (
+                  <li key={booking.id}>
+                    <div>user: {roomBookingUser?.email}</div>
+                    <div>from: {booking.bookFrom.toISOString()}</div>
+                    <div>to: {booking.bookTo.toISOString()}</div>
+                    <div>state: {booking.state}</div>
+                    <Button
+                      onClick={() =>
+                        updateRoomBookingMutation.mutate({
+                          roomBookingId: booking.id,
+                          dateTo: new Date(
+                            new Date().getTime() + 2 * 60 * 60 * 1000
+                          ), // +2 hour
+                        })
+                      }
+                    >
+                      update room booking
+                    </Button>
+                    <Button
+                      onClick={() =>
+                        deleteRoomBookingMutation.mutate({
+                          roomBookingId: booking.id,
+                        })
+                      }
+                    >
+                      delete
+                    </Button>
+                    <div>
+                      resolve:
+                      {session?.user.isAdministrator && (
+                        <div>
+                          <Button
+                            onClick={() =>
+                              resolveRoomBookingMutation.mutate({
+                                roomBookingId: booking.id,
+                                accept: true,
+                              })
+                            }
+                          >
+                            Mark as confirmed
+                          </Button>
+                          <Button
+                            onClick={() =>
+                              resolveRoomBookingMutation.mutate({
+                                roomBookingId: booking.id,
+                                accept: false,
+                              })
+                            }
+                          >
+                            Mark as declined
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
           </ContentSection>
         </>
       )}

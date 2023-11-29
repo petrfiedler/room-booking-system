@@ -27,17 +27,13 @@ export const credentialsSignInSchema = z.object({
 /**
  * USER
  */
-export const getUsersSchema = z.object({
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
+export const getUserSchema = z.object({
+  userId: z.string(),
 });
 
-export const getUserSchema = z.object({
-  userId: z.string().optional(),
+export const getUsersSchema = z.object({
+  roomId: z.string().optional(),
+  groupId: z.string().optional(),
 });
 
 /**
@@ -45,12 +41,6 @@ export const getUserSchema = z.object({
  */
 export const getRoomsSchema = z.object({
   building: z.string().optional(),
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
   isPublic: z.boolean().optional(),
   name: z.string().optional(),
   isFreeFromDate: z.date().optional(),
@@ -59,34 +49,12 @@ export const getRoomsSchema = z.object({
 
 export const getRoomSchema = z.object({
   roomId: z.string(),
-  booking: z
-    .object({
-      from: z
-        .object({
-          gte: z.date().optional(),
-          lte: z.date().optional(),
-        })
-        .optional(),
-      to: z
-        .object({
-          gte: z.date().optional(),
-          lte: z.date().optional(),
-        })
-        .optional(),
-      skip: z.number().optional(),
-      take: z.number().optional(),
-      orderBy: z.enum(['from', 'to']).optional(),
-      orderMethod: z.enum(['asc', 'desc']).optional(),
-    })
-    .optional(),
 });
 
 export const createRoomSchema = z.object({
   building: z.string(),
   name: z.string().min(4),
   isPublic: z.boolean().optional(),
-  group: z.string().optional(),
-  administrator: z.string().optional(),
 });
 
 export const updateRoomSchema = z.object({
@@ -129,12 +97,6 @@ export const removeRoomAdministratorSchema = z.object({
  * GROUP
  */
 export const getGroupsSchema = z.object({
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
   name: z.string().optional(),
 });
 
@@ -212,35 +174,15 @@ export const createRoomBookingRequestSchema = z.object({
   dateFrom: z.date(),
   dateTo: z.date(),
 });
-/*.superRefine(({ dateFrom, dateTo }, ctx) => {
-    if (dateFrom.getTime() >= dateTo.getTime()) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'dateFrom is greater or equal compared to dateTo',
-        path: ['dateFrom'],
-      });
-    }
-
-    if (dateFrom.getTime() <= Date.now()) {
-      ctx.addIssue({
-        code: 'custom',
-        message: 'dateFrom is in the past',
-        path: ['dateFrom'],
-      });
-    }
-  });*/
 
 export const updateRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),
-  roomId: z.string(), // must be required, because of the middleware checking permissions!
-  userId: z.string().optional(),
   dateFrom: z.date().optional(),
   dateTo: z.date().optional(),
 });
 
 export const deleteRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),
-  roomId: z.string(), // must be required, because of the middleware checking permissions!
 });
 
 export const resolveRoomBookingRequestSchema = z.object({
@@ -253,26 +195,12 @@ export const getRoomBookingRequestSchema = z.object({
 });
 
 export const getRoomBookingsSchema = z.object({
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  userIds: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  roomIds: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
-  dateFrom: z.date(),
-  dateTo: z.date(),
+  roomId: z.string(),
+  userId: z.string().optional(),
+  fromIsGte: z.date().optional(),
+  toIsGte: z.date().optional(),
+  skip: z.number().optional(),
+  take: z.number().optional(),
 });
 
 /**
@@ -297,11 +225,5 @@ export const getBuildingSchema = z.object({
 });
 
 export const getBuildingsSchema = z.object({
-  ids: z
-    .object({
-      in: z.array(z.string()).optional(),
-      notIn: z.array(z.string()).optional(),
-    })
-    .optional(),
   name: z.string().optional(),
 });

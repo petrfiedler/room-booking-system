@@ -11,6 +11,17 @@ import { credentialsSignUpSchema, credentialsSignInSchema } from '@/validation';
 import GitHubProvider from 'next-auth/providers/github';
 import { env } from '@/env.mjs';
 import { hash, compare } from 'bcrypt';
+import { DefaultJWT } from 'next-auth/jwt';
+
+declare module 'next-auth/jwt' {
+  interface JWT extends DefaultJWT {
+    id: string;
+    emailVerified: Date | null;
+    isAdministrator: boolean;
+    // ...other properties
+    // role: UserRole;
+  }
+}
 
 declare module 'next-auth' {
   interface Session extends DefaultSession {

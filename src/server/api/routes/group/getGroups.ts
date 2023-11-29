@@ -11,8 +11,8 @@ export const getGroups = authedProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/group/list',
+      method: 'GET',
+      path: '/group',
       protect: true,
     },
   })
@@ -30,10 +30,6 @@ export const getGroups = authedProcedure
     if (ctx.session.user.isAdministrator)
       return ctx.prisma.group.findMany({
         where: {
-          id: {
-            in: input.ids?.in,
-            notIn: input.ids?.notIn,
-          },
           name: {
             search: input.name,
           },
@@ -47,10 +43,6 @@ export const getGroups = authedProcedure
 
     return ctx.prisma.group.findMany({
       where: {
-        id: {
-          in: input.ids?.in,
-          notIn: input.ids?.notIn,
-        },
         name: {
           search: input.name,
         },

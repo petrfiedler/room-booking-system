@@ -6,11 +6,12 @@ export const myRoomBookings = authedProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
+      method: 'GET',
       path: '/room/booking/my',
       protect: true,
     },
   })
+  .input(z.void())
   .output(z.array(RoomBookingSchema))
   .query(async ({ ctx }) => {
     const myRoomBookings = await ctx.prisma.roomBooking.findMany({

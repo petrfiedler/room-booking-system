@@ -6,8 +6,8 @@ export const deleteRoom = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/delete',
+      method: 'DELETE',
+      path: '/room/{roomId}',
       protect: true,
     },
   })

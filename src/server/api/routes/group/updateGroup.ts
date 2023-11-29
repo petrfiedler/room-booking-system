@@ -9,8 +9,8 @@ export const updateGroup = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/group/update',
+      method: 'PUT',
+      path: '/group/{groupId}',
       protect: true,
     },
   })

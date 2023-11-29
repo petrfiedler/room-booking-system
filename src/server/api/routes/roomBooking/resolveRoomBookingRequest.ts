@@ -1,15 +1,15 @@
 import { resolveRoomBookingRequestSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { RoomBookingState } from '@prisma/client';
-import { roomAdminProcedure } from '../../procedures/roomAdminProcedure';
 import { TRPCError } from '@trpc/server';
+import { canResolveRoomBookingRequest } from '../../procedures/canResolveRoomBookingRequest';
 
-export const resolveRoomBookingRequest = roomAdminProcedure
+export const resolveRoomBookingRequest = canResolveRoomBookingRequest
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/book/resolve',
+      method: 'PUT',
+      path: '/room/book/{roomBookingId}/resolve',
       protect: true,
     },
   })
@@ -28,6 +28,31 @@ export const resolveRoomBookingRequest = roomAdminProcedure
       throw new TRPCError({
         code: 'BAD_REQUEST',
         message: 'Room booking request was already resolved.',
+      });
+
+    if (input.accept)
+      await ctx.prisma.roomBooking.updateMany({
+        where: {
+          roomId: roomBooking.roomId,
+          id: {
+            not: input.roomBookingId,
+          },
+          NOT: {
+            OR: [
+              {
+                bookFrom: {
+                  gte: roomBooking.bookTo,
+                },
+                bookTo: {
+                  lte: roomBooking.bookFrom,
+                },
+              },
+            ],
+          },
+        },
+        data: {
+          state: RoomBookingState.DECLINED,
+        },
       });
 
     return await ctx.prisma.roomBooking.update({

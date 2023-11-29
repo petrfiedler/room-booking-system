@@ -20,7 +20,7 @@ export const UserScalarFieldEnumSchema = z.enum(['id','name','email','password',
 
 export const VerificationTokenScalarFieldEnumSchema = z.enum(['identifier','token','expires']);
 
-export const RoomScalarFieldEnumSchema = z.enum(['id','name','groupId','buildingId','isPublic','createdAt','updatedAt']);
+export const RoomScalarFieldEnumSchema = z.enum(['id','name','groupId','buildingId','isPublic','isLocked','createdAt','updatedAt']);
 
 export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','isAdministrator','createdAt','updatedAt']);
 
@@ -138,6 +138,7 @@ export const RoomSchema = z.object({
   groupId: z.string().nullable(),
   buildingId: z.string(),
   isPublic: z.boolean(),
+  isLocked: z.boolean(),
   createdAt: z.date(),
   updatedAt: z.date(),
 })

@@ -1,26 +1,48 @@
 import { z } from 'zod';
 import { UserSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
-import { getUsersSchema } from '../../../validation';
+import { publicProcedure } from '../procedures/publicProcedure';
+import { getUsersSchema } from '@/validation';
 
-export const getUsers = authedProcedure
+export const getUsers = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/users/list',
+      method: 'GET',
+      path: '/users',
       protect: true,
     },
   })
   .input(getUsersSchema)
-  .output(z.array(UserSchema))
+  .output(z.array(UserSchema.omit({ password: true })))
   .query(async ({ input, ctx }) => {
     const users = await ctx.prisma.user.findMany({
       where: {
-        id: {
-          in: input.ids?.in,
-          notIn: input.ids?.notIn,
-        },
+        ...(input.roomId
+          ? {
+              rooms: {
+                some: {
+                  roomId: input.roomId,
+                },
+              },
+            }
+          : {}),
+        ...(input.groupId
+          ? {
+              groups: {
+                some: {
+                  groupId: input.groupId,
+                },
+              },
+            }
+          : {}),
+      },
+      select: {
+        id: true,
+        name: true,
+        email: true,
+        emailVerified: true,
+        isAdministrator: true,
+        image: true,
       },
     });
 

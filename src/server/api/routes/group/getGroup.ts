@@ -12,8 +12,8 @@ export const getGroup = authedProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/group/get',
+      method: 'GET',
+      path: '/group/{groupId}',
       protect: true,
     },
   })

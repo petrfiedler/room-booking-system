@@ -16,31 +16,15 @@ export const getRooms = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/list',
+      method: 'GET',
+      path: '/room',
       protect: true,
     },
   })
   .input(getRoomsSchema)
-  .output(
-    z.array(
-      RoomSchema.extend({
-        group: z.union([GroupSchema, z.null()]),
-        bookings: z.array(
-          RoomBookingSchema.extend({
-            user: UserSchema,
-          })
-        ),
-        users: z.array(RoomOnUserSchema),
-      })
-    )
-  )
+  .output(z.array(RoomSchema))
   .query(async ({ input, ctx }) => {
     const where = {
-      id: {
-        in: input.ids?.in,
-        notIn: input.ids?.notIn,
-      },
       name: {
         search: input.name,
       },
@@ -61,16 +45,6 @@ export const getRooms = publicProcedure
       },
     } satisfies Prisma.RoomWhereInput;
 
-    const include = {
-      group: true,
-      users: true,
-      bookings: {
-        include: {
-          user: true,
-        },
-      },
-    } satisfies Prisma.RoomInclude;
-
     if (!ctx.session && input.isPublic === false)
       throw new TRPCError({ code: 'UNAUTHORIZED' });
 
@@ -80,7 +54,6 @@ export const getRooms = publicProcedure
           ...where,
           isPublic: true,
         },
-        include,
       });
 
       return publicOnlyRooms;
@@ -88,7 +61,6 @@ export const getRooms = publicProcedure
 
     const anyRooms = await ctx.prisma.room.findMany({
       where,
-      include,
     });
 
     if (ctx.session?.user.isAdministrator) return anyRooms;

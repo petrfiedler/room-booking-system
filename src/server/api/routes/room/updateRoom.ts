@@ -8,8 +8,8 @@ export const updateRoom = administratorProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/room/update',
+      method: 'PUT',
+      path: '/room/{roomId}',
       protect: true,
     },
   })

@@ -7,7 +7,7 @@ export const createGroup = administratorProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/group/create',
+      path: '/group',
       protect: true,
     },
   })

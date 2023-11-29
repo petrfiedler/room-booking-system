@@ -1,28 +1,28 @@
 import { TRPCError } from '@trpc/server';
 import { getUserSchema } from '@/validation';
 import { UserSchema } from 'prisma/generated/zod';
-import { authedProcedure } from '../procedures/authedProcedure';
+import { publicProcedure } from '../procedures/publicProcedure';
 
-export const getUser = authedProcedure
+export const getUser = publicProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'POST',
-      path: '/user/get',
+      method: 'GET',
+      path: '/user/{userId}',
       protect: true,
     },
   })
   .input(getUserSchema)
   .output(UserSchema)
   .query(async ({ input, ctx }) => {
-    const group = await ctx.prisma.user.findUnique({
+    const user = await ctx.prisma.user.findUnique({
       where: {
         id: input.userId,
       },
     });
 
-    if (!group)
-      throw new TRPCError({ code: 'NOT_FOUND', message: 'Group not found.' });
+    if (!user)
+      throw new TRPCError({ code: 'NOT_FOUND', message: 'User not found.' });
 
-    return group;
+    return user;
   });

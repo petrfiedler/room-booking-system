@@ -7,7 +7,7 @@ export const createBuilding = administratorProcedure
     openapi: {
       enabled: true,
       method: 'POST',
-      path: '/building/create',
+      path: '/building',
       protect: true,
     },
   })
