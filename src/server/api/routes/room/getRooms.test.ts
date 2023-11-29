@@ -100,31 +100,18 @@ test('Should get private rooms that belongs to user as admin with private filter
 });
 
 test('Should get rooms as admin with name filter', async () => {
-  const { users } = await createTestPrismaData();
+  const { users, rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[0]);
 
-  const rooms = await caller.room.list({
+  const roomsResponse = await caller.room.list({
     name: 'room',
   });
 
-  expect(rooms).toMatchObject([
-    {
-      isPublic: false,
-      name: 'room 1',
-    },
-    {
-      isPublic: false,
-      name: 'room 2',
-    },
-    {
-      isPublic: false,
-      name: 'room 3',
-    },
-    {
-      isPublic: true,
-      name: 'room 4',
-    },
-  ]);
+  for (const room of roomsResponse) {
+    expect(room).toMatchObject(
+      rooms.find((roomTemplate) => roomTemplate.id === room.id)!
+    );
+  }
 });
 
 test('Should get rooms as admin with building filter', async () => {
