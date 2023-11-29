@@ -23,15 +23,6 @@ export const createRoom = administratorProcedure
             id: input.building,
           },
         },
-        ...(input.group
-          ? {
-              group: {
-                connect: {
-                  id: input.group,
-                },
-              },
-            }
-          : {}),
       },
     });
 

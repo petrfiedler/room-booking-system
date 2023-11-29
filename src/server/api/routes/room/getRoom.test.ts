@@ -17,25 +17,15 @@ test('Should get room as authenticated admin', async () => {
   const { users, rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[0]);
 
-  const {
-    id: _roomId,
-    buildingId,
-    createdAt,
-    updatedAt,
-    ...roomResponse
-  } = await caller.room.get({
+  const roomResponse = await caller.room.get({
     roomId: rooms[0]!.id,
   });
 
-  expect(roomResponse).toMatchInlineSnapshot(`
-    {
-      "group": null,
-      "groupId": null,
-      "isPublic": false,
-      "name": "room 1",
-      "users": [],
-    }
-  `);
+  expect(roomResponse).toMatchObject({
+    isPublic: false,
+    isLocked: false,
+    name: 'room 1',
+  });
 });
 
 test('Should not get room that does not exists', async () => {
@@ -94,17 +84,9 @@ test('Should get room as authenticated non admin but in room', async () => {
   });
 
   expect(roomResponse).toMatchObject({
-    group: null,
     groupId: null,
     isPublic: false,
     name: 'room 2',
-    users: [
-      {
-        isAdministrator: false,
-        roomId: rooms[1]!.id,
-        userId: users[1]!.id,
-      },
-    ],
   });
 });
 
@@ -132,17 +114,10 @@ test('Should get room as authenticated non admin but admin in room', async () =>
   });
 
   expect(roomResponse).toMatchObject({
-    group: null,
     groupId: null,
     isPublic: false,
     name: 'room 2',
-    users: [
-      {
-        isAdministrator: true,
-        roomId: rooms[1]!.id,
-        userId: users[1]!.id,
-      },
-    ],
+    isLocked: false,
   });
 });
 
@@ -330,12 +305,9 @@ test('Should get room by rest api', async () => {
 
   expect(response.data).toMatchObject({
     buildingId: buildings[0]!.id,
-    group: null,
-    groupId: null,
     id: rooms[0]!.id,
     isPublic: false,
     name: 'room 1',
-    users: [],
   });
 });
 

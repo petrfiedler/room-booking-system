@@ -21,17 +21,12 @@ test('Should create room as as authenticated admin', async () => {
     name: 'Test',
   });
 
-  const {
-    id: _roomId,
-    createdAt: _createdAt,
-    updatedAt: _updatedAt,
-    ...roomResponse
-  } = await caller.room.create({
+  const roomResponse = await caller.room.create({
     name: 'Test',
     building: building.id,
   });
 
-  expect(roomResponse).toStrictEqual({
+  expect(roomResponse).toMatchObject({
     buildingId: building.id,
     groupId: null,
     isPublic: false,
@@ -47,21 +42,17 @@ test('Should create room as as authenticated admin', async () => {
     name: 'Test',
   });
 
-  const {
-    id: _roomId,
-    createdAt: _createdAt,
-    updatedAt: _updatedAt,
-    ...roomResponse
-  } = await caller.room.create({
+  const roomResponse = await caller.room.create({
     name: 'Test',
     building: building.id,
   });
 
-  expect(roomResponse).toStrictEqual({
+  expect(roomResponse).toMatchObject({
     buildingId: building.id,
     groupId: null,
     isPublic: false,
     name: 'Test',
+    isLocked: false,
   });
 });
 
@@ -95,7 +86,7 @@ test('Should not create room by rest api if unauthorized', async () => {
   await expect(() =>
     axios.post(`http://localhost:3000/api/room`, {
       name: 'NEW NAME',
-      buildingId: buildings[0]!.id,
+      building: buildings[0]!.id,
     })
   ).rejects.toThrow('Request failed with status code 401');
 });

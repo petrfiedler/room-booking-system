@@ -31,6 +31,11 @@ export const getUserSchema = z.object({
   userId: z.string(),
 });
 
+export const getUsersSchema = z.object({
+  roomId: z.string().optional(),
+  groupId: z.string().optional(),
+});
+
 /**
  * ROOM
  */
@@ -50,7 +55,6 @@ export const createRoomSchema = z.object({
   building: z.string(),
   name: z.string().min(4),
   isPublic: z.boolean().optional(),
-  group: z.string().optional(),
 });
 
 export const updateRoomSchema = z.object({

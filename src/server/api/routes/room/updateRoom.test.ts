@@ -27,7 +27,7 @@ test('Should update room as as authenticated admin', async () => {
     isPublic: true,
   });
 
-  expect(roomResponse).toStrictEqual({
+  expect(roomResponse).toMatchObject({
     buildingId: buildings[0]!.id,
     groupId: null,
     isPublic: true,
@@ -50,10 +50,11 @@ test('Should update room as authenticated admin with building change', async () 
     building: buildings[2]!.id,
   });
 
-  expect(roomResponse).toStrictEqual({
+  expect(roomResponse).toMatchObject({
     buildingId: buildings[2]!.id,
     groupId: null,
     isPublic: false,
+    isLocked: false,
     name: 'Test',
   });
 });
