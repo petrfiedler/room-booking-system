@@ -1,7 +1,6 @@
 import { afterEach, expect, test } from 'vitest';
 import { TRPCError } from '@trpc/server';
 import { createTrpcTestCaller } from '@/server/utils/createTrpcTestCaller';
-import { prisma } from '@/server/prisma';
 import {
   createTestPrismaData,
   prismaTestCallerCleanup,

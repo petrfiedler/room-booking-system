@@ -1,9 +1,9 @@
 import { getRoomBookingsSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { z } from 'zod';
-import { roomUserProcedure } from '../../procedures/roomUserProcedure';
+import { roomUserProcedureUserIdCanAny } from '../../procedures/roomUserProcedure';
 
-export const getRoomBookings = roomUserProcedure
+export const getRoomBookingRequests = roomUserProcedureUserIdCanAny
   .meta({
     openapi: {
       enabled: true,

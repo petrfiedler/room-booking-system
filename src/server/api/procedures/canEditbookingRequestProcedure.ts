@@ -25,8 +25,6 @@ export const canEditBookingRequestProcedure = authedProcedure
     )
       throw new TRPCError({
         code: 'FORBIDDEN',
-        message:
-          'Delete room booking for another user can only room or group administrator.',
       });
 
     return next();

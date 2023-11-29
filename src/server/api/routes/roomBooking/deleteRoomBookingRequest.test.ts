@@ -16,7 +16,6 @@ test('Should delete room booking as authenticated admin', async () => {
   const caller = createTrpcTestCaller(users[0]);
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -33,7 +32,6 @@ test('Should delete room booking for another user as authenticated admin', async
   const caller = createTrpcTestCaller(users[0]);
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[1]!.id,
     roomBookingId: roomBookings[2]!.id,
   });
 
@@ -50,7 +48,6 @@ test('Should delete room booking that owns user as authenticated', async () => {
   const caller = createTrpcTestCaller(users[1]);
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[1]!.id,
     roomBookingId: roomBookings[2]!.id,
   });
 
@@ -68,14 +65,11 @@ test('Should not delete room booking that owns another user as authenticated', a
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });
@@ -93,7 +87,6 @@ test('Should delete room booking that owns another user as authenticated admin o
   });
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -131,7 +124,6 @@ test('Should delete room booking that owns another user as authenticated admin o
   });
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -170,7 +162,6 @@ test('Should delete room booking that owns another user as authenticated admin o
   });
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -209,7 +200,6 @@ test('Should delete room booking that owns another user as authenticated admin o
   });
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -254,7 +244,6 @@ test('Should delete room booking that owns another user as authenticated admin o
   });
 
   const roomBooking = await caller.room.booking.delete({
-    roomId: rooms[0]!.id,
     roomBookingId: roomBookings[0]!.id,
   });
 
@@ -279,14 +268,11 @@ test('Should not delete room booking that owns another user as authenticated in 
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });
@@ -317,14 +303,11 @@ test('Should not delete room booking that owns another user as authenticated use
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });
@@ -356,14 +339,11 @@ test('Should not delete room booking that owns another user as authenticated use
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });
@@ -395,14 +375,11 @@ test('Should not delete room booking that owns another user as authenticated use
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });
@@ -440,14 +417,11 @@ test('Should not delete room booking that owns another user as authenticated use
 
   await expect(() =>
     caller.room.booking.delete({
-      roomId: rooms[0]!.id,
       roomBookingId: roomBookings[0]!.id,
     })
   ).rejects.toThrow(
     new TRPCError({
       code: 'FORBIDDEN',
-      message:
-        'Delete room booking for another user can only room or group administrator.',
     })
   );
 });

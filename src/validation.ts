@@ -173,15 +173,12 @@ export const createRoomBookingRequestSchema = z.object({
 
 export const updateRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),
-  roomId: z.string(), // must be required, because of the middleware checking permissions!
-  userId: z.string().optional(),
   dateFrom: z.date().optional(),
   dateTo: z.date().optional(),
 });
 
 export const deleteRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),
-  roomId: z.string(), // must be required, because of the middleware checking permissions!
 });
 
 export const resolveRoomBookingRequestSchema = z.object({

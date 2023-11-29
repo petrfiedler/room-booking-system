@@ -7,7 +7,7 @@ export const deleteRoomBookingRequest = canEditBookingRequestProcedure
     openapi: {
       enabled: true,
       method: 'DELETE',
-      path: '/room/{roomId}/booking/{roomBookingId}',
+      path: '/room/booking/{roomBookingId}',
       protect: true,
     },
   })
