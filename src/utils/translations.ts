@@ -7,6 +7,8 @@ const errorMessages: Dictionary = {
   'String must contain at least 4 character(s)':
     '%s musí obsahovat alespoň 4 znaky',
   'Expected date, received null': 'zadejte datum a čas',
+  'End date must be after start date': 'časy musí následovat po sobě',
+  'Start date must not be in the past': 'čas nesmí být v minulosti',
 };
 
 const defaultErrorMessage = 'něco se pokazilo';

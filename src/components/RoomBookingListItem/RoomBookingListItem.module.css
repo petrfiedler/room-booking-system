@@ -27,6 +27,13 @@
   white-space: nowrap;
 }
 
+.dateRange::after {
+  content: '-';
+  display: block;
+  grid-row: 1;
+  grid-column: 2;
+}
+
 .dateRange > :last-child {
   justify-self: flex-end;
 }

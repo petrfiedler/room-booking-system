@@ -9,14 +9,10 @@ type RoomBookingListProps = {
 
 export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
   const fromDateFilter = useRef(new Date());
-  const roomQuery = api.room.get.useQuery(
+  const roomBookingsQuery = api.room.booking.list.useQuery(
     {
       roomId,
-      booking: {
-        to: { gte: fromDateFilter.current },
-        orderBy: 'from',
-        orderMethod: 'asc',
-      },
+      toIsGte: fromDateFilter.current,
     },
     { enabled: !!roomId }
   );
@@ -24,11 +20,11 @@ export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
   return (
     <>
       <ul className={styles.list}>
-        {roomQuery.data?.bookings.map((booking) => (
+        {roomBookingsQuery.data?.map((booking) => (
           <RoomBookingListItem booking={booking} key={booking.id} />
         ))}
       </ul>
-      {roomQuery.data?.bookings.length === 0 && (
+      {roomBookingsQuery.data?.length === 0 && (
         <section className={styles.noBookings}>žádné budoucí rezervace</section>
       )}
     </>

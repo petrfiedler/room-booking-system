@@ -10,15 +10,17 @@ import { BiCheck, BiX } from 'react-icons/bi';
 import { ProfilePicture } from '../ProfilePicture';
 
 type RoomBookingListItemProps = {
-  booking: inferRouterOutputs<AppRouter>['room']['get']['bookings'][number];
+  booking: inferRouterOutputs<AppRouter>['room']['booking']['list'][number];
 };
 
 export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
   const { data: session } = useSession();
-  const roomId = booking.roomId;
-  const updateRoomBookingMutation = api.room.booking.update.useMutation();
-  const deleteRoomBookingMutation = api.room.booking.delete.useMutation();
   const resolveRoomBookingMutation = api.room.booking.resolve.useMutation();
+
+  const userQuery = api.user.get.useQuery(
+    { userId: booking.userId },
+    { enabled: !!booking.userId }
+  );
 
   const isWaiting = booking.state === 'WAITING';
   const isAccepted = booking.state === 'ACCEPTED';
@@ -34,13 +36,12 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
     >
       <section className={styles.dateRange}>
         <article>{getDateTimeString(booking.bookFrom)}</article>
-        <article>-</article>
         <article>{getDateTimeString(booking.bookTo)}</article>
       </section>
 
       <section className={styles.userInfo}>
-        <ProfilePicture userId={booking.user.id} />
-        {booking.user.name || booking.user.email}
+        <ProfilePicture userId={userQuery.data?.id} />
+        {userQuery.data?.name || userQuery.data?.email}
       </section>
 
       {!isAccepted && (
@@ -50,7 +51,6 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
               <Button
                 onClick={() =>
                   resolveRoomBookingMutation.mutate({
-                    roomId,
                     roomBookingId: booking.id,
                     accept: true,
                   })
@@ -64,7 +64,6 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
               <Button
                 onClick={() =>
                   resolveRoomBookingMutation.mutate({
-                    roomId,
                     roomBookingId: booking.id,
                     accept: false,
                   })
@@ -84,57 +83,6 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
           )}
         </section>
       )}
-      {/* <div>user: {booking.user.email}</div>
-      <div>from: {booking.bookFrom.toISOString()}</div>
-      <div>to: {booking.bookTo.toISOString()}</div>
-      <div>state: {booking.state}</div>
-      <Button
-        onClick={() =>
-          updateRoomBookingMutation.mutate({
-            roomBookingId: booking.id,
-            roomId: roomId, // must be required, because of the middleware checking permissions!
-            dateTo: new Date(new Date().getTime() + 2 * 60 * 60 * 1000), // +2 hour
-          })
-        }
-      >
-        update room booking
-      </Button>
-      <Button
-        onClick={() =>
-          deleteRoomBookingMutation.mutate({
-            roomBookingId: booking.id,
-            roomId: roomId, // must be required, because of the middleware checking permissions!
-          })
-        }
-      >
-        delete
-      </Button>
-      {session?.user.isAdministrator && (
-        <div>
-          <Button
-            onClick={() =>
-              resolveRoomBookingMutation.mutate({
-                roomId,
-                roomBookingId: booking.id,
-                accept: true,
-              })
-            }
-          >
-            Mark as confirmed
-          </Button>
-          <Button
-            onClick={() =>
-              resolveRoomBookingMutation.mutate({
-                roomId,
-                roomBookingId: booking.id,
-                accept: false,
-              })
-            }
-          >
-            Mark as declined
-          </Button>
-        </div>
-      )} */}
     </li>
   );
 };

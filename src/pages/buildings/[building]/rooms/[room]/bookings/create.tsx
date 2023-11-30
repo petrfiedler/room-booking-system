@@ -27,10 +27,34 @@ const CreateBooking = () => {
 
   const roomQuery = api.room.get.useQuery({ roomId });
 
+  const refinedValidationSchema = createRoomBookingRequestSchema.superRefine(
+    ({ dateFrom, dateTo }, ctx) => {
+      if (dateFrom >= dateTo) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'End date must be after start date',
+          path: ['dateTo'],
+        });
+      }
+
+      if (dateFrom < DateTime.now().toJSDate()) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'Start date must not be in the past',
+          path: ['dateFrom'],
+        });
+      }
+    }
+  );
+
   const createRoomMutation = api.room.booking.create.useMutation({
     onSuccess: () => router.push(`/buildings/${buildingId}/rooms/${roomId}`),
-    onError: () => {
-      setErrorMessage('něco se pokazilo');
+    onError: (e) => {
+      if (e.data?.httpStatus === 400) {
+        setErrorMessage('místnost je v daném čase již zabraná');
+      } else {
+        setErrorMessage('něco se pokazilo');
+      }
       formik.setSubmitting(false);
     },
   });
@@ -39,10 +63,10 @@ const CreateBooking = () => {
     initialValues: {
       roomId: roomId,
       userId: session?.user?.id,
-      dateFrom: DateTime.now().toJSDate(),
-      dateTo: DateTime.now().plus({ hours: 1 }).toJSDate(),
+      dateFrom: DateTime.now().plus({ hours: 1 }).toJSDate(),
+      dateTo: DateTime.now().plus({ hours: 2 }).toJSDate(),
     },
-    validate: toFormikValidate(createRoomBookingRequestSchema),
+    validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
     onSubmit: (values) => createRoomMutation.mutate(values),
   });
