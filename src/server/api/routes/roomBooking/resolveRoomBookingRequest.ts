@@ -37,18 +37,16 @@ export const resolveRoomBookingRequest = canResolveRoomBookingRequest
           id: {
             not: input.roomBookingId,
           },
-          NOT: {
-            OR: [
-              {
-                bookFrom: {
-                  gte: roomBooking.bookTo,
-                },
-                bookTo: {
-                  lte: roomBooking.bookFrom,
-                },
+          AND: [
+            {
+              bookFrom: {
+                gte: roomBooking.bookTo,
               },
-            ],
-          },
+              bookTo: {
+                lte: roomBooking.bookFrom,
+              },
+            },
+          ],
         },
         data: {
           state: RoomBookingState.DECLINED,

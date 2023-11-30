@@ -27,18 +27,16 @@ export const createRoomBookingRequest =
           where: {
             roomId: input.roomId,
             state: RoomBookingState.ACCEPTED,
-            NOT: {
-              OR: [
-                {
-                  bookFrom: {
-                    gte: input.dateTo,
-                  },
-                  bookTo: {
-                    lte: input.dateFrom,
-                  },
+            AND: [
+              {
+                bookFrom: {
+                  lt: input.dateTo,
                 },
-              ],
-            },
+                bookTo: {
+                  gt: input.dateFrom,
+                },
+              },
+            ],
           },
         });
 
