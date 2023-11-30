@@ -60,14 +60,7 @@
 }
 
 .userInfo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
   margin-left: 5vw;
-}
-
-.userInfo > figure {
-  --size: 2rem;
 }
 
 .listItem.declined .userInfo img {

@@ -5,6 +5,8 @@ import { ContentSection } from '@/components/ContentSection';
 import { Button } from '@/components/Button';
 import { BiTrash, BiPencil } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
+import { GroupUserList } from '@/components/GroupUserList';
+import { BiPlusCircle } from 'react-icons/bi';
 
 const Group = () => {
   const { data: session } = useSession();
@@ -29,162 +31,33 @@ const Group = () => {
     >
       {groupQuery.data && (
         <>
-          <h1>{groupQuery.data.name}</h1>
-          {session?.user?.isAdministrator && (
-            <ContentSection appearance="buttons">
-              <Button appearance="secondary" href={`/groups/${groupId}/delete`}>
-                <BiTrash />
-                Odstranit skupinu
+          <header>
+            <h1>{groupQuery.data.name}</h1>
+            {session?.user?.isAdministrator && (
+              <ContentSection appearance="buttons">
+                <Button
+                  appearance="secondary"
+                  href={`/groups/${groupId}/delete`}
+                >
+                  <BiTrash />
+                  Odstranit skupinu
+                </Button>
+                <Button href={`/groups/${groupId}/update`}>
+                  <BiPencil />
+                  Upravit skupinu
+                </Button>
+              </ContentSection>
+            )}
+          </header>
+          <ContentSection>
+            <h2>Uživatelé skupiny</h2>
+            {session?.user?.isAdministrator && (
+              <Button href={`/groups/${groupId}/add-user`}>
+                <BiPlusCircle />
+                přidat uživatele
               </Button>
-              <Button href={`/groups/${groupId}/update`}>
-                <BiPencil />
-                Upravit skupinu
-              </Button>
-            </ContentSection>
-          )}
-          <ContentSection>{JSON.stringify(groupQuery.data)}</ContentSection>
-          <ContentSection appearance="buttons">
-            <Button
-              onClick={() => {
-                deleteGroupMutation.mutate({
-                  groupId,
-                });
-              }}
-            >
-              Delete group
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  name: 'Updated name',
-                });
-              }}
-            >
-              update group name
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  groupChildren: [
-                    ...(groupQuery.data?.groupChildren ?? []).map(
-                      (groupChild) => groupChild.id
-                    ),
-                    'clovc9jj4003fz3bhyz6cxw97',
-                  ],
-                });
-              }}
-            >
-              add child
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  groupChildren: (groupQuery.data?.groupChildren ?? [])
-                    .filter((group) => group.id !== 'clovc9jj4003fz3bhyz6cxw97')
-                    .map((groupChild) => groupChild.id),
-                });
-              }}
-            >
-              remove child
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  users: [
-                    ...(groupQuery.data?.users ?? []),
-                    {
-                      userId: 'clou6f6wb0009z3ck3k8wu62m',
-                    },
-                  ],
-                });
-              }}
-            >
-              add user
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  users: (groupQuery.data?.users ?? []).map((user) => ({
-                    ...user,
-                    isAdministrator:
-                      user.userId === 'clou6f6wb0009z3ck3k8wu62m'
-                        ? true
-                        : user.isAdministrator,
-                  })),
-                });
-              }}
-            >
-              promote to admin user
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  users: (groupQuery.data?.users ?? []).map((user) => ({
-                    ...user,
-                    isAdministrator:
-                      user.userId === 'clou6f6wb0009z3ck3k8wu62m'
-                        ? false
-                        : user.isAdministrator,
-                  })),
-                });
-              }}
-            >
-              down to pleb user
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  users: [
-                    ...(groupQuery.data?.users ?? []).filter(
-                      (user) => user.userId !== 'clou6f6wb0009z3ck3k8wu62m'
-                    ),
-                  ],
-                });
-              }}
-            >
-              remove user
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  rooms: [
-                    ...(groupQuery.data?.rooms ?? []).map((room) => room.id),
-                    'clov99j4s0007z3bhp0tsm9ns',
-                  ],
-                });
-              }}
-            >
-              add room
-            </Button>
-
-            <Button
-              onClick={() => {
-                updateGroupMutation.mutate({
-                  groupId,
-                  rooms: [...(groupQuery.data?.rooms ?? [])]
-                    .filter((room) => room.id !== 'clov99j4s0007z3bhp0tsm9ns')
-                    .map((room) => room.id),
-                });
-              }}
-            >
-              remove room
-            </Button>
+            )}
+            <GroupUserList groupId={groupId} />
           </ContentSection>
         </>
       )}

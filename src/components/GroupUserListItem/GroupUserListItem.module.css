@@ -1,0 +1,27 @@
+.listItem {
+  display: flex;
+  align-items: center;
+  border-bottom: 0.1rem solid var(--color-grey-medium);
+  min-height: 5rem;
+  padding: 1rem 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.buttons {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.administrator {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--color-secondary-dark);
+}

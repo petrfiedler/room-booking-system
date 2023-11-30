@@ -7,7 +7,7 @@ import { useSession } from 'next-auth/react';
 import { getDateTimeString } from '@/utils/dateUtils';
 import classNames from 'classnames';
 import { BiCheck, BiX } from 'react-icons/bi';
-import { ProfilePicture } from '../ProfilePicture';
+import { UserInfo } from '@/components/UserInfo';
 
 type RoomBookingListItemProps = {
   booking: inferRouterOutputs<AppRouter>['room']['booking']['list'][number];
@@ -40,8 +40,7 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
       </section>
 
       <section className={styles.userInfo}>
-        <ProfilePicture userId={userQuery.data?.id} />
-        {userQuery.data?.name || userQuery.data?.email}
+        <UserInfo userId={booking.userId} />
       </section>
 
       {!isAccepted && (

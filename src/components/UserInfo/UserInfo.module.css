@@ -1,0 +1,9 @@
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.userInfo figure {
+  --size: 2rem;
+}
