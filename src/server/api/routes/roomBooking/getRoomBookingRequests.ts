@@ -26,6 +26,9 @@ export const getRoomBookingRequests = roomUserProcedureUserIdCanAny
           gte: input.toIsGte,
         },
       },
+      orderBy: {
+        bookFrom: 'asc',
+      },
       take: input.take,
       skip: input.skip,
     });
