@@ -17,10 +17,6 @@ const Building = () => {
     { enabled: !!buildingId }
   );
 
-  const deleteBuildingMutation = api.building.delete.useMutation({
-    onSuccess: () => router.push('/buildings'),
-  });
-
   return (
     <Main
       isLoading={buildingQuery.isFetching}
@@ -50,18 +46,6 @@ const Building = () => {
           </header>
           <ContentSection appearance="bare">
             <RoomList buildingId={buildingId} />
-          </ContentSection>
-
-          <ContentSection appearance="buttons">
-            <Button
-              onClick={() => {
-                deleteBuildingMutation.mutate({
-                  buildingId,
-                });
-              }}
-            >
-              Smazat budovu
-            </Button>
           </ContentSection>
         </>
       )}
