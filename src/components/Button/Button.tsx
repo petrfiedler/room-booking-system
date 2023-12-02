@@ -18,7 +18,8 @@ type ButtonProps = {
     | 'signin'
     | 'github'
     | 'decline'
-    | 'accept';
+    | 'accept'
+    | 'loadmore';
 } & ChildrenProps &
   ClassNameProps;
 
@@ -47,6 +48,7 @@ export const Button = ({
           [styles.github!]: appearance === 'github',
           [styles.decline!]: appearance === 'decline',
           [styles.accept!]: appearance === 'accept',
+          [styles.loadmore!]: appearance === 'loadmore',
         }
       )}
       onClick={onClick}

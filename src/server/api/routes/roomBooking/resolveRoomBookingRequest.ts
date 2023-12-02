@@ -40,10 +40,10 @@ export const resolveRoomBookingRequest = canResolveRoomBookingRequest
           AND: [
             {
               bookFrom: {
-                gte: roomBooking.bookTo,
+                lt: roomBooking.bookTo,
               },
               bookTo: {
-                lte: roomBooking.bookFrom,
+                gt: roomBooking.bookFrom,
               },
             },
           ],

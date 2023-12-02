@@ -81,3 +81,15 @@
 .button.decline:hover {
   background: var(--color-danger-dark);
 }
+
+.button.loadmore {
+  background: transparent;
+  color: var(--color-secondary);
+  width: 100%;
+}
+
+.button.loadmore:hover {
+  background: transparent;
+  color: var(--color-secondary);
+  text-decoration: underline;
+}
