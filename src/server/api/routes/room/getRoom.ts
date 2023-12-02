@@ -3,6 +3,8 @@ import { getRoomSchema } from '@/validation';
 import { RoomSchema } from 'prisma/generated/zod';
 import { publicProcedure } from '../../procedures/publicProcedure';
 import { getInferiorRooms } from '@/server/utils/getInferiorRooms';
+import { RoomOnUserSchema } from 'prisma/generated/zod';
+import { z } from 'zod';
 
 export const getRoom = publicProcedure
   .meta({
@@ -14,11 +16,18 @@ export const getRoom = publicProcedure
     },
   })
   .input(getRoomSchema)
-  .output(RoomSchema)
+  .output(
+    RoomSchema.extend({
+      users: z.array(RoomOnUserSchema),
+    })
+  )
   .query(async ({ input, ctx }) => {
     const room = await ctx.prisma.room.findFirst({
       where: {
         id: input.roomId,
+      },
+      include: {
+        users: true,
       },
     });
 

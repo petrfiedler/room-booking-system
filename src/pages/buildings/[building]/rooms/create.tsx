@@ -27,12 +27,6 @@ const CreateRoom = () => {
     label: group.name,
   }));
 
-  const userListQuery = api.user.list.useQuery({});
-  const userOptions = userListQuery.data?.map((user) => ({
-    value: user.id,
-    label: user.name || user.email || user.id,
-  }));
-
   const createRoomMutation = api.room.create.useMutation({
     onSuccess: (data) =>
       router.push(`/buildings/${buildingId}/rooms/${data.id}`),
@@ -53,15 +47,8 @@ const CreateRoom = () => {
     <Main
       appearance="highlight"
       title="Vytvořit místnost"
-      isLoading={
-        groupListQuery.isFetching ||
-        userListQuery.isFetching ||
-        formik.isSubmitting
-      }
-      error={
-        groupListQuery.failureReason?.data?.httpStatus ||
-        userListQuery.failureReason?.data?.httpStatus
-      }
+      isLoading={groupListQuery.isFetching || formik.isSubmitting}
+      error={groupListQuery.failureReason?.data?.httpStatus}
     >
       <ContentSection appearance="form">
         <h1>Vytvořit místnost</h1>
@@ -70,7 +57,6 @@ const CreateRoom = () => {
           <Form>
             <TextField type="text" name="name" label="Název místnosti" />
             <Select options={groupOptions} name="group" label="Skupina" />
-            <Select options={userOptions} name="userId" label="Správce" />
             <Checkbox label="veřejná místnost" name="isPublic" />
 
             <ErrorMessage message={errorMessage} />

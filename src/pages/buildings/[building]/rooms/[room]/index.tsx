@@ -10,9 +10,11 @@ import {
   BiGroup,
   BiMaleFemale,
   BiCalendarCheck,
+  BiPlusCircle,
 } from 'react-icons/bi';
 import Link from 'next/link';
 import { RoomBookingList } from '@/components/RoomBookingList';
+import { RoomUserList } from '@/components/RoomUserList';
 
 const Room = () => {
   const { data: session } = useSession();
@@ -92,6 +94,19 @@ const Room = () => {
               Rezervovat místnost
             </Button>
             <RoomBookingList roomId={roomId} />
+          </ContentSection>
+
+          <ContentSection>
+            <h2>Uživatelé místnosti</h2>
+            {session?.user?.isAdministrator && (
+              <Button
+                href={`/buildings/${buildingId}/rooms/${roomId}/add-user`}
+              >
+                <BiPlusCircle />
+                přidat uživatele
+              </Button>
+            )}
+            <RoomUserList roomId={roomId} />
           </ContentSection>
         </>
       )}
