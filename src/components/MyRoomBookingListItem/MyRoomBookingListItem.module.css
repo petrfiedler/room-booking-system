@@ -1,0 +1,115 @@
+.listItem {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  border-bottom: 0.1rem solid var(--color-grey-medium);
+  min-height: 5rem;
+  padding: 1.5rem 0;
+  gap: 1rem;
+  --color: var(--color-black);
+  color: var(--color);
+}
+
+.listItem.waiting {
+  --color: var(--color-grey-dark);
+}
+
+.listItem.declined.declined {
+  --color: var(--color-grey-dark);
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.listItem > section > a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid transparent;
+  width: fit-content;
+}
+
+.listItem > section > a:hover {
+  border-color: var(--color);
+}
+
+.listItem > .dateRange {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 22rem;
+  white-space: nowrap;
+}
+
+.listItem > .dateRange::after {
+  content: '-';
+  display: block;
+  grid-row: 1;
+  grid-column: 2;
+}
+
+.listItem > .dateRange > :last-child {
+  justify-self: flex-end;
+}
+
+.listItem.declined > .dateRange {
+  text-decoration: line-through;
+}
+
+.bookingOptions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  align-items: center;
+}
+.declinedMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-danger);
+  text-decoration: none;
+}
+
+.acceptedMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-success);
+  text-decoration: none;
+}
+
+.waitingMessage {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+@media screen and (max-width: 1500px) {
+  .listItem {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  .bookingOptions {
+    grid-column: 1 / span 4;
+    justify-content: flex-start;
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .listItem {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dateRange {
+    grid-column: 1 / span 2;
+  }
+
+  .bookingOptions {
+    grid-row: 3;
+    grid-column: 1 / span 2;
+    justify-content: flex-start;
+  }
+}

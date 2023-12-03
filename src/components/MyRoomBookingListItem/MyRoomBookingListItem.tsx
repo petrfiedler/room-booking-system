@@ -1,0 +1,83 @@
+import styles from './MyRoomBookingListItem.module.css';
+import { inferRouterOutputs } from '@trpc/server';
+import { type AppRouter } from '@/server/api/root';
+import { api } from '@/utils/api';
+import { Button } from '@/components/Button';
+import { useSession } from 'next-auth/react';
+import { getDateTimeString } from '@/utils/dateUtils';
+import classNames from 'classnames';
+import { BiCheck, BiX, BiTime, BiDoorOpen, BiBuilding } from 'react-icons/bi';
+import { UserInfo } from '@/components/UserInfo';
+import Link from 'next/link';
+
+type MyRoomBookingListItemProps = {
+  booking: inferRouterOutputs<AppRouter>['room']['booking']['list'][number];
+};
+
+export const MyRoomBookingListItem = ({
+  booking,
+}: MyRoomBookingListItemProps) => {
+  const roomId = booking.roomId as string;
+  const roomQuery = api.room.get.useQuery(
+    { roomId: roomId },
+    { enabled: !!roomId }
+  );
+
+  const buildingId = roomQuery?.data?.buildingId as string;
+
+  const buildingQuery = api.building.get.useQuery(
+    { buildingId },
+    { enabled: !!buildingId }
+  );
+
+  const isWaiting = booking.state === 'WAITING';
+  const isAccepted = booking.state === 'ACCEPTED';
+  const isDeclined = booking.state === 'DECLINED';
+
+  return (
+    <li
+      className={classNames(styles.listItem, {
+        [styles.waiting!]: isWaiting,
+        [styles.accepted!]: isAccepted,
+        [styles.declined!]: isDeclined,
+      })}
+    >
+      <section className={styles.dateRange}>
+        <article>{getDateTimeString(booking.bookFrom)}</article>
+        <article>{getDateTimeString(booking.bookTo)}</article>
+      </section>
+      <section>
+        <Link href={`/buildings/${buildingId}/rooms/${roomId}`}>
+          <BiDoorOpen />
+          {roomQuery?.data?.name}
+        </Link>
+      </section>
+      <section>
+        <Link href={`/buildings/${buildingId}`}>
+          <BiBuilding />
+          {buildingQuery?.data?.name}
+        </Link>
+      </section>
+      <section className={styles.bookingOptions}>
+        {isDeclined && (
+          <span className={styles.declinedMessage}>
+            <BiX />
+            Zamítnuto
+          </span>
+        )}
+        {isAccepted && (
+          <span className={styles.acceptedMessage}>
+            <BiCheck />
+            Potvrzeno
+          </span>
+        )}
+        {isWaiting && (
+          <span className={styles.waitingMessage}>
+            <BiTime />
+            Čeká na potvrzení
+          </span>
+        )}
+      </section>
+    </li>
+  );
+};

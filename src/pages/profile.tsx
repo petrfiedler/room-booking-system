@@ -5,7 +5,7 @@ import { signOut, useSession } from 'next-auth/react';
 import { requireAuth } from '@/acl/requireAuth';
 import { ContentSection } from '@/components/ContentSection';
 import { BiPencil, BiLogOut } from 'react-icons/bi';
-import { api } from '@/utils/api';
+import { MyRoomBookingList } from '@/components/MyRoomBookingList';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
@@ -13,8 +13,6 @@ export const getServerSideProps = requireAuth({
 
 const Profile = () => {
   const { data: session } = useSession();
-
-  const myRoomBookingsQuery = api.user.me.room.bookings.useQuery();
 
   return (
     <>
@@ -42,7 +40,7 @@ const Profile = () => {
         <ContentSection>
           <h2>Moje rezervace</h2>
 
-          {JSON.stringify(myRoomBookingsQuery.data)}
+          <MyRoomBookingList />
         </ContentSection>
       </Main>
     </>
