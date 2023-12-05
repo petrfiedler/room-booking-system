@@ -63,3 +63,17 @@
 .content > header > ul > a:hover > li {
   border-color: var(--color-primary);
 }
+
+.content > header > p {
+  color: var(--color-primary);
+  margin-bottom: 0.5rem;
+}
+
+.content > header > p > a {
+  color: var(--color-secondary);
+}
+
+.content > header > p > a:hover {
+  color: var(--color-secondary);
+  text-decoration: underline;
+}

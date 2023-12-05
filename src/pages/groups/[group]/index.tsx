@@ -7,6 +7,7 @@ import { BiTrash, BiPencil } from 'react-icons/bi';
 import { useSession } from 'next-auth/react';
 import { GroupUserList } from '@/components/GroupUserList';
 import { BiPlusCircle } from 'react-icons/bi';
+import Link from 'next/link';
 
 const Group = () => {
   const { data: session } = useSession();
@@ -17,11 +18,12 @@ const Group = () => {
     { enabled: !!groupId }
   );
 
-  const deleteGroupMutation = api.group.delete.useMutation({
-    onSuccess: () => router.push('/groups'),
-  });
+  const parentGroupId = groupQuery?.data?.parentGroupId as string;
 
-  const updateGroupMutation = api.group.update.useMutation();
+  const parentGroupQuery = api.group.get.useQuery(
+    { groupId: parentGroupId },
+    { enabled: !!parentGroupId }
+  );
 
   return (
     <Main
@@ -33,6 +35,14 @@ const Group = () => {
         <>
           <header>
             <h1>{groupQuery.data.name}</h1>
+            {parentGroupQuery?.data && (
+              <p>
+                patří pod skupinu{' '}
+                <Link href={`/groups/${parentGroupId}`}>
+                  {parentGroupQuery.data.name}
+                </Link>
+              </p>
+            )}
             {session?.user?.isAdministrator && (
               <ContentSection appearance="buttons">
                 <Button
