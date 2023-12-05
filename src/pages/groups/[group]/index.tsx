@@ -8,6 +8,7 @@ import { useSession } from 'next-auth/react';
 import { GroupUserList } from '@/components/GroupUserList';
 import { BiPlusCircle } from 'react-icons/bi';
 import Link from 'next/link';
+import { GroupChildrenTree } from '@/components/GroupChildrenTree';
 
 const Group = () => {
   const { data: session } = useSession();
@@ -35,6 +36,7 @@ const Group = () => {
         <>
           <header>
             <h1>{groupQuery.data.name}</h1>
+
             {parentGroupQuery?.data && (
               <p>
                 patří pod skupinu{' '}
@@ -43,6 +45,7 @@ const Group = () => {
                 </Link>
               </p>
             )}
+
             {session?.user?.isAdministrator && (
               <ContentSection appearance="buttons">
                 <Button
@@ -59,6 +62,7 @@ const Group = () => {
               </ContentSection>
             )}
           </header>
+
           <ContentSection>
             <h2>Uživatelé skupiny</h2>
             {session?.user?.isAdministrator && (
@@ -68,6 +72,11 @@ const Group = () => {
               </Button>
             )}
             <GroupUserList groupId={groupId} />
+          </ContentSection>
+
+          <ContentSection>
+            <h2>Podskupiny</h2>
+            <GroupChildrenTree />
           </ContentSection>
         </>
       )}

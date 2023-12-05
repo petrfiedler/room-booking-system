@@ -1,0 +1,24 @@
+.groupName {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1.5rem 1fr;
+  margin: 1rem 0;
+}
+
+.groupName > a {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.groupName > a:hover {
+  text-decoration: underline;
+}
+
+.openingIndicator {
+  cursor: pointer;
+  font-size: 1.2rem;
+}
+
+.childrenList {
+  margin-left: 2rem;
+}
