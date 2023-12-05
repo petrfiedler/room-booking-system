@@ -18,7 +18,7 @@ export const getServerSideProps = requireAuth({
   redirect: '/signin',
 });
 
-const CreateBooking = () => {
+const CreateRoomBooking = () => {
   const { data: session } = useSession();
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
@@ -47,7 +47,7 @@ const CreateBooking = () => {
     }
   );
 
-  const createRoomMutation = api.room.booking.create.useMutation({
+  const createRoomBookingMutation = api.room.booking.create.useMutation({
     onSuccess: () => router.push(`/buildings/${buildingId}/rooms/${roomId}`),
     onError: (e) => {
       if (e.data?.httpStatus === 400) {
@@ -68,13 +68,13 @@ const CreateBooking = () => {
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
-    onSubmit: (values) => createRoomMutation.mutate(values),
+    onSubmit: (values) => createRoomBookingMutation.mutate(values),
   });
 
   return (
     <Main
       appearance="highlight"
-      title="Vytvořit místnost"
+      title={`Rezervovat místnost ${roomQuery.data?.name}`}
       isLoading={roomQuery.isFetching || formik.isSubmitting}
       error={roomQuery.failureReason?.data?.httpStatus}
     >
@@ -103,4 +103,4 @@ const CreateBooking = () => {
   );
 };
 
-export default CreateBooking;
+export default CreateRoomBooking;

@@ -6,7 +6,14 @@ import { Button } from '@/components/Button';
 import { useSession } from 'next-auth/react';
 import { getDateTimeString } from '@/utils/dateUtils';
 import classNames from 'classnames';
-import { BiCheck, BiX, BiTime, BiDoorOpen, BiBuilding } from 'react-icons/bi';
+import {
+  BiCheck,
+  BiX,
+  BiTime,
+  BiDoorOpen,
+  BiBuilding,
+  BiPencil,
+} from 'react-icons/bi';
 import { UserInfo } from '@/components/UserInfo';
 import Link from 'next/link';
 
@@ -72,10 +79,18 @@ export const MyRoomBookingListItem = ({
           </span>
         )}
         {isWaiting && (
-          <span className={styles.waitingMessage}>
-            <BiTime />
-            Čeká na potvrzení
-          </span>
+          <>
+            <span className={styles.waitingMessage}>
+              <BiTime />
+              Nepotvrzeno
+            </span>
+            <Button
+              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/update`}
+            >
+              <BiPencil />
+              Upravit
+            </Button>
+          </>
         )}
       </section>
     </li>

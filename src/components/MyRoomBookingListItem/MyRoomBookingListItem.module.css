@@ -4,7 +4,7 @@
   grid-template-columns: 2fr 1fr 1fr 1fr;
   border-bottom: 0.1rem solid var(--color-grey-medium);
   min-height: 5rem;
-  padding: 1.5rem 0;
+  padding: 0.5rem 0;
   gap: 1rem;
   --color: var(--color-black);
   color: var(--color);
@@ -90,6 +90,7 @@
 @media screen and (max-width: 1500px) {
   .listItem {
     grid-template-columns: 2fr 1fr 1fr;
+    padding: 1.5rem 0;
   }
 
   .bookingOptions {
