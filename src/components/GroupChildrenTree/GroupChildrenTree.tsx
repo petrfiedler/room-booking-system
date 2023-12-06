@@ -8,6 +8,7 @@ export const GroupChildrenTree = () => {
   const groupId = router.query.group as string;
 
   const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
+
   return (
     <>
       {groupQuery.data?.groupChildren?.length ? (

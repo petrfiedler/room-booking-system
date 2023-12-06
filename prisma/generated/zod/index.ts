@@ -26,6 +26,8 @@ export const RoomOnUserScalarFieldEnumSchema = z.enum(['id','userId','roomId','i
 
 export const RoomBookingScalarFieldEnumSchema = z.enum(['id','userId','roomId','bookFrom','bookTo','state','createdAt','updatedAt']);
 
+export const RoomBookingVisitorScalarFieldEnumSchema = z.enum(['id','roomBookingId','userId']);
+
 export const GroupScalarFieldEnumSchema = z.enum(['id','name','parentGroupId','createdAt','updatedAt']);
 
 export const GroupOnUserScalarFieldEnumSchema = z.enum(['id','userId','groupId','isAdministrator','createdAt','updatedAt']);
@@ -51,6 +53,8 @@ export const RoomOrderByRelevanceFieldEnumSchema = z.enum(['id','name','groupId'
 export const RoomOnUserOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
 
 export const RoomBookingOrderByRelevanceFieldEnumSchema = z.enum(['id','userId','roomId']);
+
+export const RoomBookingVisitorOrderByRelevanceFieldEnumSchema = z.enum(['id','roomBookingId','userId']);
 
 export const GroupOrderByRelevanceFieldEnumSchema = z.enum(['id','name','parentGroupId']);
 
@@ -176,6 +180,18 @@ export const RoomBookingSchema = z.object({
 })
 
 export type RoomBooking = z.infer<typeof RoomBookingSchema>
+
+/////////////////////////////////////////
+// ROOM BOOKING VISITOR SCHEMA
+/////////////////////////////////////////
+
+export const RoomBookingVisitorSchema = z.object({
+  id: z.string(),
+  roomBookingId: z.string(),
+  userId: z.string(),
+})
+
+export type RoomBookingVisitor = z.infer<typeof RoomBookingVisitorSchema>
 
 /////////////////////////////////////////
 // GROUP SCHEMA

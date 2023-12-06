@@ -19,10 +19,10 @@ const Group = () => {
     { enabled: !!groupId }
   );
 
-  const parentGroupId = groupQuery?.data?.parentGroupId as string;
+  const parentGroupId = groupQuery?.data?.parentGroupId;
 
   const parentGroupQuery = api.group.get.useQuery(
-    { groupId: parentGroupId },
+    { groupId: parentGroupId! },
     { enabled: !!parentGroupId }
   );
 

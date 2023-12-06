@@ -34,6 +34,26 @@ export const updateRoomBookingRequest = canEditBookingRequestProcedure
       )
         throw new TRPCError({ code: 'BAD_REQUEST' });
 
+    if (input.visitors) {
+      await ctx.prisma.$transaction(
+        input.visitors.map((visitor) =>
+          ctx.prisma.roomBookingVisitor.upsert({
+            where: {
+              roomBookingId_userId: {
+                roomBookingId: input.roomBookingId,
+                userId: visitor,
+              },
+            },
+            create: {
+              roomBookingId: input.roomBookingId,
+              userId: visitor,
+            },
+            update: {},
+          })
+        )
+      );
+    }
+
     const roomBooking = await ctx.prisma.roomBooking.update({
       where: {
         id: input.roomBookingId,
@@ -41,6 +61,17 @@ export const updateRoomBookingRequest = canEditBookingRequestProcedure
       data: {
         bookFrom: input.dateFrom,
         bookTo: input.dateTo,
+        ...(input.visitors
+          ? {
+              roomBookingVisitors: {
+                deleteMany: {
+                  userId: {
+                    notIn: input.visitors,
+                  },
+                },
+              },
+            }
+          : {}),
       },
     });
 

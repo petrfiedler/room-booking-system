@@ -16,7 +16,7 @@ export const AccountInfo = () => {
     <ul
       className={styles.accountInfo}
       onClick={() => {
-        router.push('/profile');
+        router.push('/');
         closeSideNav();
       }}
       onMouseEnter={() => setDropdownVisible(true)}

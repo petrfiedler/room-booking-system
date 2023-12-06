@@ -1,9 +1,28 @@
 import { getRoomBookingsSchema } from '@/validation';
 import { RoomBookingSchema } from 'prisma/generated/zod';
 import { z } from 'zod';
-import { roomUserProcedureUserIdCanAny } from '../../procedures/roomUserProcedure';
+import { authedProcedure } from '../../procedures/authedProcedure';
+import { isUserInRoom } from '../../authentication/isUserInRoom';
+import { TRPCError } from '@trpc/server';
 
-export const getRoomBookingRequests = roomUserProcedureUserIdCanAny
+export const getRoomBookingRequests = authedProcedure
+  .input(
+    z.object({ roomId: z.string().optional(), userId: z.string().optional() })
+  )
+  .use(async ({ input, ctx, next }) => {
+    if (input.userId === ctx.session.user.id) return next();
+
+    if (!input.roomId) throw new TRPCError({ code: 'FORBIDDEN' });
+
+    const userInRoom = await isUserInRoom({
+      room: { id: input.roomId },
+      user: ctx.session.user,
+    });
+
+    if (!userInRoom) throw new TRPCError({ code: 'FORBIDDEN' });
+
+    return next();
+  })
   .meta({
     openapi: {
       enabled: true,

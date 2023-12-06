@@ -179,6 +179,7 @@ export const updateRoomBookingRequestSchema = z.object({
   roomBookingId: z.string(),
   dateFrom: z.date().optional(),
   dateTo: z.date().optional(),
+  visitors: z.array(z.string()).optional(),
 });
 
 export const deleteRoomBookingRequestSchema = z.object({
@@ -195,7 +196,7 @@ export const getRoomBookingRequestSchema = z.object({
 });
 
 export const getRoomBookingsSchema = z.object({
-  roomId: z.string(),
+  roomId: z.string().optional(),
   userId: z.string().optional(),
   fromIsGte: z.date().optional(),
   toIsGte: z.date().optional(),

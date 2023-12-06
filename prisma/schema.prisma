@@ -51,18 +51,19 @@ model Session {
 }
 
 model User {
-    id              String        @id @default(cuid())
-    name            String?
-    email           String?       @unique
-    password        String?
-    emailVerified   DateTime?
-    image           String?
-    isAdministrator Boolean       @default(false)
-    accounts        Account[]
-    sessions        Session[]
-    rooms           RoomOnUser[]
-    groups          GroupOnUser[]
-    roomBookings    RoomBooking[]
+    id                   String               @id @default(cuid())
+    name                 String?
+    email                String?              @unique
+    password             String?
+    emailVerified        DateTime?
+    image                String?
+    isAdministrator      Boolean              @default(false)
+    accounts             Account[]
+    sessions             Session[]
+    rooms                RoomOnUser[]
+    groups               GroupOnUser[]
+    roomBookings         RoomBooking[]
+    roomBookingsVisitors RoomBookingVisitor[]
 }
 
 model VerificationToken {
@@ -102,16 +103,27 @@ model RoomOnUser {
 }
 
 model RoomBooking {
-    id        String           @id @default(cuid())
-    user      User             @relation(fields: [userId], references: [id], onDelete: Cascade)
-    userId    String
-    room      Room             @relation(fields: [roomId], references: [id], onDelete: Cascade)
-    roomId    String
-    bookFrom  DateTime
-    bookTo    DateTime
-    state     RoomBookingState @default(WAITING)
-    createdAt DateTime         @default(now())
-    updatedAt DateTime         @updatedAt
+    id                  String               @id @default(cuid())
+    user                User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+    userId              String
+    room                Room                 @relation(fields: [roomId], references: [id], onDelete: Cascade)
+    roomId              String
+    bookFrom            DateTime
+    bookTo              DateTime
+    state               RoomBookingState     @default(WAITING)
+    createdAt           DateTime             @default(now())
+    updatedAt           DateTime             @updatedAt
+    roomBookingVisitors RoomBookingVisitor[]
+}
+
+model RoomBookingVisitor {
+    id            String      @id @default(cuid())
+    roomBooking   RoomBooking @relation(fields: [roomBookingId], references: [id])
+    roomBookingId String
+    user          User        @relation(fields: [userId], references: [id])
+    userId        String
+
+    @@unique([roomBookingId, userId])
 }
 
 enum RoomBookingState {

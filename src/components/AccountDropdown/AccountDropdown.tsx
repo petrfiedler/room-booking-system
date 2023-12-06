@@ -17,7 +17,7 @@ export const AccountDropdown = ({ isVisible }: AccountDropdownProps) => {
         [styles.visible!]: isVisible,
       })}
     >
-      <AccountDropdownItem href="/profile">
+      <AccountDropdownItem href="/">
         <BiUser />
         zobrazit profil
       </AccountDropdownItem>
