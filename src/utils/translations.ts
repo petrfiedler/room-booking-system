@@ -32,10 +32,10 @@ export const translateError = (key: string, value: string) => {
 
 export const getVisitorDeclension = (count: number) => {
   if (count === 1) {
-    return 'účastník';
+    return 'návštěvník';
   }
   if (count > 1 && count < 5) {
-    return 'účastníci';
+    return 'návštěvníci';
   }
-  return 'účastníků';
+  return 'návštěvníků';
 };

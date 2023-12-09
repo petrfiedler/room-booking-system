@@ -7,6 +7,7 @@ export const getDateString = (date: Date): string => {
 };
 
 export const getTimeString = (date: Date): string => {
+  if (!date) return '';
   const hours = date.getUTCHours();
   const minutes = date.getUTCMinutes();
 
@@ -17,5 +18,6 @@ export const getTimeString = (date: Date): string => {
 };
 
 export const getDateTimeString = (date: Date): string => {
+  if (!date) return '';
   return `${getDateString(date)} ${getTimeString(date)}`;
 };

@@ -34,6 +34,8 @@ const UpdateRoomBooking = () => {
 
   const refinedValidationSchema = updateRoomBookingRequestSchema.superRefine(
     ({ dateFrom, dateTo }, ctx) => {
+      dateFrom = dateFrom as Date;
+      dateTo = dateTo as Date;
       if (dateFrom >= dateTo) {
         ctx.addIssue({
           code: 'custom',
@@ -67,8 +69,8 @@ const UpdateRoomBooking = () => {
   const formik = useFormik({
     initialValues: {
       roomBookingId: roomBookingId,
-      dateFrom: roomBookingQuery.data?.dateFrom,
-      dateTo: roomBookingQuery.data?.dateTo,
+      dateFrom: roomBookingQuery.data?.bookFrom,
+      dateTo: roomBookingQuery.data?.bookTo,
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
