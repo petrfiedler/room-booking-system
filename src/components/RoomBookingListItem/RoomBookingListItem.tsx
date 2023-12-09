@@ -8,6 +8,9 @@ import { getDateTimeString } from '@/utils/dateUtils';
 import classNames from 'classnames';
 import { BiCheck, BiX } from 'react-icons/bi';
 import { UserInfo } from '@/components/UserInfo';
+import Link from 'next/link';
+import { getVisitorDeclension } from '@/utils/translations';
+import { useRouter } from 'next/router';
 
 type RoomBookingListItemProps = {
   booking: inferRouterOutputs<AppRouter>['room']['booking']['list'][number];
@@ -21,6 +24,13 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
     { userId: booking.userId },
     { enabled: !!booking.userId }
   );
+
+  const router = useRouter();
+
+  const roomId = router.query.room as string;
+  const buildingId = router.query.building as string;
+
+  const numberOfVisitors = 0; // todo
 
   const isWaiting = booking.state === 'WAITING';
   const isAccepted = booking.state === 'ACCEPTED';
@@ -41,6 +51,14 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
 
       <section className={styles.userInfo}>
         <UserInfo userId={booking.userId} />
+      </section>
+
+      <section className={styles.roomBookingVisitors}>
+        <Link
+          href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/visitors`}
+        >
+          {numberOfVisitors} {getVisitorDeclension(numberOfVisitors)}
+        </Link>
       </section>
 
       {!isAccepted && (

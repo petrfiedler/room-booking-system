@@ -29,3 +29,13 @@ export const translateError = (key: string, value: string) => {
   const translation = errorMessages[value] || defaultErrorMessage;
   return translation.replace('%s', translateErrorKey(key));
 };
+
+export const getVisitorDeclension = (count: number) => {
+  if (count === 1) {
+    return 'účastník';
+  }
+  if (count > 1 && count < 5) {
+    return 'účastníci';
+  }
+  return 'účastníků';
+};
