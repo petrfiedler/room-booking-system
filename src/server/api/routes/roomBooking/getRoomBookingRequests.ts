@@ -1,5 +1,9 @@
 import { getRoomBookingsSchema } from '@/validation';
-import { RoomBookingSchema } from 'prisma/generated/zod';
+import {
+  RoomBookingSchema,
+  RoomBookingVisitorSchema,
+  UserSchema,
+} from 'prisma/generated/zod';
 import { z } from 'zod';
 import { authedProcedure } from '../../procedures/authedProcedure';
 import { isUserInRoom } from '../../authentication/isUserInRoom';
@@ -32,7 +36,17 @@ export const getRoomBookingRequests = authedProcedure
     },
   })
   .input(getRoomBookingsSchema)
-  .output(z.array(RoomBookingSchema))
+  .output(
+    z.array(
+      RoomBookingSchema.extend({
+        roomBookingVisitors: z.array(
+          RoomBookingVisitorSchema.extend({
+            user: UserSchema,
+          })
+        ),
+      })
+    )
+  )
   .query(async ({ input, ctx }) => {
     const roomBookings = await ctx.prisma.roomBooking.findMany({
       where: {
@@ -50,6 +64,13 @@ export const getRoomBookingRequests = authedProcedure
       },
       take: input.take,
       skip: input.skip,
+      include: {
+        roomBookingVisitors: {
+          include: {
+            user: true,
+          },
+        },
+      },
     });
 
     return roomBookings;
