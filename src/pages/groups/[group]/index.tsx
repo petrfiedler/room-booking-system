@@ -9,6 +9,8 @@ import { GroupUserList } from '@/components/GroupUserList';
 import { BiPlusCircle } from 'react-icons/bi';
 import Link from 'next/link';
 import { GroupChildrenTree } from '@/components/GroupChildrenTree';
+import { RoomCard } from '@/components/RoomCard';
+import { Cards } from '@/components/Cards';
 
 const Group = () => {
   const { data: session } = useSession();
@@ -77,6 +79,19 @@ const Group = () => {
           <ContentSection>
             <h2>Podskupiny</h2>
             <GroupChildrenTree />
+          </ContentSection>
+
+          <ContentSection appearance="bare">
+            <h2>Místnosi skupiny</h2>
+            <Cards emptyMessage="Skupina nemá žádné místnosti.">
+              {groupQuery.data.rooms.map((room) => (
+                <RoomCard
+                  key={room.id}
+                  roomId={room.id}
+                  showBuildingName={true}
+                />
+              ))}
+            </Cards>
           </ContentSection>
         </>
       )}

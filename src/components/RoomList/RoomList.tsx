@@ -1,5 +1,5 @@
 import styles from './RoomList.module.css';
-import { Card } from '../Card/Card';
+import { RoomCard } from '../RoomCard';
 import { Cards } from '../Cards/Cards';
 import { ContentSection } from '../ContentSection/ContentSection';
 import { Button } from '../Button/Button';
@@ -32,12 +32,7 @@ export const RoomList = ({ buildingId }: RoomListProps) => {
       >
         <Cards emptyMessage="Nebyly nalezeny žádné místnosti.">
           {roomListQuery.data?.map((room) => (
-            <Card
-              key={room.id}
-              href={`/buildings/${buildingId}/rooms/${room.id}`}
-            >
-              <h2>{room.name}</h2>
-            </Card>
+            <RoomCard key={room.id} roomId={room.id} />
           ))}
         </Cards>
       </ContentSection>
