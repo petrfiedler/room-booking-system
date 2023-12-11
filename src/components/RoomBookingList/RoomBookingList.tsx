@@ -45,11 +45,11 @@ export const RoomBookingList = ({ roomId }: RoomBookingListProps) => {
 
   return (
     <>
-      <ul className={styles.list}>
+      <ol className={styles.list}>
         {fetchedBookings.map((booking) => (
           <RoomBookingListItem booking={booking} key={booking.id} />
         ))}
-      </ul>
+      </ol>
 
       {fetchedBookings.length === 0 ? (
         <section className={styles.noBookings}>žádné budoucí rezervace</section>

@@ -1,0 +1,18 @@
+.listItem {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  border-bottom: 0.1rem solid var(--color-grey-medium);
+  min-height: 5rem;
+  padding: 1rem 0;
+  gap: 1rem;
+}
+
+.listItem:last-child {
+  border-bottom: none;
+}
+
+.userInfo {
+  min-width: min(100%, 20rem);
+}

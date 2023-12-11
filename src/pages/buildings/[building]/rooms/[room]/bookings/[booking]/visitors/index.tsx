@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { getDateTimeString } from '@/utils/dateUtils';
 import { BiSolidPlusCircle } from 'react-icons/bi';
+import { RoomBookingVisitorList } from '@/components/RoomBookingVisitorList';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
@@ -61,11 +62,8 @@ const RoomBookingVisitors = () => {
           <BiSolidPlusCircle />
           Přidat návštěvníka
         </Button>
-        {roomBookingQuery.data?.roomBookingVisitors?.map((visitor) => (
-          <div key={visitor.id}>
-            <p>{visitor.user.name || visitor.user.email}</p>
-          </div>
-        ))}
+
+        <RoomBookingVisitorList />
       </ContentSection>
     </Main>
   );
