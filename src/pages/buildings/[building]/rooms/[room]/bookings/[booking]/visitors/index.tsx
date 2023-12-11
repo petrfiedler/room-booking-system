@@ -56,11 +56,16 @@ const RoomBookingVisitors = () => {
       <ContentSection>
         <h2>Návštěvníci</h2>
         <Button
-          href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${roomBookingId}/add-visitor`}
+          href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${roomBookingId}/visitors/add`}
         >
           <BiSolidPlusCircle />
           Přidat návštěvníka
         </Button>
+        {roomBookingQuery.data?.roomBookingVisitors?.map((visitor) => (
+          <div key={visitor.id}>
+            <p>{visitor.user.name || visitor.user.email}</p>
+          </div>
+        ))}
       </ContentSection>
     </Main>
   );

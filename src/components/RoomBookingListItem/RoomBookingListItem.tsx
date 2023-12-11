@@ -30,7 +30,7 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
   const roomId = router.query.room as string;
   const buildingId = router.query.building as string;
 
-  const numberOfVisitors = 0; // todo
+  const numberOfVisitors = booking.roomBookingVisitors?.length || 0;
 
   const isWaiting = booking.state === 'WAITING';
   const isAccepted = booking.state === 'ACCEPTED';

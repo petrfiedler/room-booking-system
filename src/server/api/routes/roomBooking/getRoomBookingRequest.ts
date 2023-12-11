@@ -1,8 +1,13 @@
 import { getRoomBookingRequestSchema } from '@/validation';
-import { RoomBookingSchema } from 'prisma/generated/zod';
+import {
+  RoomBookingSchema,
+  RoomBookingVisitorSchema,
+  UserSchema,
+} from 'prisma/generated/zod';
 import { TRPCError } from '@trpc/server';
 import { isUserInRoom } from '../../authentication/isUserInRoom';
 import { authedProcedure } from '../../procedures/authedProcedure';
+import { z } from 'zod';
 
 export const getRoomBookingRequest = authedProcedure
   .input(getRoomBookingRequestSchema)
@@ -32,11 +37,26 @@ export const getRoomBookingRequest = authedProcedure
       protect: true,
     },
   })
-  .output(RoomBookingSchema)
+  .output(
+    RoomBookingSchema.extend({
+      roomBookingVisitors: z.array(
+        RoomBookingVisitorSchema.extend({
+          user: UserSchema,
+        })
+      ),
+    })
+  )
   .query(async ({ input, ctx }) => {
     const roomBooking = await ctx.prisma.roomBooking.findUnique({
       where: {
         id: input.roomBookingId,
+      },
+      include: {
+        roomBookingVisitors: {
+          include: {
+            user: true,
+          },
+        },
       },
     });
 

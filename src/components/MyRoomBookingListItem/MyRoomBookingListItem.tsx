@@ -42,7 +42,7 @@ export const MyRoomBookingListItem = ({
   const isAccepted = booking.state === 'ACCEPTED';
   const isDeclined = booking.state === 'DECLINED';
 
-  const numberOfVisitors = 0; // todo
+  const numberOfVisitors = booking.roomBookingVisitors?.length || 0;
 
   return (
     <li
