@@ -1,8 +1,11 @@
 import Styles from './NavLinks.module.css';
 import { NavLinksItem } from '@/components/NavLinksItem';
-import { BiHomeAlt2, BiBuildings, BiGroup } from 'react-icons/bi';
+import { useSession } from 'next-auth/react';
+import { BiHomeAlt2, BiBuildings, BiGroup, BiUser } from 'react-icons/bi';
 
 export const NavLinks = () => {
+  const { data: session } = useSession();
+
   return (
     <ul className={Styles.navLinks}>
       <NavLinksItem href="/" exact>
@@ -14,6 +17,11 @@ export const NavLinks = () => {
       <NavLinksItem href="/groups">
         <BiGroup /> skupiny
       </NavLinksItem>
+      {session?.user.isAdministrator && (
+        <NavLinksItem href="/users">
+          <BiUser /> uživatelé
+        </NavLinksItem>
+      )}
     </ul>
   );
 };

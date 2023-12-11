@@ -34,6 +34,7 @@ export const getUserSchema = z.object({
 export const getUsersSchema = z.object({
   roomId: z.string().optional(),
   groupId: z.string().optional(),
+  name: z.string().optional(),
 });
 
 /**

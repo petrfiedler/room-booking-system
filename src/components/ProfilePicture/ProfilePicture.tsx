@@ -7,7 +7,10 @@ type ProfilePictureProps = {
 };
 
 export const ProfilePicture = ({ userId }: ProfilePictureProps) => {
-  const userQuery = api.user.get.useQuery({ userId }, { enabled: !!userId });
+  const userQuery = api.user.get.useQuery(
+    { userId: userId! },
+    { enabled: !!userId }
+  );
 
   return (
     <figure className={styles.profilePicture}>

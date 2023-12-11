@@ -12,6 +12,7 @@ export const AccountInfo = () => {
   const router = useRouter();
   const { closeSideNav } = useSideNav();
   const [isDropdownVisible, setDropdownVisible] = useState(false);
+
   return (
     <ul
       className={styles.accountInfo}

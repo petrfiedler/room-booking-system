@@ -35,6 +35,7 @@
     "react-select": "^5.8.0",
     "superjson": "^1.13.1",
     "trpc-openapi": "^1.2.0",
+    "use-debounce": "^10.0.0",
     "vitest": "^0.34.6",
     "zod": "^3.21.4",
     "zod-formik-adapter": "^1.2.0"

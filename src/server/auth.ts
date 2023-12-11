@@ -8,7 +8,7 @@ import {
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/server/prisma';
 import { credentialsSignUpSchema, credentialsSignInSchema } from '@/validation';
-import GitHubProvider from 'next-auth/providers/github';
+import GitHubProvider, { GithubProfile } from 'next-auth/providers/github';
 import { env } from '@/env.mjs';
 import { hash, compare } from 'bcrypt';
 import { DefaultJWT } from 'next-auth/jwt';
@@ -49,6 +49,25 @@ export const authOptions: NextAuthOptions = {
     GitHubProvider({
       clientId: env.GITHUB_CLIENT_ID,
       clientSecret: env.GITHUB_CLIENT_SECRET,
+      allowDangerousEmailAccountLinking: true,
+      profile: async (profile: GithubProfile) => {
+        const user = await prisma.user.upsert({
+          where: {
+            email: profile.email!,
+          },
+          create: {
+            email: profile.email!,
+            image: profile.avatar_url,
+            name: profile.name,
+          },
+          update: {
+            image: profile.avatar_url,
+            name: profile.name,
+          },
+        });
+
+        return user;
+      },
     }),
     CredentialsProvider({
       name: 'Credentials',
@@ -100,10 +119,25 @@ export const authOptions: NextAuthOptions = {
 
         if (!parsedCredentials.success) return null;
 
-        const user = await prisma.user.create({
-          data: {
+        const user = await prisma.user.upsert({
+          where: {
+            email: parsedCredentials.data.email,
+          },
+          create: {
             email: parsedCredentials.data.email,
             password: await hash(parsedCredentials.data.password, 10),
+          },
+          update: {
+            password: await hash(parsedCredentials.data.password, 10),
+          },
+        });
+
+        await prisma.account.create({
+          data: {
+            userId: user.id,
+            type: 'email',
+            provider: 'email',
+            providerAccountId: user.id,
           },
         });
 
