@@ -7,12 +7,14 @@ import { api } from '@/utils/api';
 import { getDateTimeString } from '@/utils/dateUtils';
 import { BiSolidPlusCircle } from 'react-icons/bi';
 import { RoomBookingVisitorList } from '@/components/RoomBookingVisitorList';
+import { useSession } from 'next-auth/react';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
 });
 
 const RoomBookingVisitors = () => {
+  const { data: session } = useSession();
   const router = useRouter();
 
   const roomId = router.query.room as string;
@@ -29,6 +31,12 @@ const RoomBookingVisitors = () => {
     { enabled: !!roomBookingId }
   );
 
+  const groupId = roomQuery.data?.groupId as string;
+  const groupQuery = api.group.get.useQuery(
+    { groupId },
+    { enabled: !!groupId }
+  );
+
   const dateFromString = getDateTimeString(
     roomBookingQuery?.data?.bookFrom as Date
   );
@@ -36,13 +44,29 @@ const RoomBookingVisitors = () => {
     roomBookingQuery?.data?.bookTo as Date
   );
 
+  const wasCreatedByUser = roomBookingQuery?.data?.userId === session?.user?.id;
+  const isUserRoomAdministrator = roomQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+  const isUserGroupAdministrator = groupQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+
+  const canAddVisitor =
+    wasCreatedByUser ||
+    isUserRoomAdministrator ||
+    isUserGroupAdministrator ||
+    session?.user.isAdministrator;
+
   const title = `Návštěvníci ${roomQuery?.data?.name} ${dateFromString} - ${dateToString}`;
 
   return (
     <Main
       title={title}
       isLoading={
-        !roomQuery.data || !buildingQuery.data || !roomBookingQuery.data
+        roomQuery.isFetching ||
+        buildingQuery.isFetching ||
+        roomBookingQuery.isFetching
       }
       error={
         roomQuery.failureReason?.data?.httpStatus ||
@@ -56,12 +80,14 @@ const RoomBookingVisitors = () => {
 
       <ContentSection>
         <h2>Návštěvníci</h2>
-        <Button
-          href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${roomBookingId}/visitors/add`}
-        >
-          <BiSolidPlusCircle />
-          Přidat návštěvníka
-        </Button>
+        {canAddVisitor && (
+          <Button
+            href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${roomBookingId}/visitors/add`}
+          >
+            <BiSolidPlusCircle />
+            Přidat návštěvníka
+          </Button>
+        )}
 
         <RoomBookingVisitorList />
       </ContentSection>

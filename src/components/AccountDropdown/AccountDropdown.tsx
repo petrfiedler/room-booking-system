@@ -21,7 +21,14 @@ export const AccountDropdown = ({ isVisible }: AccountDropdownProps) => {
         <BiUser />
         zobrazit profil
       </AccountDropdownItem>
-      <AccountDropdownItem onClick={signOut} appearance="signout">
+      <AccountDropdownItem
+        onClick={() => {
+          signOut();
+          router.push('/signin');
+        }}
+        href="/signin"
+        appearance="signout"
+      >
         <BiLogOut />
         odhlásit se
       </AccountDropdownItem>

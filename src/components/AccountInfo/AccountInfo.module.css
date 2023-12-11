@@ -1,4 +1,8 @@
 .accountInfo {
+  cursor: pointer;
+}
+
+.accountDetail {
   display: grid;
   grid-template-columns: 3rem auto;
   grid-template-rows: 1.5rem 1.5rem;

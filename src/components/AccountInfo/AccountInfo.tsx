@@ -13,28 +13,30 @@ export const AccountInfo = () => {
   const [isDropdownVisible, setDropdownVisible] = useState(false);
 
   return (
-    <Link href="/" onClick={closeSideNav}>
-      <ul
-        className={styles.accountInfo}
-        onMouseEnter={() => setDropdownVisible(true)}
-        onMouseLeave={() => setDropdownVisible(false)}
-      >
-        <li className={styles.userImage}>
-          <ProfilePicture userId={session?.user.id} />
-        </li>
-        <li
-          className={classNames(
-            styles.userName,
-            !session?.user.name && styles.emailName
+    <section
+      onMouseEnter={() => setDropdownVisible(true)}
+      onMouseLeave={() => setDropdownVisible(false)}
+      className={styles.accountInfo}
+    >
+      <Link href="/" onClick={closeSideNav}>
+        <ul className={styles.accountDetail}>
+          <li className={styles.userImage}>
+            <ProfilePicture userId={session?.user.id} />
+          </li>
+          <li
+            className={classNames(
+              styles.userName,
+              !session?.user.name && styles.emailName
+            )}
+          >
+            {session?.user.name || session?.user.email || 'uživatelský účet'}
+          </li>
+          {session?.user.name && (
+            <li className={styles.userEmail}>{session?.user.email}</li>
           )}
-        >
-          {session?.user.name || session?.user.email || 'uživatelský účet'}
-        </li>
-        {session?.user.name && (
-          <li className={styles.userEmail}>{session?.user.email}</li>
-        )}
-        <AccountDropdown isVisible={isDropdownVisible} />
-      </ul>
-    </Link>
+        </ul>
+      </Link>
+      <AccountDropdown isVisible={isDropdownVisible} />
+    </section>
   );
 };

@@ -28,13 +28,30 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
   const router = useRouter();
 
   const roomId = router.query.room as string;
+  const roomQuery = api.room.get.useQuery({ roomId }, { enabled: false });
   const buildingId = router.query.building as string;
+
+  const groupId = roomQuery.data?.groupId as string;
+  const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
 
   const numberOfVisitors = booking.roomBookingVisitors?.length || 0;
 
   const isWaiting = booking.state === 'WAITING';
   const isAccepted = booking.state === 'ACCEPTED';
   const isDeclined = booking.state === 'DECLINED';
+
+  const isUserRoomAdministrator = roomQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+
+  const isUserGroupAdministrator = groupQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+
+  const canAcceptOrDecline =
+    isUserRoomAdministrator ||
+    isUserGroupAdministrator ||
+    session?.user.isAdministrator;
 
   return (
     <li
@@ -63,7 +80,7 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
 
       {!isAccepted && (
         <section className={styles.bookingOptions}>
-          {session?.user.isAdministrator && isWaiting && (
+          {isWaiting && canAcceptOrDecline && (
             <>
               <Button
                 onClick={() =>

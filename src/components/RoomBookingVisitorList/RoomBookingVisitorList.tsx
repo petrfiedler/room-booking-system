@@ -11,7 +11,7 @@ export const RoomBookingVisitorList = () => {
     {
       roomBookingId,
     },
-    { enabled: !!roomBookingId }
+    { enabled: false }
   );
 
   return (

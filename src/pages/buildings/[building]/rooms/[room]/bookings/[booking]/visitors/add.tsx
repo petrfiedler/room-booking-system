@@ -7,12 +7,14 @@ import { ErrorMessage } from '@/components/ErrorMessage';
 import { useState } from 'react';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
-import { requireAdmin } from '@/acl/requireAdmin';
+import { requireAuth } from '@/acl/requireAuth';
 import { handleInputErrors } from '@/utils/handleInputErrors';
 import { Select } from '@/components/Select';
 import { z } from 'zod';
 
-export const getServerSideProps = requireAdmin({});
+export const getServerSideProps = requireAuth({
+  redirect: '/signin',
+});
 
 const AddRoomBookingVisitor = () => {
   const [errorMessage, setErrorMessage] = useState('');

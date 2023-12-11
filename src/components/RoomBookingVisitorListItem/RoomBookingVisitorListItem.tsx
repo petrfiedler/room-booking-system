@@ -20,7 +20,7 @@ export const RoomBookingVisitorListItem = ({
     {
       roomBookingId,
     },
-    { enabled: !!roomBookingId }
+    { enabled: false }
   );
 
   const updateRoomBookingMutation = api.room.booking.update.useMutation();
