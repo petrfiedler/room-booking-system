@@ -32,7 +32,7 @@ export const RoomList = ({ buildingId }: RoomListProps) => {
       >
         <Cards emptyMessage="Nebyly nalezeny žádné místnosti.">
           {roomListQuery.data?.map((room) => (
-            <RoomCard key={room.id} roomId={room.id} />
+            <RoomCard key={room.id} roomId={room.id} showGroupName={true} />
           ))}
         </Cards>
       </ContentSection>
