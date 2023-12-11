@@ -51,11 +51,6 @@ const CreateGroup = () => {
         <FormikProvider value={formik}>
           <Form>
             <TextField type="text" name="name" label="Název skupiny" />
-            <Select
-              options={groupOptions}
-              name="parentGroupId"
-              label="Je podskupinou"
-            />
 
             <ErrorMessage message={errorMessage} />
 
