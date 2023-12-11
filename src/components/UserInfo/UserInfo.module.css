@@ -2,8 +2,74 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  position: relative;
+  cursor: default;
 }
 
 .userInfo figure {
   --size: 2rem;
+}
+
+.userDetail {
+  position: absolute;
+  background-color: var(--color-white);
+  border-radius: 0.75rem;
+  box-shadow: 0 0 0.25rem rgba(0, 0, 0, 0.3);
+  bottom: 0;
+  margin-bottom: 2.5rem;
+  visibility: hidden;
+  padding: 1rem;
+  opacity: 0;
+  transition-property: opacity;
+  transition-timing-function: var(--transition-function);
+  transition-duration: var(--transition-time);
+}
+
+.userDetail ul {
+  display: grid;
+  --image-size: 5rem;
+  grid-template-columns: var(--image-size) auto;
+  grid-template-rows: repeat(2, calc(var(--image-size) / 2));
+  gap: 0 1rem;
+}
+
+.userDetail .profilePicture {
+  grid-row: 1 / span 2;
+}
+
+.userDetail .profilePicture figure {
+  font-size: var(--image-size);
+  --size: var(--image-size);
+}
+
+.userDetail .userName {
+  grid-column: 2;
+  grid-row: 1;
+  font-weight: bold;
+  align-self: flex-end;
+  font-size: 1.2rem;
+}
+
+.userDetail .userEmail {
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.userDetail .userName:last-child {
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.userDetail::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  margin-bottom: -0.5rem;
+  width: 100%;
+  height: 0.5rem;
+}
+
+.userInfo:hover .userDetail:not(:hover) {
+  visibility: visible;
+  opacity: 1;
 }
