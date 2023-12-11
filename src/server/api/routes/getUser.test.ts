@@ -26,6 +26,7 @@ test('Should get user as authenticated non admin', async () => {
 
   expect(userResponse).toMatchInlineSnapshot(`
     {
+      "accounts": [],
       "email": "kek@email.com",
       "emailVerified": null,
       "image": null,

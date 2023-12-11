@@ -18,6 +18,8 @@ declare module 'next-auth/jwt' {
     id: string;
     emailVerified: Date | null;
     isAdministrator: boolean;
+    image?: string | null;
+    name: string | null;
     // ...other properties
     // role: UserRole;
   }
@@ -49,6 +51,7 @@ export const authOptions: NextAuthOptions = {
     GitHubProvider({
       clientId: env.GITHUB_CLIENT_ID,
       clientSecret: env.GITHUB_CLIENT_SECRET,
+      allowDangerousEmailAccountLinking: true,
     }),
     CredentialsProvider({
       name: 'Credentials',
@@ -100,10 +103,25 @@ export const authOptions: NextAuthOptions = {
 
         if (!parsedCredentials.success) return null;
 
-        const user = await prisma.user.create({
-          data: {
+        const user = await prisma.user.upsert({
+          where: {
+            email: parsedCredentials.data.email,
+          },
+          create: {
             email: parsedCredentials.data.email,
             password: await hash(parsedCredentials.data.password, 10),
+          },
+          update: {
+            password: await hash(parsedCredentials.data.password, 10),
+          },
+        });
+
+        await prisma.account.create({
+          data: {
+            userId: user.id,
+            type: 'email',
+            provider: 'email',
+            providerAccountId: user.id,
           },
         });
 
@@ -112,7 +130,14 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt: ({ token, user }) => {
+    jwt: ({ token, user, trigger, session }) => {
+      if (trigger === 'update') {
+        if (session?.name) token.name = session.name;
+        if (session?.image) token.image = session.image;
+
+        return token;
+      }
+
       const isSignIn = user ? true : false;
 
       if (!isSignIn) return token;
@@ -122,6 +147,8 @@ export const authOptions: NextAuthOptions = {
         id: user.id,
         isAdministrator: user.isAdministrator,
         emailVerified: user.emailVerified,
+        image: user.image,
+        name: user.name,
       };
     },
     session: ({ session, token }) => {

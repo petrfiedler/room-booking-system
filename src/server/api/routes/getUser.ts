@@ -1,7 +1,8 @@
 import { TRPCError } from '@trpc/server';
 import { getUserSchema } from '@/validation';
-import { UserSchema } from 'prisma/generated/zod';
+import { AccountSchema, UserSchema } from 'prisma/generated/zod';
 import { publicProcedure } from '../procedures/publicProcedure';
+import { z } from 'zod';
 
 export const getUser = publicProcedure
   .meta({
@@ -13,11 +14,18 @@ export const getUser = publicProcedure
     },
   })
   .input(getUserSchema)
-  .output(UserSchema)
+  .output(
+    UserSchema.extend({
+      accounts: z.array(AccountSchema),
+    })
+  )
   .query(async ({ input, ctx }) => {
     const user = await ctx.prisma.user.findUnique({
       where: {
         id: input.userId,
+      },
+      include: {
+        accounts: true,
       },
     });
 

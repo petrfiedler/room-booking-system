@@ -22,6 +22,7 @@ test('Should get all users as authenticated non admin', async () => {
   expect(usersResponse).toMatchInlineSnapshot(`
     [
       {
+        "accounts": [],
         "email": "email@email.com",
         "emailVerified": null,
         "id": null,
@@ -30,6 +31,7 @@ test('Should get all users as authenticated non admin', async () => {
         "name": null,
       },
       {
+        "accounts": [],
         "email": "kek@email.com",
         "emailVerified": null,
         "id": null,
@@ -38,6 +40,7 @@ test('Should get all users as authenticated non admin', async () => {
         "name": null,
       },
       {
+        "accounts": [],
         "email": "lol@email.com",
         "emailVerified": null,
         "id": null,
@@ -61,6 +64,7 @@ test('Should get all users as non authenticated', async () => {
   expect(usersResponse).toMatchInlineSnapshot(`
     [
       {
+        "accounts": [],
         "email": "email@email.com",
         "emailVerified": null,
         "id": null,
@@ -69,6 +73,7 @@ test('Should get all users as non authenticated', async () => {
         "name": null,
       },
       {
+        "accounts": [],
         "email": "kek@email.com",
         "emailVerified": null,
         "id": null,
@@ -77,6 +82,7 @@ test('Should get all users as non authenticated', async () => {
         "name": null,
       },
       {
+        "accounts": [],
         "email": "lol@email.com",
         "emailVerified": null,
         "id": null,
