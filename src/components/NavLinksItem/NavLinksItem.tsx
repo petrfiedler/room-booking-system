@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import { ChildrenProps } from '@/types';
 import { useRouter } from 'next/router';
 import { useSideNav } from '@/contexts/SideNavContext';
+import Link from 'next/link';
 
 type NavLinksItemProps = {
   href: string;
@@ -31,11 +32,10 @@ export const NavLinksItem = ({
     <li
       className={classes}
       onClick={() => {
-        router.push(href);
         closeSideNav();
       }}
     >
-      {children}
+      <Link href={href}>{children}</Link>
     </li>
   );
 };

@@ -3,7 +3,8 @@
   border-color: var(--color-grey-medium);
   border-radius: 0.5rem;
   padding: 0.75rem;
-  width: 100%;
+  width: auto;
+  max-width: 30rem;
   margin-bottom: 1rem;
 }
 

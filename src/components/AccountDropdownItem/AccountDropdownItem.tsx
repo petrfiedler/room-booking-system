@@ -2,6 +2,7 @@ import styles from './AccountDropdownItem.module.css';
 import { ChildrenProps } from '@/types';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
+import Link from 'next/link';
 
 type AccountDropdownItemProps = {
   href?: string;

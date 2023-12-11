@@ -1,11 +1,14 @@
 .navItem {
+  border-radius: 0.5rem;
+}
+
+.navItem a {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   text-transform: capitalize;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
   cursor: pointer;
+  padding: 0.5rem;
 }
 
 .navItem.active {
