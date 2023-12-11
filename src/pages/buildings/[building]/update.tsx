@@ -46,7 +46,7 @@ const UpdateBuilding = () => {
     <Main
       appearance="highlight"
       title="Upravit budovu"
-      isLoading={formik.isSubmitting || buildingQuery.isFetching}
+      isLoading={updateBuildingMutation.isLoading || buildingQuery.isFetching}
       error={buildingQuery.failureReason?.data?.httpStatus}
     >
       <ContentSection appearance="form">

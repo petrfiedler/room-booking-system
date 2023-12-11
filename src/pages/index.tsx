@@ -4,7 +4,7 @@ import { Main } from '@/components/Main';
 import { signOut, useSession } from 'next-auth/react';
 import { requireAuth } from '@/acl/requireAuth';
 import { ContentSection } from '@/components/ContentSection';
-import { BiLogOut } from 'react-icons/bi';
+import { BiLogOut, BiPencil } from 'react-icons/bi';
 import { MyRoomBookingList } from '@/components/MyRoomBookingList';
 
 export const getServerSideProps = requireAuth({
@@ -28,6 +28,10 @@ const Index = () => {
             <Button onClick={() => signOut()}>
               <BiLogOut />
               Odhlásit se
+            </Button>
+            <Button href={`/profile/update`}>
+              <BiPencil />
+              Upravit profil
             </Button>
           </ContentSection>
         </header>

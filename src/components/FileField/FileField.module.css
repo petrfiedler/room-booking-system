@@ -1,0 +1,47 @@
+.fileField.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.fileField {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 0.5rem;
+  border-width: 2px;
+  border-color: #d1d5db;
+  border-style: dashed;
+  width: 100%;
+  height: 16rem;
+  background-color: #f9fafb;
+  cursor: pointer;
+}
+
+.fileField label:hover {
+  background-color: #f3f4f6;
+}
+
+.fileField .wrapper {
+  display: flex;
+  padding-top: 1.25rem;
+  padding-bottom: 1.5rem;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.fileField .description {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: #6b7280;
+}
+
+.fileField .file-format {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: #6b7280;
+}

@@ -1,4 +1,11 @@
 import { z } from 'zod';
+import { base64ToBlob } from 'file64';
+
+export const allowedImageTypes: Record<string, string> = {
+  'image/png': '.png',
+  'image/jpg': '.jpg',
+  'image/jpeg': '.jpeg',
+};
 
 /**
  * AUTH
@@ -35,6 +42,20 @@ export const getUsersSchema = z.object({
   roomId: z.string().optional(),
   groupId: z.string().optional(),
   name: z.string().optional(),
+});
+
+export const updateUserSchema = z.object({
+  name: z.string().optional(),
+  image: z
+    .string()
+    .optional()
+    .refine(async (base64Image) => {
+      if (!base64Image) return true;
+
+      const blob = await base64ToBlob(base64Image);
+
+      return blob.size <= 5 * 1000000 && blob.type in allowedImageTypes;
+    }),
 });
 
 /**

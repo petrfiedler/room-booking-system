@@ -8,7 +8,7 @@ import {
 import CredentialsProvider from 'next-auth/providers/credentials';
 import { prisma } from '@/server/prisma';
 import { credentialsSignUpSchema, credentialsSignInSchema } from '@/validation';
-import GitHubProvider, { GithubProfile } from 'next-auth/providers/github';
+import GitHubProvider from 'next-auth/providers/github';
 import { env } from '@/env.mjs';
 import { hash, compare } from 'bcrypt';
 import { DefaultJWT } from 'next-auth/jwt';
@@ -18,6 +18,8 @@ declare module 'next-auth/jwt' {
     id: string;
     emailVerified: Date | null;
     isAdministrator: boolean;
+    image?: string | null;
+    name: string;
     // ...other properties
     // role: UserRole;
   }
@@ -50,24 +52,6 @@ export const authOptions: NextAuthOptions = {
       clientId: env.GITHUB_CLIENT_ID,
       clientSecret: env.GITHUB_CLIENT_SECRET,
       allowDangerousEmailAccountLinking: true,
-      profile: async (profile: GithubProfile) => {
-        const user = await prisma.user.upsert({
-          where: {
-            email: profile.email!,
-          },
-          create: {
-            email: profile.email!,
-            image: profile.avatar_url,
-            name: profile.name,
-          },
-          update: {
-            image: profile.avatar_url,
-            name: profile.name,
-          },
-        });
-
-        return user;
-      },
     }),
     CredentialsProvider({
       name: 'Credentials',
@@ -146,7 +130,14 @@ export const authOptions: NextAuthOptions = {
     }),
   ],
   callbacks: {
-    jwt: ({ token, user }) => {
+    jwt: ({ token, user, trigger, session }) => {
+      if (trigger === 'update') {
+        if (session?.name) token.name = session.name;
+        if (session?.image) token.image = session.image;
+
+        return token;
+      }
+
       const isSignIn = user ? true : false;
 
       if (!isSignIn) return token;
@@ -156,6 +147,8 @@ export const authOptions: NextAuthOptions = {
         id: user.id,
         isAdministrator: user.isAdministrator,
         emailVerified: user.emailVerified,
+        image: user.image,
+        name: user.name,
       };
     },
     session: ({ session, token }) => {
