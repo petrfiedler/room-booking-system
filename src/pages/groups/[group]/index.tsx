@@ -11,6 +11,11 @@ import Link from 'next/link';
 import { GroupChildrenTree } from '@/components/GroupChildrenTree';
 import { RoomCard } from '@/components/RoomCard';
 import { Cards } from '@/components/Cards';
+import { requireAuth } from '@/acl/requireAuth';
+
+export const getServerSideProps = requireAuth({
+  redirect: '/signin',
+});
 
 const Group = () => {
   const { data: session } = useSession();

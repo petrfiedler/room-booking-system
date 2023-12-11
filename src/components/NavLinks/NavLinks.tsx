@@ -14,18 +14,22 @@ export const NavLinks = () => {
 
   return (
     <ul className={Styles.navLinks}>
-      <NavLinksItem href="/" exact>
-        <BiHomeAlt2 /> domů
-      </NavLinksItem>
+      {session?.user && (
+        <NavLinksItem href="/" exact>
+          <BiHomeAlt2 /> domů
+        </NavLinksItem>
+      )}
       <NavLinksItem href="/buildings">
         <BiBuildings /> budovy
       </NavLinksItem>
       <NavLinksItem href="/rooms">
         <BiDoorOpen /> místnosti
       </NavLinksItem>
-      <NavLinksItem href="/groups">
-        <BiGroup /> skupiny
-      </NavLinksItem>
+      {session?.user && (
+        <NavLinksItem href="/groups">
+          <BiGroup /> skupiny
+        </NavLinksItem>
+      )}
       {session?.user.isAdministrator && (
         <NavLinksItem href="/users">
           <BiUser /> uživatelé

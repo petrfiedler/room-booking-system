@@ -87,12 +87,14 @@ const Room = () => {
 
           <ContentSection>
             <h2>Rezervace</h2>
-            <Button
-              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/create`}
-            >
-              <BiCalendarCheck />
-              Rezervovat místnost
-            </Button>
+            {session?.user && (
+              <Button
+                href={`/buildings/${buildingId}/rooms/${roomId}/bookings/create`}
+              >
+                <BiCalendarCheck />
+                Rezervovat místnost
+              </Button>
+            )}
             <RoomBookingList roomId={roomId} />
           </ContentSection>
 
