@@ -19,7 +19,7 @@ declare module 'next-auth/jwt' {
     emailVerified: Date | null;
     isAdministrator: boolean;
     image?: string | null;
-    name: string;
+    name: string | null;
     // ...other properties
     // role: UserRole;
   }
