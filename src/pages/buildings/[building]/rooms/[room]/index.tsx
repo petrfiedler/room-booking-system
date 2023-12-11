@@ -10,7 +10,7 @@ import {
   BiGroup,
   BiMaleFemale,
   BiCalendarCheck,
-  BiPlusCircle,
+  BiSolidPlusCircle,
 } from 'react-icons/bi';
 import Link from 'next/link';
 import { RoomBookingList } from '@/components/RoomBookingList';
@@ -102,7 +102,7 @@ const Room = () => {
               <Button
                 href={`/buildings/${buildingId}/rooms/${roomId}/add-user`}
               >
-                <BiPlusCircle />
+                <BiSolidPlusCircle />
                 přidat uživatele
               </Button>
             )}

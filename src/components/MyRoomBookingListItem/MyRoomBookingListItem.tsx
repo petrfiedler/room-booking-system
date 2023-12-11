@@ -16,6 +16,7 @@ import {
 } from 'react-icons/bi';
 import { UserInfo } from '@/components/UserInfo';
 import Link from 'next/link';
+import { getVisitorDeclension } from '@/utils/translations';
 
 type MyRoomBookingListItemProps = {
   booking: inferRouterOutputs<AppRouter>['room']['booking']['list'][number];
@@ -41,6 +42,8 @@ export const MyRoomBookingListItem = ({
   const isAccepted = booking.state === 'ACCEPTED';
   const isDeclined = booking.state === 'DECLINED';
 
+  const numberOfVisitors = 0; // todo
+
   return (
     <li
       className={classNames(styles.listItem, {
@@ -65,6 +68,15 @@ export const MyRoomBookingListItem = ({
           {buildingQuery?.data?.name}
         </Link>
       </section>
+
+      <section className={styles.roomBookingVisitors}>
+        <Link
+          href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/visitors`}
+        >
+          {numberOfVisitors}&nbsp;{getVisitorDeclension(numberOfVisitors)}
+        </Link>
+      </section>
+
       <section className={styles.bookingOptions}>
         {isDeclined && (
           <span className={styles.declinedMessage}>
