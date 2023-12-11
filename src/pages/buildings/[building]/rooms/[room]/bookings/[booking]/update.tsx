@@ -74,6 +74,7 @@ const UpdateRoomBooking = () => {
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
+    enableReinitialize: true,
     onSubmit: (values) => updateRoomBookingMutation.mutate(values),
   });
 
