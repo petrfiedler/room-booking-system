@@ -2,6 +2,7 @@ import { getRoomBookingsSchema } from '@/validation';
 import {
   RoomBookingSchema,
   RoomBookingVisitorSchema,
+  RoomSchema,
   UserSchema,
 } from 'prisma/generated/zod';
 import { z } from 'zod';
@@ -54,6 +55,7 @@ export const getRoomBookingRequests = publicProcedure
   .output(
     z.array(
       RoomBookingSchema.extend({
+        room: RoomSchema,
         roomBookingVisitors: z.array(
           RoomBookingVisitorSchema.extend({
             user: UserSchema,
@@ -80,6 +82,7 @@ export const getRoomBookingRequests = publicProcedure
       take: input.take,
       skip: input.skip,
       include: {
+        room: true,
         roomBookingVisitors: {
           include: {
             user: true,
