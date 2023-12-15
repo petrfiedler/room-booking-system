@@ -32,17 +32,6 @@ export const getRooms = publicProcedure
       building: {
         id: input.building,
       },
-      bookings: {
-        every: {
-          bookFrom: {
-            gte: input.isFreeFromDate,
-          },
-          bookTo: {
-            lte: input.isFreeToDate,
-          },
-          // state: RoomBookingState.WAITING,
-        },
-      },
     } satisfies Prisma.RoomWhereInput;
 
     if (!ctx.session && input.isPublic === false)
@@ -61,6 +50,9 @@ export const getRooms = publicProcedure
 
     const anyRooms = await ctx.prisma.room.findMany({
       where,
+      include: {
+        users: true,
+      },
     });
 
     if (ctx.session?.user.isAdministrator) return anyRooms;
@@ -71,6 +63,9 @@ export const getRooms = publicProcedure
     });
 
     return anyRooms.filter(
-      (anyRoom) => anyRoom.isPublic || inferiorRooms.includes(anyRoom.id)
+      (anyRoom) =>
+        anyRoom.isPublic ||
+        inferiorRooms.includes(anyRoom.id) ||
+        anyRoom.users.some((user) => user.userId === ctx.session!.user.id)
     );
   });
