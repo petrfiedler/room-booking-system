@@ -13,6 +13,7 @@ import { DateTimeField } from '@/components/DateTimeField';
 import { handleInputErrors } from '@/utils/handleInputErrors';
 import { useSession } from 'next-auth/react';
 import { DateTime } from 'luxon';
+import { Select } from '@/components/Select';
 
 export const getServerSideProps = requireAuth({
   redirect: '/signin',
@@ -26,6 +27,32 @@ const CreateRoomBooking = () => {
   const roomId = router.query.room as string;
 
   const roomQuery = api.room.get.useQuery({ roomId });
+
+  const groupId = roomQuery.data?.groupId as string;
+  const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
+
+  const isUserRoomAdministrator = roomQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+
+  const isUserGroupAdministrator = groupQuery.data?.users.some(
+    (user) => user.userId === session?.user.id && user.isAdministrator
+  );
+
+  const canBookForOtherUsers =
+    isUserRoomAdministrator ||
+    isUserGroupAdministrator ||
+    session?.user.isAdministrator;
+
+  const userListQuery = api.user.list.useQuery(
+    {},
+    { enabled: canBookForOtherUsers }
+  );
+
+  const userOptions = userListQuery.data?.map((user) => ({
+    value: user.id,
+    label: user.name || user.email || user.id,
+  }));
 
   const refinedValidationSchema = createRoomBookingRequestSchema.superRefine(
     ({ dateFrom, dateTo }, ctx) => {
@@ -68,6 +95,7 @@ const CreateRoomBooking = () => {
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
+    enableReinitialize: true,
     onSubmit: (values) => createRoomBookingMutation.mutate(values),
   });
 
@@ -85,6 +113,13 @@ const CreateRoomBooking = () => {
           <Form>
             <DateTimeField name="dateFrom" label="Od" />
             <DateTimeField name="dateTo" label="Do" />
+            {canBookForOtherUsers && (
+              <Select
+                options={userOptions}
+                name="userId"
+                label="Pro uživatele"
+              />
+            )}
 
             <ErrorMessage message={errorMessage} />
 
