@@ -5,7 +5,7 @@ import { createRoomBookingRequestSchema } from '@/validation';
 import { ContentSection } from '@/components/ContentSection';
 import { Main } from '@/components/Main';
 import { ErrorMessage } from '@/components/ErrorMessage';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useRouter } from 'next/router';
 import { api } from '@/utils/api';
 import { requireAuth } from '@/acl/requireAuth';
@@ -23,10 +23,13 @@ const CreateRoomBooking = () => {
   const { data: session, status: sessionStatus } = useSession();
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
+
   const buildingId = router.query.building as string;
   const roomId = router.query.room as string;
-
   const roomQuery = api.room.get.useQuery({ roomId });
+
+  const initialDateFrom = useRef(DateTime.now().plus({ hours: 1 }).toJSDate());
+  const initialDateTo = useRef(DateTime.now().plus({ hours: 2 }).toJSDate());
 
   const groupId = roomQuery.data?.groupId as string;
   const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
@@ -90,8 +93,8 @@ const CreateRoomBooking = () => {
     initialValues: {
       roomId: roomId,
       userId: session!.user.id,
-      dateFrom: DateTime.now().plus({ hours: 1 }).toJSDate(),
-      dateTo: DateTime.now().plus({ hours: 2 }).toJSDate(),
+      dateFrom: initialDateFrom.current,
+      dateTo: initialDateTo.current,
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
