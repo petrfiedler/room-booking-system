@@ -11,9 +11,6 @@ export const createTrpcTestCaller = (user?: User) => {
     res: {} as NextApiResponse,
     session: user
       ? {
-          expires: new Date(
-            new Date().setFullYear(new Date().getFullYear() + 1)
-          ).toISOString(),
           user: user,
         }
       : null,

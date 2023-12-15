@@ -1,6 +1,7 @@
 import { prisma } from '@/server/prisma';
 import { getInferiorGroups } from '@/server/utils/getInferiorGroups';
 import { Room, User } from '@prisma/client';
+import { TRPCError } from '@trpc/server';
 
 export type IsUserInRoomPermission = 'USER' | 'ADMINISTRATOR' | null;
 
@@ -19,6 +20,8 @@ export const isUserInRoom = async ({
     },
   });
 
+  if (!roomDetails) throw new TRPCError({ code: 'NOT_FOUND' });
+
   const roomOnUser = await prisma.roomOnUser.findFirst({
     where: {
       roomId: room.id,
@@ -27,6 +30,8 @@ export const isUserInRoom = async ({
   });
 
   if (roomOnUser) return roomOnUser.isAdministrator ? 'ADMINISTRATOR' : 'USER';
+
+  if (roomDetails.isPublic) return 'USER';
 
   const userGroups = await prisma.group.findMany({
     where: {
@@ -40,40 +45,46 @@ export const isUserInRoom = async ({
       users: {
         where: {
           userId: user.id,
-          isAdministrator: true,
         },
       },
     },
   });
 
-  if (userGroups.length === 0) return roomDetails?.isPublic ? 'USER' : null;
+  if (userGroups.length === 0) return null;
 
   const allGroups = await prisma.group.findMany();
 
-  for (const userGroup of userGroups) {
+  const allInferiorUserGroups = userGroups.flatMap((userGroup) => {
     const inferiorGroups = getInferiorGroups({
       groupId: userGroup.id,
       groups: allGroups,
     });
 
-    const groupWithRoomInInferiorGroups = await prisma.group.count({
-      where: {
-        id: {
-          in: [...inferiorGroups, userGroup.id],
-        },
-        rooms: {
-          some: {
-            id: room.id,
-          },
+    return [userGroup.id, ...inferiorGroups];
+  });
+
+  const groupWithRoomInInferiorGroupsCount = await prisma.group.count({
+    where: {
+      id: {
+        in: allInferiorUserGroups,
+      },
+      rooms: {
+        some: {
+          id: room.id,
         },
       },
-    });
+    },
+  });
 
-    if (groupWithRoomInInferiorGroups === 0) continue;
+  if (groupWithRoomInInferiorGroupsCount === 0) return null;
 
-    if (userGroup.users.length > 0) return 'ADMINISTRATOR';
-    return 'USER';
-  }
+  // if the inferior group with that room exists, find if the user is admin in some of his groups
+  if (
+    userGroups.some((userGroup) =>
+      userGroup.users.some((user) => user.isAdministrator)
+    )
+  )
+    return 'ADMINISTRATOR';
 
-  return roomDetails?.isPublic ? 'USER' : null;
+  return 'USER';
 };

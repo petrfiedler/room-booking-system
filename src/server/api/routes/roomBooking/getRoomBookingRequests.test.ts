@@ -32,17 +32,19 @@ test('Should get all room bookings of room as authenticated admin', async () => 
   }
 });
 
-test('Should not get room bookings even of public room as non authenticated', async () => {
+test('Should get room bookings of public room as non authenticated', async () => {
   const { rooms } = await createTestPrismaData();
   const caller = createTrpcTestCaller();
 
   expect(rooms[3]!.isPublic).toBe(true);
 
-  await expect(() =>
-    caller.room.booking.list({
-      roomId: rooms[3]!.id,
-    })
-  ).rejects.toThrow(new TRPCError({ code: 'UNAUTHORIZED' }));
+  expect(
+    (
+      await caller.room.booking.list({
+        roomId: rooms[3]!.id,
+      })
+    ).length
+  ).toBe(1);
 });
 
 test('Should get room booking user as group user', async () => {

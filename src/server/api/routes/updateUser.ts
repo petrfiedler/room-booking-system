@@ -12,7 +12,7 @@ export const updateUser = authedProcedure
     openapi: {
       enabled: true,
       method: 'PUT',
-      path: '/user/{userId}',
+      path: '/user',
       protect: true,
     },
   })
@@ -24,6 +24,20 @@ export const updateUser = authedProcedure
   )
   .mutation(async ({ input, ctx }) => {
     let filepath: string | undefined = undefined;
+
+    const parsedImage = z
+      .string()
+      .optional()
+      .refine(async (base64Image) => {
+        if (!base64Image) return true;
+
+        const blob = await base64ToBlob(base64Image);
+
+        return blob.size <= 5 * 1000000 && blob.type in allowedImageTypes;
+      })
+      .safeParse(input.image);
+
+    if (!parsedImage.success) throw new TRPCError({ code: 'BAD_REQUEST' });
 
     if (input.image) {
       const blob = await base64ToBlob(input.image);

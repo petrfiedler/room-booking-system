@@ -56,6 +56,35 @@ test('Should create room booking for another user as authenticated admin', async
   });
 });
 
+test('Should create room booking as room user', async () => {
+  const { users, rooms } = await createTestPrismaData();
+  const caller = createTrpcTestCaller(users[1]);
+
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
+
+  await prisma.roomOnUser.create({
+    data: {
+      userId: users[1]!.id,
+      roomId: rooms[0]!.id,
+    },
+  });
+
+  const roomBooking = await caller.room.booking.create({
+    roomId: rooms[0]!.id,
+    dateFrom: from,
+    dateTo: to,
+  });
+
+  expect(roomBooking).toMatchObject({
+    roomId: rooms[0]!.id,
+    bookFrom: from,
+    bookTo: to,
+    userId: users[1]!.id,
+    state: 'WAITING',
+  });
+});
+
 test('Should create room booking user as group user', async () => {
   const { users, rooms, groups } = await createTestPrismaData();
   const caller = createTrpcTestCaller(users[1]);

@@ -70,5 +70,7 @@ export const getRooms = publicProcedure
       groups: await ctx.prisma.group.findMany(),
     });
 
-    return anyRooms.filter((anyRoom) => inferiorRooms.includes(anyRoom.id));
+    return anyRooms.filter(
+      (anyRoom) => anyRoom.isPublic || inferiorRooms.includes(anyRoom.id)
+    );
   });

@@ -46,16 +46,7 @@ export const getUsersSchema = z.object({
 
 export const updateUserSchema = z.object({
   name: z.string().optional(),
-  image: z
-    .string()
-    .optional()
-    .refine(async (base64Image) => {
-      if (!base64Image) return true;
-
-      const blob = await base64ToBlob(base64Image);
-
-      return blob.size <= 5 * 1000000 && blob.type in allowedImageTypes;
-    }),
+  image: z.string().optional(),
 });
 
 /**
