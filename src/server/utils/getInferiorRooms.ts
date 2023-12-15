@@ -31,16 +31,13 @@ export const getInferiorRooms = async ({
     },
   });
 
-  const inferiorGroups = userGroups.reduce(
-    (acc, userGroup) => [
-      ...acc,
-      ...getInferiorGroups({
-        groupId: userGroup.id,
-        groups,
-      }),
-    ],
-    [] as string[]
-  );
+  const inferiorGroups = userGroups.flatMap((userGroup) => [
+    userGroup.id,
+    ...getInferiorGroups({
+      groupId: userGroup.id,
+      groups,
+    }),
+  ]);
 
   const inferiorRooms = await prisma.room.findMany({
     where: {
