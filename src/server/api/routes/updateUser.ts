@@ -25,7 +25,7 @@ export const updateUser = authedProcedure
   .mutation(async ({ input, ctx }) => {
     let filepath: string | undefined = undefined;
 
-    const parsedImage = z
+    const parsedImage = await z
       .string()
       .optional()
       .refine(async (base64Image) => {
@@ -35,7 +35,7 @@ export const updateUser = authedProcedure
 
         return blob.size <= 5 * 1000000 && blob.type in allowedImageTypes;
       })
-      .safeParse(input.image);
+      .safeParseAsync(input.image);
 
     if (!parsedImage.success) throw new TRPCError({ code: 'BAD_REQUEST' });
 
