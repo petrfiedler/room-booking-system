@@ -30,7 +30,11 @@
   width: fit-content;
 }
 
-.listItem > section > a:hover {
+.listItem > section > a[aria-disabled='true'] {
+  cursor: default;
+}
+
+.listItem > section > a:not([aria-disabled='true']):hover {
   border-color: var(--color);
 }
 

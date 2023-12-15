@@ -26,13 +26,11 @@ export const MyRoomBookingListItem = ({
   booking,
 }: MyRoomBookingListItemProps) => {
   const roomId = booking.roomId as string;
-  const roomQuery = api.room.get.useQuery(
-    { roomId: roomId },
-    { enabled: !!roomId }
-  );
+  const roomListQuery = api.room.list.useQuery({});
 
-  const buildingId = roomQuery?.data?.buildingId as string;
+  const canViewRoom = roomListQuery.data?.some((room) => room.id === roomId);
 
+  const buildingId = booking.room.buildingId as string;
   const buildingQuery = api.building.get.useQuery(
     { buildingId },
     { enabled: !!buildingId }
@@ -57,13 +55,21 @@ export const MyRoomBookingListItem = ({
         <article>{getDateTimeString(booking.bookTo)}</article>
       </section>
       <section>
-        <Link href={`/buildings/${buildingId}/rooms/${roomId}`}>
+        <Link
+          href={`/buildings/${buildingId}/rooms/${roomId}`}
+          aria-disabled={!canViewRoom}
+          onClick={(event) => !canViewRoom && event.preventDefault()}
+        >
           <BiDoorOpen />
-          {roomQuery?.data?.name}
+          {booking.room.name}
         </Link>
       </section>
       <section>
-        <Link href={`/buildings/${buildingId}`}>
+        <Link
+          href={`/buildings/${buildingId}`}
+          aria-disabled={!canViewRoom}
+          onClick={(event) => !canViewRoom && event.preventDefault()}
+        >
           <BiBuilding />
           {buildingQuery?.data?.name}
         </Link>
@@ -72,6 +78,8 @@ export const MyRoomBookingListItem = ({
       <section className={styles.roomBookingVisitors}>
         <Link
           href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/visitors`}
+          aria-disabled={!canViewRoom}
+          onClick={(event) => !canViewRoom && event.preventDefault()}
         >
           {numberOfVisitors}&nbsp;{getVisitorDeclension(numberOfVisitors)}
         </Link>
@@ -96,12 +104,14 @@ export const MyRoomBookingListItem = ({
               <BiTime />
               Nepotvrzeno
             </span>
-            <Button
-              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/update`}
-            >
-              <BiPencil />
-              Upravit
-            </Button>
+            {canViewRoom && (
+              <Button
+                href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/update`}
+              >
+                <BiPencil />
+                Upravit
+              </Button>
+            )}
           </>
         )}
       </section>
