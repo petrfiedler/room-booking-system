@@ -7,7 +7,7 @@ import { isUserInRoom } from '../../authentication/isUserInRoom';
 import { authedProcedure } from '../../procedures/authedProcedure';
 
 export const createRoomBookingRequest = authedProcedure
-  .input(z.object({ roomId: z.string(), userId: z.string().optional() }))
+  .input(z.object({ roomId: z.string(), userId: z.string() }))
   .use(async ({ input, ctx, next }) => {
     const userInRoom = await isUserInRoom({
       room: { id: input.roomId },
@@ -16,7 +16,7 @@ export const createRoomBookingRequest = authedProcedure
 
     if (!userInRoom) throw new TRPCError({ code: 'FORBIDDEN' });
 
-    if (input.userId && userInRoom !== 'ADMINISTRATOR')
+    if (input.userId !== ctx.session.user.id && userInRoom !== 'ADMINISTRATOR')
       throw new TRPCError({ code: 'FORBIDDEN' });
 
     return next();

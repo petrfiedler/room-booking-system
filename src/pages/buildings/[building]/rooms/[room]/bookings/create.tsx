@@ -19,7 +19,7 @@ export const getServerSideProps = requireAuth({
 });
 
 const CreateRoomBooking = () => {
-  const { data: session } = useSession();
+  const { data: session, status: sessionStatus } = useSession();
   const [errorMessage, setErrorMessage] = useState('');
   const router = useRouter();
   const buildingId = router.query.building as string;
@@ -62,7 +62,7 @@ const CreateRoomBooking = () => {
   const formik = useFormik({
     initialValues: {
       roomId: roomId,
-      userId: session?.user?.id,
+      userId: session!.user.id,
       dateFrom: DateTime.now().plus({ hours: 1 }).toJSDate(),
       dateTo: DateTime.now().plus({ hours: 2 }).toJSDate(),
     },
@@ -75,7 +75,11 @@ const CreateRoomBooking = () => {
     <Main
       appearance="highlight"
       title={`Rezervovat místnost ${roomQuery.data?.name}`}
-      isLoading={roomQuery.isFetching || formik.isSubmitting}
+      isLoading={
+        roomQuery.isFetching ||
+        formik.isSubmitting ||
+        sessionStatus === 'loading'
+      }
       error={roomQuery.failureReason?.data?.httpStatus}
     >
       <ContentSection appearance="form">
