@@ -73,6 +73,8 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
       <section className={styles.roomBookingVisitors}>
         <Link
           href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/visitors`}
+          aria-disabled={!session?.user}
+          onClick={(event) => (!session?.user ? event.preventDefault() : null)}
         >
           {numberOfVisitors} {getVisitorDeclension(numberOfVisitors)}
         </Link>

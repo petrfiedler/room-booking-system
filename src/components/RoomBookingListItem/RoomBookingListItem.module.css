@@ -61,7 +61,11 @@
   text-decoration: none;
 }
 
-.roomBookingVisitors a:hover {
+.roomBookingVisitors a[aria-disabled] {
+  cursor: default;
+}
+
+.roomBookingVisitors a:not([aria-disabled]):hover {
   text-decoration: underline;
 }
 
