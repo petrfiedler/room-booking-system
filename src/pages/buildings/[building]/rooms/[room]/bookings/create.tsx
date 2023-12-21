@@ -31,21 +31,13 @@ const CreateRoomBooking = () => {
   const initialDateFrom = useRef(DateTime.now().plus({ hours: 1 }).toJSDate());
   const initialDateTo = useRef(DateTime.now().plus({ hours: 2 }).toJSDate());
 
-  const groupId = roomQuery.data?.groupId as string;
-  const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
+  const isUserAdminInCurrentScopeQuery =
+    api.user.isUserAdminInCurrentScope.useQuery(
+      { roomId },
+      { enabled: !!roomId }
+    );
 
-  const isUserRoomAdministrator = roomQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
-
-  const isUserGroupAdministrator = groupQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
-
-  const canBookForOtherUsers =
-    isUserRoomAdministrator ||
-    isUserGroupAdministrator ||
-    session?.user.isAdministrator;
+  const canBookForOtherUsers = isUserAdminInCurrentScopeQuery.data;
 
   const userListQuery = api.user.list.useQuery(
     {},
@@ -92,14 +84,15 @@ const CreateRoomBooking = () => {
   const formik = useFormik({
     initialValues: {
       roomId: roomId,
-      userId: session!.user.id,
+      userId: session?.user.id,
       dateFrom: initialDateFrom.current,
       dateTo: initialDateTo.current,
     },
     validate: toFormikValidate(refinedValidationSchema),
     validateOnMount: true,
     enableReinitialize: true,
-    onSubmit: (values) => createRoomBookingMutation.mutate(values),
+    onSubmit: (values) =>
+      createRoomBookingMutation.mutate({ ...values, userId: values.userId! }),
   });
 
   return (

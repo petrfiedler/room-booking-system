@@ -20,19 +20,16 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
   const { data: session } = useSession();
   const resolveRoomBookingMutation = api.room.booking.resolve.useMutation();
 
-  const userQuery = api.user.get.useQuery(
-    { userId: booking.userId },
-    { enabled: !!booking.userId }
-  );
-
   const router = useRouter();
 
   const roomId = router.query.room as string;
-  const roomQuery = api.room.get.useQuery({ roomId }, { enabled: false });
   const buildingId = router.query.building as string;
 
-  const groupId = roomQuery.data?.groupId as string;
-  const groupQuery = api.group.get.useQuery({ groupId }, { enabled: false });
+  const isUserAdminInCurrentScopeQuery =
+    api.user.isUserAdminInCurrentScope.useQuery(
+      { roomId },
+      { enabled: !!roomId }
+    );
 
   const numberOfVisitors = booking.roomBookingVisitors?.length || 0;
 
@@ -40,18 +37,7 @@ export const RoomBookingListItem = ({ booking }: RoomBookingListItemProps) => {
   const isAccepted = booking.state === 'ACCEPTED';
   const isDeclined = booking.state === 'DECLINED';
 
-  const isUserRoomAdministrator = roomQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
-
-  const isUserGroupAdministrator = groupQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
-
-  const canAcceptOrDecline =
-    isUserRoomAdministrator ||
-    isUserGroupAdministrator ||
-    session?.user.isAdministrator;
+  const canAcceptOrDecline = isUserAdminInCurrentScopeQuery.data;
 
   return (
     <li

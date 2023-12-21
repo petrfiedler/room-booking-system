@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { base64ToBlob } from 'file64';
 
 export const allowedImageTypes: Record<string, string> = {
   'image/png': '.png',
@@ -47,6 +46,10 @@ export const getUsersSchema = z.object({
 export const updateUserSchema = z.object({
   name: z.string().optional(),
   image: z.string().optional(),
+});
+
+export const isUserAdminInCurrentScopeSchema = z.object({
+  roomId: z.string(),
 });
 
 /**
