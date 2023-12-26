@@ -20,6 +20,7 @@ export const canLockRoomProcedure = authedProcedure
       where: {
         roomId: input.roomId,
         userId: ctx.session.user.id,
+        state: 'ACCEPTED',
         bookFrom: {
           lte: now,
         },
