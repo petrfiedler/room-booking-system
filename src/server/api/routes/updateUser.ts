@@ -33,7 +33,7 @@ export const updateUser = authedProcedure
 
         const blob = await base64ToBlob(base64Image);
 
-        return blob.size <= 5 * 1000000 && blob.type in allowedImageTypes;
+        return blob.size <= 1 * 1_000_000 && blob.type in allowedImageTypes;
       })
       .safeParseAsync(input.image);
 

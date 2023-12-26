@@ -19,6 +19,7 @@ test('Should create room booking as authenticated admin', async () => {
   const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   const roomBooking = await caller.room.booking.create({
+    userId: users[0]!.id,
     roomId: rooms[0]!.id,
     dateFrom: from,
     dateTo: to,
@@ -71,6 +72,7 @@ test('Should create room booking as room user', async () => {
   });
 
   const roomBooking = await caller.room.booking.create({
+    userId: users[1]!.id,
     roomId: rooms[0]!.id,
     dateFrom: from,
     dateTo: to,
@@ -113,6 +115,7 @@ test('Should create room booking user as group user', async () => {
   });
 
   const roomBooking = await caller.room.booking.create({
+    userId: users[1]!.id,
     roomId: rooms[0]!.id,
     dateFrom: from,
     dateTo: to,
@@ -237,7 +240,9 @@ test('Should create room booking as level 1 superior group user', async () => {
   });
 
   const roomBooking = await caller.room.booking.create({
+    userId: users[1]!.id,
     roomId: rooms[0]!.id,
+
     dateFrom: from,
     dateTo: to,
   });
@@ -508,6 +513,7 @@ test('Should create room booking as authenticated user in public room', async ()
   const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
 
   const roomBooking = await caller.room.booking.create({
+    userId: users[1]!.id,
     roomId: rooms[3]!.id,
     dateFrom: from,
     dateTo: to,
@@ -529,6 +535,7 @@ test('Should not create new room booking if user is not in room and the room is 
 
   await expect(() =>
     caller.room.booking.create({
+      userId: users[1]!.id,
       roomId: rooms[0]!.id,
       dateFrom: new Date(),
       dateTo: new Date(new Date().getTime() + 1000 * 60),
@@ -548,6 +555,7 @@ test('Should not create new room booking if some other booking was already resol
 
   await expect(() =>
     caller.room.booking.create({
+      userId: users[0]!.id,
       roomId: roomBookings[0]!.roomId,
       dateFrom: new Date(roomBookings[0]!.bookFrom.getTime() + 1),
       dateTo: new Date(roomBookings[0]!.bookTo.getTime() + 1),

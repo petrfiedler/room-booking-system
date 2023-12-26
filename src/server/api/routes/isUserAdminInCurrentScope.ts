@@ -8,7 +8,7 @@ export const isUserAdminInCurrentScope = authedProcedure
     openapi: {
       enabled: true,
       method: 'GET',
-      path: '/user/{userId}/isAdminInCurrentScope',
+      path: '/user/isAdminInCurrentScope/{roomId}',
       protect: true,
     },
   })

@@ -2,6 +2,7 @@ import { createRoom } from '../routes/room/createRoom';
 import { deleteRoom } from '../routes/room/deleteRoom';
 import { getRoom } from '../routes/room/getRoom';
 import { getRooms } from '../routes/room/getRooms';
+import { hasAccessToRoom } from '../routes/room/hasAccessToRoom';
 import { toggleLockRoom } from '../routes/room/toggleLockRoom';
 import { updateRoom } from '../routes/room/updateRoom';
 import { createTRPCRouter } from '../trpc';
@@ -15,4 +16,5 @@ export const roomRouter = createTRPCRouter({
   update: updateRoom,
   booking: roomBookingRouter,
   toggleLock: toggleLockRoom,
+  access: hasAccessToRoom,
 });

@@ -67,6 +67,10 @@ export const getRoomSchema = z.object({
   roomId: z.string(),
 });
 
+export const hasAccessToRoomSchema = z.object({
+  roomId: z.string(),
+});
+
 export const createRoomSchema = z.object({
   building: z.string(),
   name: z.string().min(4),

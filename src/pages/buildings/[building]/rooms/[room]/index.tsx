@@ -23,21 +23,31 @@ const Room = () => {
   const roomId = router.query.room as string;
   const roomQuery = api.room.get.useQuery({ roomId }, { enabled: !!roomId });
 
+  const hasUserAccessToRoomQuery = api.room.access.useQuery(
+    { roomId },
+    { enabled: !!roomId }
+  );
+
   const buildingId = router.query.building as string;
   const buildingQuery = api.building.get.useQuery(
     { buildingId },
     { enabled: !!buildingId }
   );
 
-  const groupId = roomQuery.data?.groupId as string;
+  const groupId = roomQuery.data?.groupId;
   const groupQuery = api.group.get.useQuery(
-    { groupId },
+    { groupId: groupId! },
     { enabled: !!groupId }
   );
 
   return (
     <Main
-      isLoading={roomQuery.isFetching || buildingQuery.isFetching}
+      isLoading={
+        roomQuery.isFetching ||
+        buildingQuery.isFetching ||
+        groupQuery.isFetching ||
+        hasUserAccessToRoomQuery.isFetching
+      }
       error={roomQuery.failureReason?.data?.httpStatus}
       title={roomQuery.data ? roomQuery.data.name : 'Místnost'}
     >
@@ -84,6 +94,15 @@ const Room = () => {
               </ContentSection>
             )}
           </header>
+
+          <ContentSection>
+            <h2>Přístup</h2>
+            <p>
+              {hasUserAccessToRoomQuery.data
+                ? 'Momentálně máte přístup do místnosti.'
+                : 'Momentálně nemáte přístup do místnosti.'}
+            </p>
+          </ContentSection>
 
           <ContentSection>
             <h2>Rezervace</h2>
