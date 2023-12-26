@@ -6,6 +6,8 @@ import {
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
 import { prisma } from '@/server/prisma';
+import axios from 'axios';
+import { env } from '@/env.mjs';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -424,4 +426,21 @@ test('Should not delete room booking that owns another user as authenticated use
       code: 'FORBIDDEN',
     })
   );
+});
+
+test('Should delete room booking by rest api', async () => {
+  const { users, roomBookings } = await createTestPrismaData();
+
+  const response = await axios.delete(
+    `http://localhost:3000/api/room/booking/${roomBookings[0]!.id}`,
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    id: roomBookings[0]!.id,
+  });
 });

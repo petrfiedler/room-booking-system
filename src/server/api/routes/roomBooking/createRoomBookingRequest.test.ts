@@ -6,6 +6,8 @@ import {
   prismaTestCallerCleanup,
 } from '@/server/utils/createTestPrismaData';
 import { prisma } from '@/server/prisma';
+import axios from 'axios';
+import { env } from '@/env.mjs';
 
 afterEach(async () => {
   await prismaTestCallerCleanup();
@@ -561,4 +563,34 @@ test('Should not create new room booking if some other booking was already resol
       dateTo: new Date(roomBookings[0]!.bookTo.getTime() + 1),
     })
   ).rejects.toThrow(new TRPCError({ code: 'BAD_REQUEST' }));
+});
+
+test('Should create room booking by rest api', async () => {
+  const { users, rooms } = await createTestPrismaData();
+
+  const from = new Date(Date.now() + 1 * 60 * 60 * 1000);
+  const to = new Date(new Date().getTime() + 2 * 60 * 60 * 1000);
+
+  const response = await axios.post(
+    `http://localhost:3000/api/room/booking`,
+    {
+      userId: users[0]!.id,
+      roomId: rooms[0]!.id,
+      dateFrom: from.toISOString(),
+      dateTo: to.toISOString(),
+    },
+    {
+      headers: {
+        Authorization: `Bearer ${env.TEST_TOKEN}`,
+      },
+    }
+  );
+
+  expect(response.data).toMatchObject({
+    bookFrom: from.toISOString(),
+    bookTo: to.toISOString(),
+    roomId: rooms[0]!.id,
+    state: 'WAITING',
+    userId: users[0]!.id,
+  });
 });
