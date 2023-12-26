@@ -8,7 +8,7 @@ export const toggleLockRoom = canLockRoomProcedure
   .meta({
     openapi: {
       enabled: true,
-      method: 'PUT',
+      method: 'POST',
       path: '/room/{roomId}/togglelock',
       protect: true,
     },
