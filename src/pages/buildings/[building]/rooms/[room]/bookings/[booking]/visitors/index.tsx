@@ -46,7 +46,7 @@ const RoomBookingVisitors = () => {
       { enabled: !!roomId }
     );
 
-  const canAddVisitor = wasCreatedByUser || isUserAdminInCurrentScopeQuery;
+  const canAddVisitor = wasCreatedByUser || isUserAdminInCurrentScopeQuery.data;
 
   const title = `Návštěvníci ${roomQuery?.data?.name} ${dateFromString} - ${dateToString}`;
 
