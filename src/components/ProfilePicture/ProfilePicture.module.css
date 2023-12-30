@@ -5,6 +5,7 @@
 
 .profilePicture img {
   width: var(--size);
+  min-width: var(--size);
   height: var(--size);
   border-radius: 50%;
   object-fit: cover;

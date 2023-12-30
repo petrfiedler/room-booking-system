@@ -27,8 +27,8 @@ const Users = () => {
           <Card key={user.id} href={`users/${user.id}`}>
             <Stack justifyContent="space-between">
               <div>
-                <h2>{user.email}</h2>
-                <h3>{user.name}</h3>
+                <h2>{user.name || user.email}</h2>
+                <h3>{user.email}</h3>
               </div>
 
               <ProfilePicture userId={user.id} />
