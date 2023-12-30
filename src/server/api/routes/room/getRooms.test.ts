@@ -158,19 +158,14 @@ test('Should get rooms by rest api', async () => {
     },
   });
 
-  const testResponse = response.data.map((room: any) => ({
-    id: room.id,
-    isPublic: room.isPublic,
-    name: room.name,
-  }));
+  const testResponse: any[] = response.data;
 
-  expect(testResponse).toMatchObject(
-    rooms.map((room) => ({
-      id: room.id,
-      isPublic: room.isPublic,
-      name: room.name,
-    }))
-  );
+  for (const room of testResponse) {
+    const { createdAt, updatedAt, ...roomTemplate } = rooms.find(
+      (roomTemplate) => roomTemplate.id === room.id
+    )!;
+    expect(room).toMatchObject(roomTemplate);
+  }
 });
 
 test('Should get public rooms when unauthorized', async () => {

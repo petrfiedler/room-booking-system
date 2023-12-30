@@ -31,8 +31,6 @@ export const isUserInRoom = async ({
 
   if (roomOnUser) return roomOnUser.isAdministrator ? 'ADMINISTRATOR' : 'USER';
 
-  if (roomDetails.isPublic) return 'USER';
-
   const userGroups = await prisma.group.findMany({
     where: {
       users: {
@@ -50,7 +48,7 @@ export const isUserInRoom = async ({
     },
   });
 
-  if (userGroups.length === 0) return null;
+  if (userGroups.length === 0) return roomDetails.isPublic ? 'USER' : null;
 
   const allGroups = await prisma.group.findMany();
 
@@ -76,8 +74,8 @@ export const isUserInRoom = async ({
     },
   });
 
-  if (groupWithRoomInInferiorGroupsCount === 0) return null;
-
+  if (groupWithRoomInInferiorGroupsCount === 0)
+    return roomDetails.isPublic ? 'USER' : null;
   // if the inferior group with that room exists, find if the user is admin in some of his groups
   if (
     userGroups.some((userGroup) =>
