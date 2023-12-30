@@ -37,7 +37,7 @@ const Room = () => {
   const groupId = roomQuery.data?.groupId;
   const groupQuery = api.group.get.useQuery(
     { groupId: groupId! },
-    { enabled: !!groupId }
+    { enabled: !!groupId, retry: false }
   );
 
   return (

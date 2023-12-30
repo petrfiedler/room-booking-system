@@ -23,7 +23,7 @@ export const RoomCard = ({
   );
   const groupQuery = api.group.get.useQuery(
     { groupId },
-    { enabled: !!groupId && showGroupName }
+    { enabled: !!groupId && showGroupName, retry: false }
   );
 
   return (

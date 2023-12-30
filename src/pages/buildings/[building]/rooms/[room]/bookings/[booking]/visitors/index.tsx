@@ -31,12 +31,6 @@ const RoomBookingVisitors = () => {
     { enabled: !!roomBookingId }
   );
 
-  const groupId = roomQuery.data?.groupId as string;
-  const groupQuery = api.group.get.useQuery(
-    { groupId },
-    { enabled: !!groupId }
-  );
-
   const dateFromString = getDateTimeString(
     roomBookingQuery?.data?.bookFrom as Date
   );
@@ -45,18 +39,14 @@ const RoomBookingVisitors = () => {
   );
 
   const wasCreatedByUser = roomBookingQuery?.data?.userId === session?.user?.id;
-  const isUserRoomAdministrator = roomQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
-  const isUserGroupAdministrator = groupQuery.data?.users.some(
-    (user) => user.userId === session?.user.id && user.isAdministrator
-  );
 
-  const canAddVisitor =
-    wasCreatedByUser ||
-    isUserRoomAdministrator ||
-    isUserGroupAdministrator ||
-    session?.user.isAdministrator;
+  const isUserAdminInCurrentScopeQuery =
+    api.user.isUserAdminInCurrentScope.useQuery(
+      { roomId },
+      { enabled: !!roomId }
+    );
+
+  const canAddVisitor = wasCreatedByUser || isUserAdminInCurrentScopeQuery;
 
   const title = `Návštěvníci ${roomQuery?.data?.name} ${dateFromString} - ${dateToString}`;
 

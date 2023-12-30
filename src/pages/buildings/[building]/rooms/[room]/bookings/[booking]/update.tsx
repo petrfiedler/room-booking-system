@@ -29,7 +29,7 @@ const UpdateRoomBooking = () => {
   const roomBookingId = router.query.booking as string;
   const roomBookingQuery = api.room.booking.get.useQuery(
     { roomBookingId },
-    { enabled: !!buildingId }
+    { enabled: !!roomBookingId }
   );
 
   const refinedValidationSchema = updateRoomBookingRequestSchema.superRefine(
