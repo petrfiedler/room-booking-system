@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import styles from './DateTimeField.module.css';
 import { useField } from 'formik';
 
@@ -8,13 +8,14 @@ export type DateTimeFieldProps = {
 };
 
 export const DateTimeField = ({ name, label }: DateTimeFieldProps) => {
-  const dateToString = (dateTime: Date | null) => {
-    return dateTime?.toISOString().split(':').slice(0, 2).join(':');
-  };
-
-  const [field, _meta, helpers] = useField<Date | null>(name);
-  const [date, setDate] = useState<string>(dateToString(field.value) ?? '');
+  const [field, _meta, helpers] = useField<Date | null | undefined>(name);
+  const [date, setDate] = useState<string | null>(dateToString(field.value));
   const dateTimeFieldId = useId();
+
+  useEffect(() => {
+    if (date !== null) return;
+    setDate(dateToString(field.value));
+  }, [field.value]);
 
   return (
     <>
@@ -23,14 +24,23 @@ export const DateTimeField = ({ name, label }: DateTimeFieldProps) => {
         type="datetime-local"
         id={dateTimeFieldId}
         className={styles.dateTimeField}
-        value={date}
+        value={date ?? ''}
         onChange={(e) => {
           setDate(e.target.value);
           if (!e.target.validity.valid) return;
 
-          helpers.setValue(new Date(e.target.value));
+          const date = new Date(e.target.value);
+          const dateWithTimezone = new Date(date.getTime() + 60 * 60 * 1000);
+
+          helpers.setValue(dateWithTimezone);
         }}
       />
     </>
   );
+};
+
+const dateToString = (dateTime: Date | null | undefined) => {
+  if (!dateTime) return null;
+
+  return dateTime.toISOString().slice(0, 16);
 };
