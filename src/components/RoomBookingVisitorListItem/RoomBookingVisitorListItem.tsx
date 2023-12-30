@@ -6,6 +6,7 @@ import { Button } from '@/components/Button';
 import { BiTrash } from 'react-icons/bi';
 import { api } from '@/utils/api';
 import { useRouter } from 'next/router';
+import { useSession } from 'next-auth/react';
 
 type RoomBookingVisitorListItemProps = {
   visitor: inferRouterOutputs<AppRouter>['room']['booking']['get']['roomBookingVisitors'][number];
@@ -13,7 +14,11 @@ type RoomBookingVisitorListItemProps = {
 export const RoomBookingVisitorListItem = ({
   visitor,
 }: RoomBookingVisitorListItemProps) => {
+  const { data: session } = useSession();
   const router = useRouter();
+
+  const roomId = router.query.room as string;
+
   const roomBookingId = router.query.booking as string;
 
   const roomBookingQuery = api.room.booking.get.useQuery(
@@ -35,16 +40,29 @@ export const RoomBookingVisitorListItem = ({
       });
   };
 
+  const wasCreatedByUser = roomBookingQuery?.data?.userId === session?.user?.id;
+
+  const isUserAdminInCurrentScopeQuery =
+    api.user.isUserAdminInCurrentScope.useQuery(
+      { roomId },
+      { enabled: !!roomId }
+    );
+
+  const canRemoveVisitor =
+    wasCreatedByUser || isUserAdminInCurrentScopeQuery.data;
+
   return (
     <li className={styles.listItem}>
       <section className={styles.userInfo}>
         <UserInfo userId={visitor.user.id} />
       </section>
       <section className={styles.options}>
-        <Button appearance="secondary" onClick={removeVisitorFromRoomBooking}>
-          <BiTrash />
-          Odebrat
-        </Button>
+        {canRemoveVisitor && (
+          <Button appearance="secondary" onClick={removeVisitorFromRoomBooking}>
+            <BiTrash />
+            Odebrat
+          </Button>
+        )}
       </section>
     </li>
   );
