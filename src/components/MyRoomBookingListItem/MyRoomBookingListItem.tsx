@@ -98,20 +98,21 @@ export const MyRoomBookingListItem = ({
             Potvrzeno
           </span>
         )}
-        {isWaiting && (
+        {isWaiting && canViewRoom && (
           <>
-            <span className={styles.waitingMessage}>
-              <BiTime />
-              Nepotvrzeno
-            </span>
-            {canViewRoom && (
-              <Button
-                href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/update`}
-              >
-                <BiPencil />
-                Upravit
-              </Button>
-            )}
+            <Button
+              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/update`}
+            >
+              <BiPencil />
+              Upravit
+            </Button>
+            <Button
+              href={`/buildings/${buildingId}/rooms/${roomId}/bookings/${booking.id}/cancel`}
+              appearance="secondary"
+            >
+              <BiX />
+              Zrušit
+            </Button>
           </>
         )}
       </section>
