@@ -61,7 +61,12 @@ const SignUp = () => {
 
         <FormikProvider value={formik}>
           <Form>
-            <TextField type="email" name="email" label="Email" />
+            <TextField
+              type="email"
+              name="email"
+              label="Email"
+              autoComplete="email"
+            />
             <TextField
               type="password"
               name="password"
@@ -72,6 +77,7 @@ const SignUp = () => {
               type="password"
               name="confirmPassword"
               label="Heslo znovu"
+              autoComplete="new-password"
             />
 
             <ErrorMessage message={errorMessage} />
